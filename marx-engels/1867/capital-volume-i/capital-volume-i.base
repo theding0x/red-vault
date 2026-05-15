@@ -1,0 +1,38 @@
+filters:
+  and:
+    - file.inFolder("marx-engels/1867/capital-volume-i/specs")
+properties:
+  chapter:
+    displayName: Ch
+  title:
+    displayName: Title
+  primary_service:
+    displayName: Service
+  status:
+    displayName: Status
+views:
+  - type: table
+    name: By Service
+    groupBy:
+      property: primary_service
+      direction: ASC
+    order:
+      - chapter
+      - title
+      - status
+  - type: table
+    name: By Status
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - chapter
+      - title
+      - primary_service
+  - type: table
+    name: All Chapters
+    order:
+      - chapter
+      - title
+      - primary_service
+      - status

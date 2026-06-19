@@ -69,3 +69,5 @@ text: "[[12-the-concept-of-relative-surplus-value]]"
 - Machinery as the dominant technical mode of relative surplus-value (Ch. 15) — explicitly deferred by Marx at chapter end
 - Full wage determination and reserve army dynamics — competition footnotes belong to wages theory (Ch. 17-20)
 - Per-agent `ProductivityFactor` on `Agent` — requires a production domain on agents; unlocked by Ch. 13-14
+
+> **Reflection-audit resolution (#217):** the *"reserve army dynamics — competition footnotes belong to wages theory (Ch. 17-20)"* deferral above is now threaded into the wage scenarios. A new agent-service primitive `ReserveArmyPressure{Magnitude, WorkforceTotal}` compresses the wage below the value of labour-power as `Magnitude/WorkforceTotal` rises (mirroring Ch. 25's `IndustrialReserveArmy{Size, RelativeProportion}`); it is an optional overlay on Ch. 17 `POST /v1/labour-scenarios` (value-wage → `compressed_wage_minutes`) and the new stateless Ch. 20 `POST /v1/time-wages/nominal-wage` (money-wage → `compressed_wage_pence`). Full wage *determination* (collective bargaining, supply/demand equilibria) remains out of scope.

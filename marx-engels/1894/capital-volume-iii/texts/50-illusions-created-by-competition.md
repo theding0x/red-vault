@@ -2,6 +2,7 @@
 type: text
 chapter: "50"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 50. Illusions Created By Competition
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch50.htm

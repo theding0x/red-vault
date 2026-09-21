@@ -2,6 +2,7 @@
 type: text
 chapter: "03"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: Money, Or the Circulation of Commodities
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch03.htm

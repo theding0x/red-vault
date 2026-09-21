@@ -2,6 +2,7 @@
 type: text
 chapter: "05"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: The Time of Circulation[^8]
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch05.htm

@@ -2,6 +2,7 @@
 type: text
 chapter: "07"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: The Turnover Time and the Number of Turnovers
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch07.htm

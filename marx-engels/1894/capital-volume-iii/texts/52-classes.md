@@ -2,6 +2,7 @@
 type: text
 chapter: "52"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 52. Classes
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch52.htm

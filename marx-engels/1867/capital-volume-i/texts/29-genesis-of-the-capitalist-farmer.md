@@ -2,6 +2,7 @@
 type: text
 chapter: "29"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: Genesis of the Capitalist Farmer
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch29.htm

@@ -2,6 +2,7 @@
 type: text
 chapter: "37"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 37. Introduction
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch37.htm

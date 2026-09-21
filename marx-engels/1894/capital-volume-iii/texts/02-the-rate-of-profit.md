@@ -2,6 +2,7 @@
 type: text
 chapter: "02"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 2. The Rate of Profit
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch02.htm

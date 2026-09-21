@@ -2,6 +2,7 @@
 type: text
 chapter: "45"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 45. Absolute Ground-Rent
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch45.htm

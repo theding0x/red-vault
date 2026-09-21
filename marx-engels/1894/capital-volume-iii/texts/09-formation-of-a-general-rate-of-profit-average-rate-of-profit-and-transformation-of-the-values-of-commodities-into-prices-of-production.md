@@ -2,6 +2,7 @@
 type: text
 chapter: "09"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 9. Formation of a General Rate of Profit (Average Rate of Profit) and Transformation of the Values of Commodities into Prices of Production
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch09.htm

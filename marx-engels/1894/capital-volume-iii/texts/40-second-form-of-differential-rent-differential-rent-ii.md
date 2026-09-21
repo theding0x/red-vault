@@ -2,6 +2,7 @@
 type: text
 chapter: "40"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 40. Second Form of Differential Rent (Differential Rent II)
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch40.htm

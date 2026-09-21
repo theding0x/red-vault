@@ -2,6 +2,7 @@
 type: text
 chapter: "28"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 28. Medium of Circulation and Capital; Views of Tooke and Fullarton
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch28.htm

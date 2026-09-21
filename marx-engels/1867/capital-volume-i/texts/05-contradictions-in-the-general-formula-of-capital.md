@@ -2,6 +2,7 @@
 type: text
 chapter: "05"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: Contradictions in the General Formula of Capital
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch05.htm

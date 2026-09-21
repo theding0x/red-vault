@@ -2,6 +2,7 @@
 type: text
 chapter: "33"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: The Modern Theory of Colonisation
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch33.htm

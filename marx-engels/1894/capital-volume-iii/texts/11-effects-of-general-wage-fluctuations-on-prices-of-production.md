@@ -2,6 +2,7 @@
 type: text
 chapter: "11"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 11. Effects of General Wage Fluctuations on Prices of Production
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch11.htm

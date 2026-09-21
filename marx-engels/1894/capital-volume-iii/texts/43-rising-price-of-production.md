@@ -2,6 +2,7 @@
 type: text
 chapter: "43"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 43. Differential Rent II. Third Case: Rising Price of Production
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch43.htm

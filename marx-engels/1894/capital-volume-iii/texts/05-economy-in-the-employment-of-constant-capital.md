@@ -2,6 +2,7 @@
 type: text
 chapter: "05"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 5. Economy in the Employment of Constant Capital
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch05.htm

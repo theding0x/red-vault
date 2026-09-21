@@ -2,6 +2,7 @@
 type: text
 chapter: "29"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 29. Component Parts of Bank Capital
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch29.htm

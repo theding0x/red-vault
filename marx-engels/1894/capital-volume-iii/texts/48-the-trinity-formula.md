@@ -2,6 +2,7 @@
 type: text
 chapter: "48"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 48. The Trinity Formula
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch48.htm

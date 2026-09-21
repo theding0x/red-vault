@@ -2,6 +2,7 @@
 type: text
 chapter: "20"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: Simple Reproduction
 mia_urls:

@@ -2,6 +2,7 @@
 type: text
 chapter: "24"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 24. Externalization of the Relations of Capital in the Form of Interest-Bearing Capital
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch24.htm

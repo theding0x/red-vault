@@ -2,6 +2,7 @@
 type: text
 chapter: "18"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: II. The Role of Money-Capital
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch18.htm

@@ -2,6 +2,7 @@
 type: text
 chapter: "39"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 39. First Form of Differential Rent (Differential Rent I)
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch39.htm

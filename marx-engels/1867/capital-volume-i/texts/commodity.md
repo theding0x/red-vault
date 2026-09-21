@@ -1,6 +1,7 @@
 ---
 type: text
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 note: first German edition variant of Chapter 1
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/commodity.htm

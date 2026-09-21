@@ -2,6 +2,7 @@
 type: text
 chapter: "01"
 work: Critique of the Gotha Programme
+year: 1875
 author: Karl Marx
 title: Part I
 mia_url: https://www.marxists.org/archive/marx/works/1875/gotha/ch01.htm

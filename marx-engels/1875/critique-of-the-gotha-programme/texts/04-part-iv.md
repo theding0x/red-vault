@@ -2,6 +2,7 @@
 type: text
 chapter: "04"
 work: Critique of the Gotha Programme
+year: 1875
 author: Karl Marx
 title: Part IV
 mia_url: https://www.marxists.org/archive/marx/works/1875/gotha/ch04.htm

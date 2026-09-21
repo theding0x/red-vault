@@ -2,6 +2,7 @@
 type: text
 chapter: "30"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 30. Money-Capital and Real Capital. I.
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch30.htm

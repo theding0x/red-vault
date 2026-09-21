@@ -2,6 +2,7 @@
 type: text
 chapter: "22"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 22. Division of Profit. Rate of Interest. Natural Rate of Interest.
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch22.htm

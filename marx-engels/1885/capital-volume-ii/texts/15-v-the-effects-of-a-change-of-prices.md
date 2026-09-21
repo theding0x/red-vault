@@ -2,6 +2,7 @@
 type: text
 chapter: "15"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: V. The Effects of a Change of Prices
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch15.htm

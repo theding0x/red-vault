@@ -2,6 +2,7 @@
 type: text
 chapter: "27"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: Expropriation of the Agricultural Population from the Land
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch27.htm

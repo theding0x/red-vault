@@ -2,6 +2,7 @@
 type: text
 chapter: "26"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 26. Accumulation of Money-Capital. Its Influence on the Interest Rate
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch26.htm

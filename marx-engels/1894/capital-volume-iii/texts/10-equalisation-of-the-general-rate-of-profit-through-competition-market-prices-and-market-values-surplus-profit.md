@@ -2,6 +2,7 @@
 type: text
 chapter: "10"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 10. Equalisation of the General Rate of Profit Through Competition. Market-Prices and Market-Values. Surplus-Profit
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch10.htm

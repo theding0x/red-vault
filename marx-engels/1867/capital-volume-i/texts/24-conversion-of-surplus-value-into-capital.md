@@ -2,6 +2,7 @@
 type: text
 chapter: "24"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: Conversion of Surplus-Value into Capital
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch24.htm

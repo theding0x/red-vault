@@ -2,6 +2,7 @@
 type: text
 chapter: "28"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: Bloody Legislation Against the Expropriated, from the End of the 15th Century. Forcing Down of Wages by Acts of Parliament
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch28.htm

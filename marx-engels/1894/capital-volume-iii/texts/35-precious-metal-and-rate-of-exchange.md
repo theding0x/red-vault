@@ -2,6 +2,7 @@
 type: text
 chapter: "35"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 35. Precious Metal and Rate of Exchange
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch35.htm

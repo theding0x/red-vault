@@ -2,6 +2,7 @@
 type: text
 chapter: "21"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: Accumulation and Reproduction on an Extended Scale
 mia_urls:

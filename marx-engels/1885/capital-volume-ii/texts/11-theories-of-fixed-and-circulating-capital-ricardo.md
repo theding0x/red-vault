@@ -2,6 +2,7 @@
 type: text
 chapter: "11"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: Theories of Fixed and Circulating Capital. Ricardo
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch11.htm

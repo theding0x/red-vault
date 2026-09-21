@@ -2,6 +2,7 @@
 type: text
 chapter: "15"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 15. Exposition of the Internal Contradictions of the Law
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch15.htm

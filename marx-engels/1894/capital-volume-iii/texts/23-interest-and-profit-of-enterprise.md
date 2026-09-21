@@ -2,6 +2,7 @@
 type: text
 chapter: "23"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 23. Interest and Profit of Enterprise
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch23.htm

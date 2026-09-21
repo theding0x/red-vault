@@ -2,6 +2,7 @@
 type: text
 chapter: "09"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: The Aggregate Turnover of Advanced Capital, Cycles of Turnover
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch09.htm

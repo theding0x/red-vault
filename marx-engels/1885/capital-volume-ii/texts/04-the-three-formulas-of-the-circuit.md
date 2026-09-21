@@ -2,6 +2,7 @@
 type: text
 chapter: "04"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: The Three Formulas of the Circuit
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch04.htm

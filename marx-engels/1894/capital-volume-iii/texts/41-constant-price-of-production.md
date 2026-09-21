@@ -2,6 +2,7 @@
 type: text
 chapter: "41"
 work: Capital Volume III
+year: 1894
 author: Karl Marx
 title: Chapter 41. Differential Rent II. First Case: Constant Price of Production
 mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch41.htm

@@ -2,6 +2,7 @@
 type: text
 chapter: "23"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: Simple Reproduction
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch23.htm

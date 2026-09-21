@@ -2,6 +2,7 @@
 type: text
 chapter: "06"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: The Buying and Selling of Labour-Power
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch06.htm

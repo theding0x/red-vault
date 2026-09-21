@@ -2,6 +2,7 @@
 type: text
 chapter: "12"
 work: Capital Volume I
+year: 1867
 author: Karl Marx
 title: The Concept of Relative Surplus Value
 mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch12.htm

@@ -2,6 +2,7 @@
 type: text
 chapter: "02"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: The Circuit of Productive Capital
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch02.htm

@@ -2,6 +2,7 @@
 type: text
 chapter: "06"
 work: Capital Volume II
+year: 1885
 author: Karl Marx
 title: III. Costs of Transportation
 mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch06.htm

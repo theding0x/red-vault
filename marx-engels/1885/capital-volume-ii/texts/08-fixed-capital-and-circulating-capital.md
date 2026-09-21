@@ -4,6 +4,7 @@ chapter: "08"
 work: Capital Volume II
 author: Karl Marx
 title: Fixed Capital and Circulating Capital
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch08.htm
 ---
 
 

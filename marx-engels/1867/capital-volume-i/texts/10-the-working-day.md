@@ -4,6 +4,7 @@ chapter: "10"
 work: Capital Volume I
 author: Karl Marx
 title: The Working-Day
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch10.htm
 ---
 
      

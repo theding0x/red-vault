@@ -6,6 +6,7 @@ type: person
 born: 1896
 died: 1970
 mia_anchor: louis-fischer
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#louis-fischer
 ---
 
 # Fischer, Louis (1896-1970)

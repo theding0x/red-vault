@@ -7,6 +7,7 @@ type: person
 born: 1867
 died: 1934
 mia_anchor: peshekhonov
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#peshekhonov
 ---
 
 # Peshekhonov, A. V. (1867-1934)

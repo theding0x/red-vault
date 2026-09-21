@@ -8,6 +8,7 @@ type: person
 born: 1858
 died: 1887
 mia_anchor: fischer-adolph
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#fischer-adolph
 ---
 
 # Fischer, Adolph (1858-1887)

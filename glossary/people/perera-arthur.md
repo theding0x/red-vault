@@ -9,6 +9,7 @@ type: person
 born: 1915
 died: 1977
 mia_anchor: perera
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#perera
 ---
 
 # Perera, Arthur Reginald (1915– 1977)

@@ -7,6 +7,7 @@ type: person
 born: 1723
 died: 1790
 mia_anchor: smith-adam
+mia_url: https://www.marxists.org/glossary/people/s/m.htm#smith-adam
 ---
 
 # Smith, Adam (1723-1790)

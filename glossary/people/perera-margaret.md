@@ -7,6 +7,7 @@ type: person
 born: 1909
 died: 1986
 mia_anchor: perera-m
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#perera-m
 ---
 
 # Perera, Margaret Selina (1909– 1986)

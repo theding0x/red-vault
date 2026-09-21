@@ -4,6 +4,7 @@ chapter: "08"
 work: Capital Volume I
 author: Karl Marx
 title: Constant Capital and Variable Capital
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch08.htm
 ---
 
     

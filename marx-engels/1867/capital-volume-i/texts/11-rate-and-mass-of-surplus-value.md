@@ -4,6 +4,7 @@ chapter: "11"
 work: Capital Volume I
 author: Karl Marx
 title: Rate and Mass of Surplus Value
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch11.htm
 ---
 
      

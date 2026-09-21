@@ -4,6 +4,7 @@ chapter: "13"
 work: Capital Volume II
 author: Karl Marx
 title: The Time of Production
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch13.htm
 ---
 
 

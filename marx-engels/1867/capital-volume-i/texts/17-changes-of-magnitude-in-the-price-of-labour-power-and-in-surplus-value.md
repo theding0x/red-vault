@@ -4,6 +4,7 @@ chapter: "17"
 work: Capital Volume I
 author: Karl Marx
 title: Changes of Magnitude in the Price of Labour-Power and in Surplus-Value
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch17.htm
 ---
 
      

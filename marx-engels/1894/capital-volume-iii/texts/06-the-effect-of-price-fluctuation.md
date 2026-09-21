@@ -4,6 +4,7 @@ chapter: "06"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 6. The Effect of Price Fluctuation
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch06.htm
 ---
 
 

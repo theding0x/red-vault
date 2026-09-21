@@ -8,6 +8,7 @@ type: person
 born: 1762
 died: 1814
 mia_anchor: fichte-johann
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#fichte-johann
 ---
 
 # Fichte, Johann (1762-1814)

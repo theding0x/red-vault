@@ -7,6 +7,7 @@ type: person
 born: 1898
 died: 1976
 mia_anchor: smith-Gerald
+mia_url: https://www.marxists.org/glossary/people/s/m.htm#smith-Gerald
 ---
 
 # Smith, Gerald L. K. (1898-1976)

@@ -3,6 +3,7 @@ type: literature
 author: Pierre Dupont
 year: 1846
 title: Song of the Workers
+mia_url: https://www.marxists.org/subject/art/literature/dupont/1846/workers.htm
 ---
 
 Pierre Dupont 1846

@@ -6,6 +6,7 @@ aliases:
   - Here is the rose, dance here
 type: term
 mia_anchor: hic-rhodus
+mia_url: https://www.marxists.org/glossary/terms/h/i.htm#hic-rhodus
 ---
 
 # Hic Rhodus, hic saltus!

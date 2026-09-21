@@ -4,6 +4,7 @@ chapter: "36"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 36. Pre-Capitalist Relationships
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch36.htm
 ---
 
 

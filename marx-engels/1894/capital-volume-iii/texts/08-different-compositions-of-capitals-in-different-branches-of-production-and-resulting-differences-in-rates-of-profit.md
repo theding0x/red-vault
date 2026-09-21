@@ -4,6 +4,7 @@ chapter: "08"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 8. Different Compositions of Capitals in Different Branches of Production and Resulting Differences in Rates of Profit
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch08.htm
 ---
 
 

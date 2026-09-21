@@ -4,6 +4,7 @@ chapter: "04"
 work: Capital Volume I
 author: Karl Marx
 title: The General Formula for Capital
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch04.htm
 ---
 
     

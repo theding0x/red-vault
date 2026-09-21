@@ -7,6 +7,7 @@ type: person
 born: 1901
 died: 1977
 mia_anchor: rizzi-bruno
+mia_url: https://www.marxists.org/glossary/people/r/i.htm#rizzi-bruno
 ---
 
 # Rizzi, Bruno (1901-1977)

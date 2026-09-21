@@ -4,6 +4,7 @@ chapter: "14"
 work: Capital Volume I
 author: Karl Marx
 title: Division of Labour and Manufacture
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch14.htm
 ---
 
      

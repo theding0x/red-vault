@@ -4,6 +4,7 @@ aliases:
   - History
 type: term
 mia_anchor: history
+mia_url: https://www.marxists.org/glossary/terms/h/i.htm#history
 ---
 
 # History

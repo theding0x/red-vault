@@ -4,6 +4,7 @@ chapter: "21"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 21. Interest-Bearing Capital
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch21.htm
 ---
 
 

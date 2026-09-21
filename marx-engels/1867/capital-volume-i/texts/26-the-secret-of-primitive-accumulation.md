@@ -4,6 +4,7 @@ chapter: "26"
 work: Capital Volume I
 author: Karl Marx
 title: The Secret of Primitive Accumulation
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch26.htm
 ---
 
      

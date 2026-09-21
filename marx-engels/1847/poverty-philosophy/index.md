@@ -3,6 +3,7 @@ type: text
 work: The Poverty of Philosophy
 year: 1847
 author: Karl Marx
+mia_url: https://www.marxists.org/archive/marx/works/1847/poverty-philosophy/index.htm
 ---
 
 ## Karl Marx

@@ -7,6 +7,7 @@ type: person
 born: 1895
 died: 1961
 mia_anchor: fischer-ruth
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#fischer-ruth
 ---
 
 # Fischer, Ruth (1895-1961)

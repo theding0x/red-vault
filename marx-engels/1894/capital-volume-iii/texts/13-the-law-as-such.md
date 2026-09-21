@@ -4,6 +4,7 @@ chapter: "13"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 13. The Law As Such
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch13.htm
 ---
 
 

@@ -4,6 +4,7 @@ chapter: "31"
 work: Capital Volume I
 author: Karl Marx
 title: Genesis of the Industrial Capitalist
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch31.htm
 ---
 
      

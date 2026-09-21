@@ -4,6 +4,7 @@ chapter: "12"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 12. Supplementary Remarks
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch12.htm
 ---
 
 

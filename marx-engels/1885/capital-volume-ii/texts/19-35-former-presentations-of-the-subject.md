@@ -4,6 +4,7 @@ chapter: "19"
 work: Capital Volume II
 author: Karl Marx
 title: Former Presentations of the Subject
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch19.htm
 ---
 
 

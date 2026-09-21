@@ -6,6 +6,7 @@ type: person
 born: 1855
 died: 1926
 mia_anchor: richard-fischer
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#richard-fischer
 ---
 
 # Fischer, Richard (1855-1926)

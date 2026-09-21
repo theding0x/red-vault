@@ -4,6 +4,7 @@ aliases:
   - K.V. Lorenz Perera
 type: person
 mia_anchor: perera-k
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#perera-k
 ---
 
 # Perera, K.V. Lorenz

@@ -4,6 +4,7 @@ chapter: "07"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 7. Supplementary Remarks
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch07.htm
 ---
 
 

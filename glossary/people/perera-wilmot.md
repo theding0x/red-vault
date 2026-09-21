@@ -7,6 +7,7 @@ type: person
 born: 1905
 died: 1973
 mia_anchor: perera-w
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#perera-w
 ---
 
 # Perera, Wilmot A. (1905-73)

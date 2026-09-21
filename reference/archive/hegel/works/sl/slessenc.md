@@ -3,6 +3,7 @@ type: reference
 author: Hegel
 work: Science of Logic
 title: Science of Logic — The Doctrine of Essence
+mia_url: https://www.marxists.org/reference/archive/hegel/works/sl/slessenc.htm
 ---
 
 Part One of the Encyclopedia of Philosophical Sciences: The Logic

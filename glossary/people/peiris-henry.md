@@ -7,6 +7,7 @@ aliases:
 type: person
 died: 1959
 mia_anchor: peiris
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#peiris
 ---
 
 # Peiris, Henry (?- 1959)

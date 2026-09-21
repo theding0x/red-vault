@@ -7,6 +7,7 @@ type: person
 born: 1934
 died: 1985
 mia_anchor: perlman-fredy
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#perlman-fredy
 ---
 
 # Perlman, Fredy (1934-1985)

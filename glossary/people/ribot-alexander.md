@@ -7,6 +7,7 @@ type: person
 born: 1842
 died: 1923
 mia_anchor: ribot-alexander
+mia_url: https://www.marxists.org/glossary/people/r/i.htm#ribot-alexander
 ---
 
 # Ribot, Alexander (1842-1923)

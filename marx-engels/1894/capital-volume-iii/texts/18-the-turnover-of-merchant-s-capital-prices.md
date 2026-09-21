@@ -4,6 +4,7 @@ chapter: "18"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 18. The Turnover of Merchant's Capital. Prices.
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch18.htm
 ---
 
 

@@ -8,6 +8,7 @@ type: person
 born: 1927
 died: 1993
 mia_anchor: petrovic-gajo
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#petrovic-gajo
 ---
 
 # Petrović, Gajo (1927-1993)

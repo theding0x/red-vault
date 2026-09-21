@@ -6,6 +6,7 @@ aliases:
 type: person
 born: 1846
 mia_anchor: fielden-samuel
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#fielden-samuel
 ---
 
 # Fielden, Samuel (1846-?)

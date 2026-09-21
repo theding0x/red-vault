@@ -4,6 +4,7 @@ chapter: "17"
 work: Capital Volume II
 author: Karl Marx
 title: II. Accumulation and Reproduction on an Extended Scale
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch17.htm
 ---
 
 

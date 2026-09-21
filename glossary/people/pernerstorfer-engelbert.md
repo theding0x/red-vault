@@ -7,6 +7,7 @@ type: person
 born: 1850
 died: 1918
 mia_anchor: pernerstorfer-engelbert
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#pernerstorfer-engelbert
 ---
 
 # Pernerstorfer, Engelbert (1850-1918)

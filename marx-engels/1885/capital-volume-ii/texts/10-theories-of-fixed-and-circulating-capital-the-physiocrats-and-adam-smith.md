@@ -4,6 +4,7 @@ chapter: "10"
 work: Capital Volume II
 author: Karl Marx
 title: Theories of Fixed and Circulating Capital. The Physiocrats and Adam Smith
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch10.htm
 ---
 
 

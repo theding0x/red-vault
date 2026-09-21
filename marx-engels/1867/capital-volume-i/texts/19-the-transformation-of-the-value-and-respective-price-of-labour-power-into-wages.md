@@ -4,6 +4,7 @@ chapter: "19"
 work: Capital Volume I
 author: Karl Marx
 title: The Transformation of the Value (and Respective Price) of Labour-Power into Wages
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch19.htm
 ---
 
      

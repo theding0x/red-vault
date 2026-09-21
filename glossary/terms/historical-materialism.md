@@ -5,6 +5,7 @@ aliases:
   - materialist conception of history
 type: term
 mia_anchor: historical-materialism
+mia_url: https://www.marxists.org/glossary/terms/h/i.htm#historical-materialism
 ---
 
 # Historical Materialism

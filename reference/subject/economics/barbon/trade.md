@@ -3,6 +3,7 @@ type: reference
 author: Nicholas Barbon
 work: A Discourse of Trade
 year: 1690
+mia_url: https://www.marxists.org/reference/subject/economics/barbon/trade.htm
 ---
 
 Nicholas Barbon, 1690

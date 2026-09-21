@@ -4,6 +4,7 @@ chapter: "33"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 33. The Medium of Circulation in the Credit System
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch33.htm
 ---
 
 

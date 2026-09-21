@@ -7,6 +7,7 @@ type: person
 born: 1623
 died: 1687
 mia_anchor: petty-william
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#petty-william
 ---
 
 # Petty, William (1623-1687)

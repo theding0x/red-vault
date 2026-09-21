@@ -4,6 +4,7 @@ chapter: "47"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 47. Genesis of Capitalist Ground-Rent
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch47.htm
 ---
 
 

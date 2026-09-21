@@ -7,6 +7,7 @@ type: person
 born: 1772
 died: 1823
 mia_anchor: ricardo-david
+mia_url: https://www.marxists.org/glossary/people/r/i.htm#ricardo-david
 ---
 
 # Ricardo, David (1772-1823)

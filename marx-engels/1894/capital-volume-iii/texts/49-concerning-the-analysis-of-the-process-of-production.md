@@ -4,6 +4,7 @@ chapter: "49"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 49. Concerning the Analysis of the Process of Production
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch49.htm
 ---
 
 

@@ -4,6 +4,7 @@ chapter: "44"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 44. Differential Rent Also on the Worst Cultivated Soil
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch44.htm
 ---
 
 

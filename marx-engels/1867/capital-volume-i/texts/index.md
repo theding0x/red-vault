@@ -1,6 +1,7 @@
 ---
 type: index
 work: Capital Volume I
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/index.htm
 ---
 
 #### Karl Marx 1867

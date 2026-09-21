@@ -4,6 +4,7 @@ chapter: "52"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 52. Classes
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch52.htm
 ---
 
 

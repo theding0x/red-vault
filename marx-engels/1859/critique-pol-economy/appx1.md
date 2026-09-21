@@ -3,6 +3,7 @@ type: text
 work: A Contribution to the Critique of Political Economy
 year: 1859
 author: Karl Marx
+mia_url: https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/appx1.htm
 ---
 
 ![Marx rejects the Robinson Crusoe foundation of Adam Smith and David Ricardo's economics](appx1.gif)

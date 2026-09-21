@@ -4,6 +4,7 @@ work: Capital Volume I
 title: A three shilling mystery
 author: James Doughney
 year: 2002
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/guide/3smystery.htm
 ---
 
 James Doughney (2002)

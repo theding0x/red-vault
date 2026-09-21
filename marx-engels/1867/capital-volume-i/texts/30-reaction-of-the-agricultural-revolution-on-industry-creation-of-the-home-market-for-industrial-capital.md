@@ -4,6 +4,7 @@ chapter: "30"
 work: Capital Volume I
 author: Karl Marx
 title: Reaction of the Agricultural Revolution on Industry. Creation of the Home-Market for Industrial Capital
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch30.htm
 ---
 
      

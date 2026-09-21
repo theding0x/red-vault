@@ -2,6 +2,7 @@
 type: reference
 author: John Locke
 work: Some Considerations of the Consequences of the Lowering of Interest
+mia_url: https://www.marxists.org/reference/subject/economics/locke/part2.htm
 ---
 
 John Locke

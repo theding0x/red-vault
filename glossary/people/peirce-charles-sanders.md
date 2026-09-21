@@ -8,6 +8,7 @@ type: person
 born: 1839
 died: 1914
 mia_anchor: peirce-charles-sanders
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#peirce-charles-sanders
 ---
 
 # Peirce, Charles Sanders (1839-1914)

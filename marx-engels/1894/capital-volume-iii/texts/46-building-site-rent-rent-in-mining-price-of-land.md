@@ -4,6 +4,7 @@ chapter: "46"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 46. Building Site Rent. Rent in Mining. Price of Land
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch46.htm
 ---
 
 

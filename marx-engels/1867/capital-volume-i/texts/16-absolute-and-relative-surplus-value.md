@@ -4,6 +4,7 @@ chapter: "16"
 work: Capital Volume I
 author: Karl Marx
 title: Absolute and Relative Surplus-Value
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch16.htm
 ---
 
      

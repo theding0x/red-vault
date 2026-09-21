@@ -4,6 +4,7 @@ chapter: "21"
 work: Capital Volume I
 author: Karl Marx
 title: Piece-Wages
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch21.htm
 ---
 
      

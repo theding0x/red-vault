@@ -4,6 +4,7 @@ chapter: "42"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 42. Differential Rent II. Second Case: Falling Price of Production
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch42.htm
 ---
 
 

@@ -8,6 +8,7 @@ type: person
 born: 1905
 died: 1960
 mia_anchor: field-alice
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#field-alice
 ---
 
 # Field, Alice Withrow (1905-1960)

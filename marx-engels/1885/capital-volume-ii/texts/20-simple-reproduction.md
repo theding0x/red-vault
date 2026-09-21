@@ -4,6 +4,12 @@ chapter: "20"
 work: Capital Volume II
 author: Karl Marx
 title: Simple Reproduction
+mia_urls:
+  - https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm
+  - https://www.marxists.org/archive/marx/works/1885-c2/ch20_02.htm
+  - https://www.marxists.org/archive/marx/works/1885-c2/ch20_03.htm
+  - https://www.marxists.org/archive/marx/works/1885-c2/ch20_04.htm
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm
 ---
 
 

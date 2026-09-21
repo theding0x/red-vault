@@ -9,6 +9,7 @@ type: person
 born: 1905
 died: 1979
 mia_anchor: perera-n
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#perera-n
 ---
 
 # Perera, Nanayakkarapathirage Martin (1905– 1979)

@@ -4,6 +4,7 @@ chapter: "17"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 17. Commercial Profit
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch17.htm
 ---
 
 

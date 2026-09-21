@@ -4,6 +4,7 @@ chapter: "27"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 27. The Role of Credit in Capitalist Production
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch27.htm
 ---
 
 

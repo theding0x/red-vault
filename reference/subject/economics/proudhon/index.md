@@ -1,6 +1,7 @@
 ---
 type: reference
 author: Pierre-Joseph Proudhon
+mia_url: https://www.marxists.org/reference/subject/economics/proudhon/index.htm
 ---
 
 # Pierre-Joseph Proudhon  

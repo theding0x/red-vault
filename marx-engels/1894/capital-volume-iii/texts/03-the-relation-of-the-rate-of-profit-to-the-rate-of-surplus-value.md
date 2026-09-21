@@ -4,6 +4,7 @@ chapter: "03"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 3. The Relation of the Rate of Profit to the Rate of Surplus-Value
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch03.htm
 ---
 
 

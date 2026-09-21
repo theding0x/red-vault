@@ -4,6 +4,7 @@ chapter: "07"
 work: Capital Volume I
 author: Karl Marx
 title: The Labour-Process and the Process of Producing Surplus-Value
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch07.htm
 ---
 
 Karl Marx. Capital Volume One

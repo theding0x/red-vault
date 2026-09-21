@@ -7,6 +7,7 @@ type: person
 born: 1880
 died: 1941
 mia_anchor: smeral-bohumir
+mia_url: https://www.marxists.org/glossary/people/s/m.htm#smeral-bohumir
 ---
 
 # Smeral, Bohumir (1880-1941)

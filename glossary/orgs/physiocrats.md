@@ -4,8 +4,9 @@ aliases:
   - Physiocrats
 type: org
 mia_anchor: physiocrats
+mia_url: https://www.marxists.org/glossary/orgs/p/h.htm#physiocrats
 ---
-
+ 
 # Physiocrats
 
 Quesnay and other French writers of the 1750s and 1760s were the first economists to begin to analyse production rather than simply circulation in the endeavour to find the source of *surplus value*. They believed however that only agricultural labour was truly productive. Value extracted from Nature by agricultural labour is distributed by circulation and manufacturing is simply the utilisation of labour supported by the surplus product of the land for other activities more or less akin to circulation, in much the way Marx regarded domestic service as expenditure of surplus rather than productive labour.

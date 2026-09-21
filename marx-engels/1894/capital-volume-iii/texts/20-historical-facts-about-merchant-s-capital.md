@@ -4,6 +4,7 @@ chapter: "20"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 20. Historical Facts about Merchant's Capital
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch20.htm
 ---
 
 

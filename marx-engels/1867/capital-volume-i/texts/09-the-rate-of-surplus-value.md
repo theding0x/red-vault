@@ -4,6 +4,7 @@ chapter: "09"
 work: Capital Volume I
 author: Karl Marx
 title: The Rate of Surplus-Value
+mia_url: https://www.marxists.org/archive/marx/works/1867-c1/ch09.htm
 ---
 
      

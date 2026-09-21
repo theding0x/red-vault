@@ -8,6 +8,7 @@ type: person
 born: 1892
 died: 1938
 mia_anchor: smilga
+mia_url: https://www.marxists.org/glossary/people/s/m.htm#smilga
 ---
 
 # Smilga, Ivar Tenisovich (1892-1938)

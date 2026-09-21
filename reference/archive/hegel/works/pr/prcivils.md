@@ -3,6 +3,7 @@ type: reference
 author: Hegel
 work: Philosophy of Right
 title: Philosophy of Right — Civil Society
+mia_url: https://www.marxists.org/reference/archive/hegel/works/pr/prcivils.htm
 ---
 
 Hegel's Philosophy of Right

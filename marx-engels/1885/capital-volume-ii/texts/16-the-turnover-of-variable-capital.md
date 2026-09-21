@@ -4,6 +4,7 @@ chapter: "16"
 work: Capital Volume II
 author: Karl Marx
 title: The Turnover of Variable Capital
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch16.htm
 ---
 
 

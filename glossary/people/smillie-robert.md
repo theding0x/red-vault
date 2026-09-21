@@ -7,6 +7,7 @@ type: person
 born: 1857
 died: 1940
 mia_anchor: smillie-robert
+mia_url: https://www.marxists.org/glossary/people/s/m.htm#smillie-robert
 ---
 
 # Smillie, Robert (1857-1940)

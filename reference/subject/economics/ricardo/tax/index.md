@@ -2,6 +2,7 @@
 type: reference
 author: David Ricardo
 work: On the Principles of Political Economy and Taxation
+mia_url: https://www.marxists.org/reference/subject/economics/ricardo/tax/index.htm
 ---
 
 ![ricardo](../../../../../glossary/people/r/pics/ricardo.gif)

@@ -4,6 +4,7 @@ chapter: "25"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 25. Credit and Fictitious Capital
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch25.htm
 ---
 
 

@@ -4,6 +4,7 @@ chapter: "51"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 51. Distribution Relations and Production Relations
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch51.htm
 ---
 
 

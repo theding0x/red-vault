@@ -4,6 +4,10 @@ chapter: "21"
 work: Capital Volume II
 author: Karl Marx
 title: Accumulation and Reproduction on an Extended Scale
+mia_urls:
+  - https://www.marxists.org/archive/marx/works/1885-c2/ch21_01.htm
+  - https://www.marxists.org/archive/marx/works/1885-c2/ch21_02.htm
+mia_url: https://www.marxists.org/archive/marx/works/1885-c2/ch21_01.htm
 ---
 
 

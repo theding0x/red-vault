@@ -4,6 +4,7 @@ chapter: "01"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 1. Cost-Price and profit
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch01.htm
 ---
 
 

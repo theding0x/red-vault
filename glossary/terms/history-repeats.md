@@ -5,6 +5,7 @@ aliases:
   - tragedy and farce
 type: term
 mia_anchor: history-repeats
+mia_url: https://www.marxists.org/glossary/terms/h/i.htm#history-repeats
 ---
 
 # History Repeats Itself?

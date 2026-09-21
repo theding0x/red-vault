@@ -4,6 +4,7 @@ chapter: "32"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 32. Money Capital and Real Capital. III.
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch32.htm
 ---
 
 

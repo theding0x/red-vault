@@ -6,6 +6,7 @@ type: person
 born: 1902
 died: 1997
 mia_anchor: peng-zhen
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#peng-zhen
 ---
 
 # Peng Zhen (1902 - 1997)

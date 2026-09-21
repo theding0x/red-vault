@@ -4,6 +4,7 @@ chapter: "34"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 34. The Currency Principle and the English Bank Legislation of 1844
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch34.htm
 ---
 
 

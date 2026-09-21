@@ -7,6 +7,7 @@ type: person
 born: 1895
 died: 1983
 mia_anchor: peng-shu-tse
+mia_url: https://www.marxists.org/glossary/people/p/e.htm#peng-shu-tse
 ---
 
 # Peng Shu-Tse (1895-1983)

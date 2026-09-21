@@ -6,6 +6,7 @@ aliases:
 type: person
 born: 1945
 mia_anchor: firestone-shulamith
+mia_url: https://www.marxists.org/glossary/people/f/i.htm#firestone-shulamith
 ---
 
 # Firestone, Shulamith (b. 1945)

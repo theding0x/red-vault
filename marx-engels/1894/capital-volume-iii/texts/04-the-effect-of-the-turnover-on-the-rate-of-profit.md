@@ -4,6 +4,7 @@ chapter: "04"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 4. The Effect of the Turnover on the Rate of Profit
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch04.htm
 ---
 
 

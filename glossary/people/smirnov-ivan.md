@@ -7,6 +7,7 @@ type: person
 born: 1880
 died: 1936
 mia_anchor: smirnov-ivan
+mia_url: https://www.marxists.org/glossary/people/s/m.htm#smirnov-ivan
 ---
 
 # Smirnov, Ivan (c. 1880-1936)

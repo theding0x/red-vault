@@ -4,6 +4,7 @@ chapter: "38"
 work: Capital Volume III
 author: Karl Marx
 title: Chapter 38. Differential Rent: General Remarks
+mia_url: https://www.marxists.org/archive/marx/works/1894-c3/ch38.htm
 ---
 
 

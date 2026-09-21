@@ -3,6 +3,7 @@ type: reference
 author: Hegel
 work: Science of Logic
 title: Science of Logic — The Doctrine of Being
+mia_url: https://www.marxists.org/reference/archive/hegel/works/hl/hlbeing.htm
 ---
 
 <span id="HL1_25"></span>

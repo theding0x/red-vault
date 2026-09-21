@@ -4,6 +4,7 @@ chapter: "02"
 work: Critique of the Gotha Programme
 author: Karl Marx
 title: Part II
+mia_url: https://www.marxists.org/archive/marx/works/1875/gotha/ch02.htm
 ---
 
 #### 6. "Starting from these basic principles, the German workers' party strives by all legal means for the free state—and—socialist society: that abolition of the wage system together with the iron law of wages -- and—exploitation in every form; the elimination of all social and political inequality."

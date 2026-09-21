@@ -4,6 +4,7 @@ chapter: "03"
 work: Critique of the Gotha Programme
 author: Karl Marx
 title: Part III
+mia_url: https://www.marxists.org/archive/marx/works/1875/gotha/ch03.htm
 ---
 
 #### 7. "The German Workers' party, in order _to pave the way to the solution of the social question_, demands the establishment of producers' co-operative societies _with state aid under the democratic control of the toiling people_. The producers' co-operative societies _are to be called into being_ for industry and agriculture on such a scale _that the socialist organization of the total labor will arise from them._"

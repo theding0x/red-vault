@@ -2,6 +2,7 @@
 type: text
 work: Critique of the Gotha Programme
 author: Karl Marx
+mia_url: https://www.marxists.org/archive/marx/works/1875/gotha/append.htm
 ---
 
 #### "2. Normal working day."

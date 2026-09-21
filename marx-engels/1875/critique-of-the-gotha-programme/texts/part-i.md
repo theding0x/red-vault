@@ -4,6 +4,7 @@ chapter: "01"
 work: Critique of the Gotha Programme
 author: Karl Marx
 title: Part I
+mia_url: https://www.marxists.org/archive/marx/works/1875/gotha/ch01.htm
 ---
 
 #### 1. "Labor is the source of wealth and all culture, and since useful labor is possible only in society and through society, the proceeds of labor belong undiminished with equal right to all members of society."

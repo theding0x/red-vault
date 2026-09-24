@@ -100,9 +100,17 @@ already claims a `mia_url`, hand-authored or previously imported.
 Every `*.spec.md` follows this structure — keep it consistent when editing or adding specs:
 
 1. **YAML frontmatter**
-   - `chapter:` — two-digit string (`"01"`, `"33"`)
+   - `chapter:` — a bare integer (`1`, `33`), not a string — verified 2026-09-23 against
+     all 106 specs across all three volumes; previously documented here as a quoted
+     two-digit string, which matches no real spec (that shape belongs to a **text** note's
+     `chapter:` field instead — see "Import conventions" above, a genuinely different schema
+     that happens to share a field name)
    - `title:` — Marx's chapter title
-   - `status:` — one of `proposed` | `in_progress` | `implemented`
+   - `status:` — `proposed` | `in_progress` | `implemented` | `pending` | `done` — the last
+     two are Volume III's own vocabulary (51 specs use `pending`, 1 uses `done`; Volumes I
+     and II use only the first three), added here 2026-09-23 rather than left undocumented.
+     Pick whichever vocabulary matches the volume you're editing rather than mixing them
+     within one volume.
    - `primary_service:` — owning Go service (see "Services" below)
 2. **`## Concepts → types`** — table with columns `Marx term | Go identifier | Kind | Package | Notes`. This is the canonical mapping from political-economy vocabulary to code identifiers.
 3. **`## Fixtures`** — bulleted list. Each fixture quotes Marx verbatim in backticks, then arrow → expected program behavior expressed against the Go identifiers from the Concepts table. Section anchors (`§1`, `§3A`, etc.) reference the text file.
@@ -115,16 +123,25 @@ A spec is the contract between Marx's text and the Go/React code. When the text 
 
 ## Services in the design
 
-Four Go services are referenced across the specs. The `primary_service` field on each spec assigns ownership.
+**Five** Go services are referenced across the specs — corrected 2026-09-23; this section
+previously listed four and was scoped to Volume I alone (33 of the vault's 106 specs), which
+silently missed `finance-service`, the single largest service by chapter count. The
+`primary_service` field on each spec assigns ownership; tallied directly against all 106
+specs rather than assumed:
 
-| Service | Port | Owns |
-|---|---|---|
-| `commodity-service` | 8081 | Commodities, value-forms, social relations, exchange ratios (Ch. 1, and parts of 7–8) |
-| `market-service` | 8083 | Owners, offers, exchanges, the universal equivalent, money-commodity, prices (Ch. 2–3) |
-| `agent-service` | — | Economic agents, class positions, money balances, labour-power, M–C–M′ (Ch. 4–6 and onward) |
-| `simulation-engine` | — | Tick loop, productivity changes, accumulation dynamics, most of Ch. 10+ |
+| Service | Port | Owns | Specs |
+|---|---|---|---|
+| `commodity-service` | 8081 | Commodities, value-forms, social relations, exchange ratios (Vol. I Ch. 1, parts of 7–8) | 3 (Vol. I only) |
+| `market-service` | 8083 | Owners, offers, exchanges, the universal equivalent, money-commodity, prices (Vol. I Ch. 2–3; also some Vol. II circulation chapters) | 5 (Vol. I + II) |
+| `agent-service` | — | Economic agents, class positions, money balances, labour-power, M–C–M′ (Vol. I Ch. 4–6 and onward) | 12 (Vol. I only) |
+| `simulation-engine` | — | Tick loop, productivity changes, accumulation dynamics (Vol. I Ch. 10+); also most of Volume II's circuits of capital and turnover | 34 (Vol. I + II) |
+| `finance-service` | — | Volume III in full: cost-price and the rate of profit, merchant's capital, credit and fictitious capital, ground-rent, revenues and their sources (Parts I, IV–VII) | 52 (Vol. III only) |
 
-Most chapters (16 of 33) target `simulation-engine`. When adding a new spec, choose the service whose existing scope the chapter most directly extends, and explicitly defer anything that belongs to a not-yet-built service.
+`finance-service` alone owns essentially all of Volume III (49% of the whole vault) — it isn't
+a minor addition to the four services above, it's a fifth service on equal footing with them,
+covering economic categories (profit, credit, rent) none of the other four touch at all. When
+adding a new spec, choose the service whose existing scope the chapter most directly extends,
+and explicitly defer anything that belongs to a not-yet-built service.
 
 ## Conventions
 

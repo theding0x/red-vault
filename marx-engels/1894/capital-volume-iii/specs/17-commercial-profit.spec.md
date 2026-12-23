@@ -30,8 +30,9 @@ Commercial profit is not created by trade but is a deduction from the social mas
 
 | Name | Values | Source |
 |------|--------|--------|
-| 720 productive + 180 commercial | `ProductiveCapital=720000` p, `CommercialCapital=180000` p, `SurplusValue=144000` p → `GeneralRate=1600` bp (16%); industrial sells to merchant at 16% on 720 = £115.2; merchant sells at 16% on 900 = £144 | Ch. 17 |
-| Commercial clerk | `NecessaryLabourMinutes=14400` (4 hrs/day), `WorkdayMinutes=28800` (8 hrs/day); unpaid = 14400 min → transfers to merchant profit without creating value | Ch. 17 |
+| 720c + 180v, merchant's capital 100 | Industrial capital 900 = 720c + 180v, s = 180, `CommercialCapital` = 100 → rate 2000 bp (20%) on 900, 1800 bp (18%) on 1,000; the industrialists sell to the merchant at 900 + 162 = 1,062, the merchant sells at 1,062 + 18 = 1,080, the value | Ch. 17 |
+| The same, with 50 of circulation costs | A further 50 advanced "besides the merchant's capital of 100": s = 180 on 900 + 150 = 1,050 → 1714 bp (17 1/7%); the industrialists sell at 900 + 154 2/7, the merchant at 1,130 (1,080 + 50 for costs, which add to the price and not to the value) | Ch. 17 |
+| Commercial clerk (illustrative; the chapter gives no hours) | `NecessaryLabourMinutes=360` (6 hours), `WorkdayMinutes=720` (12 hours) → 360 unpaid minutes a day; they create no value, and enable the merchant to appropriate a part of the surplus-value | Ch. 17 |
 
 ## Invariants
 

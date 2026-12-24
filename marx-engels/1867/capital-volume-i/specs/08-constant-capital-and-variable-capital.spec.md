@@ -47,6 +47,7 @@ text: "[[08-constant-capital-and-variable-capital]]"
 - `ConstantCapital.transferredValue <= ConstantCapital.originalValue` — means of production cannot add more value than they possessed before entering the process [§1]
 - `instrument.TransferredValue(fraction) == LabourMinutes(math.Round(float64(instrument.OriginalValue) * float64(fraction)))` where `fraction = 1.0 / float64(instrument.ServiceLifeDays)` [§1]
 - For any change in `ConstantCapital` value (e.g. cotton price doubles), `NewValue(labourTime)` is unaffected — the two magnitudes are independent [§1]
+- `POST /v1/capital/decompose` may value a means of production from `commodity_id` × `quantity` and read v from a `labour_power_purchase_id`, in place of stated magnitudes; never both (capital-simulator#597)
 
 ## Scope
 

@@ -74,3 +74,5 @@ text: "[[09-formation-of-a-general-rate-of-profit-average-rate-of-profit-and-tra
 ## Amendments: capital-simulator#600
 
 - **Merchant's capital enters the equalisation (#600):** `commercial_capital` B (default 0) gives `p̄′ = ΣS / (ΣC + B)`. In the social aggregate B draws its pro rata share of ΣS, so that `Σprice + merchant_profit == Σvalue` and `Σaverage profit + merchant_profit == ΣS` (Ch. 17: 1,062 + 18 = 1,080). `MerchantCapitalRequired(purchases, n)` = ⌈purchases / n⌉ states Ch. 18's effect of turnover on B.
+
+- **The general rate from stored records (#600 follow-up):** a sphere may name a `money_circuit_id`, taking c, v and s from the circuit in decimal pence, s exactly and s′ derived from it. B may come from `commercial_capital_ids` (their sum) or from `merchant_turnover_id` with `annual_purchases` (B = ⌈purchases / n⌉, Ch. 18). A record is counted once, a figure is not both named and stated, and typed figures remain for Marx's own tables.

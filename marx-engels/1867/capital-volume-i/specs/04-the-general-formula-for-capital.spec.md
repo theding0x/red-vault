@@ -80,3 +80,7 @@ text: "[[04-the-general-formula-for-capital]]"
 - Landed property and landowner class — Part VI/VII of Capital; `Class` type reserves space but no `Landowner` constant is added yet
 
 > **Reflection-audit resolution (#216):** the *"multi-agent interaction … coordinated multi-agent exchange deferred until market-service is complete"* deferral above is now built. A market-service `Exchange` between two owners closes a complementary circuit leg on each via a best-effort cross-service webhook: `market-service/internal/notify` POSTs the settlement to agent-service `POST /v1/circuit-legs`, which records the giver's sale (C → M) and the receiver's purchase (M → C) as `agent.CircuitLeg` rows — loosely coupled (no FK, no balance mutation; a failed notification never fails the recorded exchange). `GET /v1/agents/{id}/circuit-legs` lists an owner's legs, surfaced in the Ch. 04 panel. Migrations 00028/00029; gateway proxies `/v1/circuit-legs`.
+
+## Amendment: capital-simulator#596
+
+A capitalist's money is held once. For an `Agent` of class `capitalist`, the Ch. 6 `Capitalist` with the same id holds it (`money_capital`, labour-minutes, 24 to the decimal penny); `Agent.money_balance` is read from that record, rounded down, and a circuit moves it there. Misers and workers keep their own balance.

@@ -91,3 +91,7 @@ text: "[[06-the-buying-and-selling-of-labour-power]]"
 - Money-form of the wage (`WageShillings` etc.) — deferred until the money chapter work in market-service is complete
 
 > **Reflection-audit resolution (#218):** the *"reproduction of labour-power across generations / historical and moral element of subsistence basket"* bullet above is treated as **out of scope**, not built. It is qualitatively satisfied by Ch. 23 (simple reproduction), which reproduces the wage-worker *relation* at the aggregate `CapitalStock`/`ReproductionCycle` level. A full per-agent demographic model (`GenerationalReproduction` / `SubsistenceBasketRevision`) is deferred indefinitely — Marx himself treats the daily value of labour-power as given and defers a full demographic model. Revisit only if a labour-market model surfaces in Vol. III.
+
+## Amendment: capital-simulator#596
+
+`Capitalist.money_capital` is the single record of a capitalist's money, including for Ch. 4 capitalist agents of the same id. It supersedes any statement that the Ch. 4 `Agent` is a separate money record.

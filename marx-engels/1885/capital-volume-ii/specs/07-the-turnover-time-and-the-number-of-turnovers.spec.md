@@ -47,6 +47,7 @@ text: "[[07-the-turnover-time-and-the-number-of-turnovers]]"
 - **Year unit is fixed at 525600 minutes:** `YearReferenceMinutes` is a constant, not configurable per turnover. Multi-year turnovers report `BasisPoints < 10000`; sub-year turnovers report `BasisPoints > 10000`. [§, "Just as the working day is the natural unit for measuring the function of labour-power, so the year is the natural unit for measuring the turnovers of functioning capital."]
 
 - **From the capitalist's standpoint, turnover-time is the advance-recovery interval:** `TurnoverTimeMinutes` is the interval between two successive moments at which the capitalist holds the original-form advance. This is the operational definition for any Ch. 16 annual-rate calculation. [§, "From the point of view of the capitalist, the time of turnover of his capital is the time for which he must advance his capital in order to create surplus-value with it and receive it back in its original shape."]
+- The year is named by the caller (Ch. 7's 365 days or the 50-week year); a turnover time that is not positive is an error, not `n = 0`
 
 ## Scope
 

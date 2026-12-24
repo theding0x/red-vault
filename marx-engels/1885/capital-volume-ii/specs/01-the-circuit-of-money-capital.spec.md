@@ -44,6 +44,7 @@ text: "[[01-the-circuit-of-money-capital]]"
 - **C′ = C + c:** `CommodityCapital.Total() == CommodityCapital.ValueOriginal + CommodityCapital.ValueSurplus`. The commodity-capital carries its capitalist birthmark in its internal composition, not its absolute price. [§III]
 - **M′ = M + m closes a valorising circuit:** `Realisation.SurplusRealised() == RealisedPence - MoneyAdvance.Amount`. Positive ⇒ valorising; zero ⇒ simple reproduction; negative ⇒ loss. [§III]
 - **Phases are linear and non-skipping:** `MoneyCircuit.Phases` must appear in order M → M-C → P → C′ → C′—M′ → M′. `TransitionTo()` returns `ErrInvalidPhaseTransition` on attempts to skip P or re-enter a completed phase. [§I introduction]
+- A sourced purchase sends into P exactly what was advanced: `v` is the wage bill of the named labour-power purchase (with its at/below/above-value reading), `c` is commodity-service's value of the named quantity of means of production, and a value that is not a whole number of pence is refused, not rounded
 
 ## Scope
 

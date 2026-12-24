@@ -35,6 +35,7 @@ text: "[[21-piece-wages]]"
 - `ComputePieceValue(dayValueProduct, normalOutput) > ComputePiecePrice(dailyWage, normalOutput)` whenever `dayValueProduct > dailyWage` — piece value always exceeds piece price because the day value product includes surplus-value
 - `ComputePieceEarnings(s, pw).Pence == countAccepted(s) * pw.PricePence` — rejected pieces earn zero; quality control is enforced by the wage form itself
 - `SubContract` spread: head labourer's net = `(PieceRatePence - AssistantRatePence) * piecesProduced` — positive whenever PieceRatePence > AssistantRatePence
+- A repricing holds the day-wage exactly: each price point records `DailyWageFarthings`, and the price per piece is the fraction `DailyWageFarthings / NormalOutput` (the change is "purely nominal"); `PriceFarthings` is only its whole farthings
 
 ## Scope
 

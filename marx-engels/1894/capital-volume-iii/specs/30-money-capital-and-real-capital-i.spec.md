@@ -73,3 +73,7 @@ ListRealCapitalAccumulations(ctx) ([]*RealCapitalAccumulation, error)
 ### docs/architecture.md
 - Flip Ch. 30 row from `Pending` to `Done`
 - Add `### Ch. 30 — Money-Capital and Real Capital I` section
+
+## Amendment: capital-simulator#596
+
+- `CreditLimit` holds both limits of the text: the drawers' own reserve capital (`ReserveCapital`) and the returns (`Returns ReturnFlow`). It is not the Bank of England's reserve.

@@ -73,3 +73,9 @@ ListProfitDivisions(ctx) ([]*ProfitDivision, error)
 ### docs/architecture.md
 - Flip Ch. 23 row from `Pending` to `Done`
 - Add `### Ch. 23 — Interest and Profit of Enterprise` section
+
+## Amendment: capital-simulator#596
+
+- `MystificationIndex` outside 0–10000 and negative wages of superintendence are refused.
+- A `ProfitDivision` may read `InterestBP` from a stored `RateOfInterest` (`rate_of_interest_id`).
+- The split and its mystification do not depend on the ownership form; the seeds carry the same index for both.

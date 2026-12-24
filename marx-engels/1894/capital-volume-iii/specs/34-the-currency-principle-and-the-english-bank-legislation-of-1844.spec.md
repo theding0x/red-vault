@@ -75,3 +75,7 @@ ListNoteIssueConstraints(ctx) ([]*NoteIssueConstraint, error)
 ### docs/architecture.md
 - Flip Ch. 34 row from `Pending` to `Done`
 - Add `### Ch. 34 — Currency Principle and Bank Act of 1844` section
+
+## Amendment: capital-simulator#596
+
+- `CurrencyPrincipleAnalysis.InterestRunsCounterToGold()` states Hubbard's positive law: gold out, interest up; gold in, interest down.

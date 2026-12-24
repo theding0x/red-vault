@@ -73,3 +73,7 @@ ListCommercialProfits(ctx) ([]*CommercialProfit, error)
 ### docs/architecture.md
 - Flip Ch. 17 row from `Pending` to `Done`
 - Add `### Ch. 17 — Commercial Profit` section
+
+## Amendment: capital-simulator#596
+
+A commercial-profit record may name a `money_circuit_id`. The merchant's share, s × Cc / (Cp + Cc), is then a deduction from the surplus-value realised in that circuit, shared with interest, the money-dealer's profit and ground rent; together they may not exceed it.

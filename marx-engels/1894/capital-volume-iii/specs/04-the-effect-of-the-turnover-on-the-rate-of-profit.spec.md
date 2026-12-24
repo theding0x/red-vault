@@ -39,6 +39,7 @@ text: "[[04-the-effect-of-the-turnover-on-the-rate-of-profit]]"
 - With equal composition and equal s': `p'_A / p'_B == n_A / n_B` [§main]
 - `TurnoverAnalysis.AnnualProfitRate <= AnnualSurplusValueRate` (since v ≤ C) [§formula]
 - Halving n halves annual p' when composition and s' are constant [§main]
+- The turnover analysis may take n from a recorded Vol. II turnover number (`turnover_id`); any n also stated must agree (capital-simulator#597)
 
 ## Scope
 

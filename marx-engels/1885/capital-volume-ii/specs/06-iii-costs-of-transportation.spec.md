@@ -62,6 +62,7 @@ text: "[[06-iii-costs-of-transportation]]"
 
 - **Commodity-supply is the inverse of latent productive capital (Ch. 5):** `CommoditySupply.Pence` corresponds to capital held in `StageCommodity`, where `LatentProductiveCapital.Pence` (Ch. 5) corresponds to capital held as MP-in-readiness. The two together sum to the capital that is *not* currently absorbing labour. [§II (b), "the commodity-supply is nothing but the commodity-form of the product which at a particular level of social production would exist either as a productive supply (latent production fund) or as a consumption-fund (reserve of means of consumption) if it did not exist as a commodity-supply"]
 - A transport leg's added value enters the carried quantity: `DeliveredValuePence == OriginValuePence + AddedValue()` when the origin value is known (glass, £11 and £2 a crate). It does not change the value of every product of that kind
+- A sale of carried goods names the leg (`Exchange.GiverTransportLegID`): the whole consignment exchanges at `commodity.Value(qty) + AddedValue()`, once. Stock never carried keeps the value of its kind (capital-simulator#597)
 
 ## Scope
 

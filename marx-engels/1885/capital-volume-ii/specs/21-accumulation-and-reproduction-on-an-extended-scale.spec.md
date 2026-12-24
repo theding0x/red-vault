@@ -75,7 +75,7 @@ This is the final chapter of Vol. II and the bridge to Vol. III. Marx extends Ch
 
 - **Money supply must grow proportionally with the commodity mass under accumulation:** `ExtendedMoneyRequirement.AdditionalMoneyPence > 0` for any cycle with non-zero accumulation. Where this additional money comes from (Ch. 17's `SourceGoldProduction`, `SourceCredit`) is the realisation question carried forward to Vol. III. [§: implicit cross-link.]
 
-- **Zero accumulation rate degrades to simple reproduction:** if `AccumulationRate.BasisPoints == 0` for both departments, the `ExtendedReproductionScheme` magnitudes are identical period-to-period — exactly Ch. 20's `SimpleReproductionScheme`. [§: limiting case.]
+- **Without accumulation in either department the scheme is simple reproduction:** if Department I's rate is 0 and `I(v + s) == II(c)`, Department II's derived accumulation is also 0 and the magnitudes are identical period-to-period, exactly Ch. 20's `SimpleReproductionScheme`. If I(v + s) exceeds IIc, a rate of 0 in Department I alone does not suffice: Department II must still accumulate. [§: limiting case.]
 
 - **Maximum sustainable accumulation rate is bounded by Department II's MP-absorption capacity:** if Department I tries to capitalise so much surplus that Department II cannot match with proportional Δc, the scheme becomes unbalanced. `IsBalanced == false` triggers either a Department I overproduction-of-MP crisis or a Department II underproduction-of-consumption-goods bottleneck. [§: the structural fragility.]
 

@@ -119,6 +119,8 @@ text: "[[03-the-circuit-of-commodity-capital]]"
 
 ## Fixtures
 
+- **C′ is the product of P** *"the capital-value P plus the surplus-value s produced by the functioning of P"* → the Spinning Mill 1871 C′ carries `LivingLabourMinutes == 307200` (£128 of new value at 24 minutes to the penny); less v = £50 this yields `SurplusPence == 7800`. Its C″ carries 363,960 minutes: v″ = 5924 yields s″ = 9241. A C′ claiming any other s returns `ErrSurplusNotFromLabour`.
+
 - **§intro** *"In any event C' always inaugurates the circuit as a commodity-capital which is equal to capital-value plus surplus-value."* → Spinning Mill 1871 fixture for C'…C': `CommodityCircuit{Initial: CommodityCapital{ValueOriginal: 42200, ValueSurplus: 7800}, Total: 50000}` (Pence). The opening magnitude is £500, not £422 — this distinguishes the lens from Ch. 1's M…M'.
 
 - **Per-pound decomposition table** *"c = 0.744 lbs. of yarn = 8.928 d. / v = 0.100 lbs. of yarn = 1.200 d. / s = 0.156 lbs. of yarn = 1.872 d. / c + v + s = 1 lb. of yarn = 12 d."* → For any partial sale, `ValueComposition{ConstantShare: ⌊quantity * 0.744 * unitPricePence⌋, VariableShare: ⌊quantity * 0.100 * unitPricePence⌋, SurplusShare: ⌊quantity * 0.156 * unitPricePence⌋}`. The per-pound shares (in decapence: 89, 12, 19) are the canonical Spinning Mill ratios. Tests assert the sums match Marx's three-partial-sale tables exactly.
@@ -136,6 +138,8 @@ text: "[[03-the-circuit-of-commodity-capital]]"
 - **Material adequacy of accumulation** *"reproduction on an extended scale, productivity remaining otherwise constant, can take place only when the part of the surplus-product to be capitalised already contains the material elements of the additional productive capital"* → `EnsureMaterialAdequacy(7800)` on the Spinning Mill 1871 circuit returns `ErrInsufficientMaterialBase` unless the corresponding `mp_sources` already produce enough additional MP to absorb £78 of capitalisation. (The actual social-capital balancing is deferred to Ch. 20–21; Ch. 3 only enforces the per-circuit material-presence check.)
 
 ## Invariants
+
+- **s is derived, in Form III as in Forms I and II (#599):** at the opening and at the close, `SurplusPence == RoundHalfUp(LivingLabourMinutes / 24) - VariablePence`. Form III begins with C′, but C′ is the result of a preceding P; to treat its s as given would sever the form from the production that it presupposes. Only a first investment with neither s nor labour is exempt. The labour is stated by the caller, so the rule secures consistency and does not observe production. [§I, L-Cp2]
 
 - **C'…C' opens with capital-value PLUS surplus-value:** `CommodityCircuit.Initial.Total == ValueOriginal + ValueSurplus` and `ValueSurplus > 0` for every well-formed circuit (a circuit with zero surplus is a degenerate first-investment case, allowed only when explicitly flagged `IsFirstInvestment: true`). [§intro, "C' always inaugurates the circuit as a commodity-capital which is equal to capital-value plus surplus-value"]
 

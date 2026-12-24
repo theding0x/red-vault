@@ -101,3 +101,7 @@ text: "[[12-the-working-period]]"
 - **Communal / state / forced-labour production of long-working-period goods** (ancient roads, canals) — explicitly NOT modelled. Would require a separate ownership-form module.
 - **The Bakewell-type intervention modelled as a productivity improvement that interacts with the labour-process** — Vol. I owns labour-process productivity; Ch. 12 only records the *effect* on the working-day count.
 - **The Hindoo-cow / Manava Dharma Sastra passage** — Marx uses it as a political-cultural illustration of how a society can prefer to lose human life rather than its productive capital base. Recorded as React-panel content, not modelled.
+
+## Amendments (capital-simulator#598)
+
+The natural floor constrains the production span (`SpanDays()` = `ProductionDaysCount`, or `WorkingDayCount` when that is 0), not the count of labour-days (Ch. 13).

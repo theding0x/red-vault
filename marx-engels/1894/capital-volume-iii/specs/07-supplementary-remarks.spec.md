@@ -49,3 +49,7 @@ text: "[[07-supplementary-remarks]]"
 ### Explicitly deferred
 - General rate of profit — Ch. 8–9 (Part II)
 - Counteracting causes of the falling rate — Ch. 14
+
+## Amendments (capital-simulator#598)
+
+An organic change may state `OriginalVariable` and `NewVariable`; with s′ constant the profit moves with v, so the rate can rise with a relatively rising v. With both 0, v is unchanged. The organic-change figures are illustrative.

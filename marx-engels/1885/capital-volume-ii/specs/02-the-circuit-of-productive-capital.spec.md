@@ -92,3 +92,7 @@ text: "[[02-the-circuit-of-productive-capital]]"
 - **Where the additional MP and L come from at the social level** when many capitals capitalise simultaneously — Vol. II Ch. 20–21 (reproduction schemes).
 - **Interest-bearing or credit-form holdings of latent capital** (bank deposits, bills of exchange, securities) — Vol. III. Ch. 2 only models the actual-hoard form; §III flags the other forms but defers them.
 - **The reproduction of the labour-force** that makes `M—L` a draft on future labour — Marx flags this at §I but defers to Vol. II Part Three.
+
+## Amendments (capital-simulator#598)
+
+Revenue, hoard (including what is later capitalised) and reserve (including what is later drawn) are all parts of the s of the circuit's C′ and together cannot exceed it. None can be claimed before C′ is recorded (`ErrNoCommodityCapital`); an excess is `ErrSurplusExceeded`. Since a circuit holds one C′, it is recorded before any capitalisation.

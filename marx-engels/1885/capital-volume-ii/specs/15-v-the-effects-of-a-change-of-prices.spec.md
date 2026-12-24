@@ -96,3 +96,7 @@ Vol. II Ch. 4 named `ValueRevolutionEvent`, `MoneyCapitalSetFree`, and `MoneyCap
 - **Foreign-trade price effects** (devaluation, terms-of-trade shifts) — out of scope; Vol. II abstracts from foreign trade.
 - **Speculation theory proper** — out of scope. `SpeculativeHold` is recorded for completeness but Marx's full treatment of speculation lives in Vol. III.
 - **Asymmetric MP-vs-labour-power price effects in detail** (labour-power price moves much more sluggishly than commodity prices) — Marx flags this briefly; not deeply modelled in Ch. 15.
+
+## Amendments (capital-simulator#598)
+
+The bridge to Ch. 16 does not create or destroy surplus-value: a price movement is `PriceTransferPence`, the adjusted figure is the realised gain `max(s + transfer, 0)`, and a fall beyond s is `CapitalLostPence`. Rates round half-up.

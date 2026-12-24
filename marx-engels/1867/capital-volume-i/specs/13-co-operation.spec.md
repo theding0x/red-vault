@@ -35,7 +35,7 @@ text: "[[13-co-operation]]"
 
 - **§ (para 7)** `"100 men co-operating extend the working-day to 1,200 hours"` → `CollectiveWorkingDay(workers=100, individualMinutes=720) == 72_000` minutes; time-critical tasks are addressed by massing labour at the decisive moment
 
-- **§ (para 8)** `"The payment of 300 workmen at once … requires a greater outlay of capital than does the payment of a smaller number of men, week by week"` → `MinimumCapital(n=300, dailyWagePence=p)` is `300 * p`; for `n=10` it is `10 * p`; ratio 30:1 matches Marx's ratio for constant-capital outlay comparison
+- **§ (para 8)** `"The payment of 300 workmen at once … requires a greater outlay of capital than does the payment of a smaller number of men, week by week"` → `MinimumCapital(n=300, dailyWagePence=p)` is `300 * p`; the point is that all 300 wages must be in hand at once (Marx states no ratio)
 
 ## Invariants
 

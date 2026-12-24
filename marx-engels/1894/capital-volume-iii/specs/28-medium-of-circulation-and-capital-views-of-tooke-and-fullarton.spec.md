@@ -72,3 +72,8 @@ ListCurrencyObservations(ctx) ([]*CurrencyObservation, error)
 ### docs/architecture.md
 - Flip Ch. 28 row from `Pending` to `Done`
 - Add `### Ch. 28 — Medium of Circulation and Capital` section
+
+## Amendment: capital-simulator#596
+
+- No invented thresholds: `ClassifyCurrency` compares the two amounts.
+- `PredominantCurrencyDemand(phase)`: consumer demand predominates in prosperity, capitalist demand in depression (crisis and inactivity); other phases are not ruled on.

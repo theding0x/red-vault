@@ -99,3 +99,7 @@ text: "[[06-iii-costs-of-transportation]]"
 - **Credit-system effects on commodity-supply** (the credit-amplified "bulging supply" that masks stagnation) — Vol. III.
 - **Money's wear-and-replacement at world-money scale** — partially treated; full world-money is Vol. III Part Five.
 - **Distortion of transport-cost classifications by railway companies** (Marx's wry comment on "the railway kings show greater ingenuity in the invention of fantastic species than do botanists and zoologists") — left as a historical note in the React panel; no code modelling.
+
+## Amendments: capital-simulator#600
+
+- **s for the circulation deductions (#600):** `GET /v1/circulation-costs/aggregate?surplus_source=circuit` reads s from the capital's own commodity circuit in simulation-engine and converts it from 100 to 240 pence per pound. `surplus_value_pence` remains, stated at 240; the two are exclusive.

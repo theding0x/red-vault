@@ -189,3 +189,7 @@ text: "[[03-the-circuit-of-commodity-capital]]"
 - **The social-capital reproduction schemes (Department I + Department II)** — Vol. II Ch. 20–21. Ch. 3 only exposes the `SocialCapitalLens` flag and a stub aggregate endpoint; the actual two-department balancing is the keystone of Ch. 20.
 - **Foreign trade as a way of resolving material-adequacy gaps** — Marx flags this parenthetically; deferred to a later treatment, since Vol. II abstracts from foreign trade and Vol. III only touches it.
 - **Joint-stock and state capital aggregation** under the social-capital lens — Marx notes these contribute to social capital; the simulator's `SocialCapitalLens` accepts them but the distinct ownership-form modelling is deferred to Vol. III.
+
+## Amendments: capital-simulator#600
+
+- **The fork capitalises no more than s (#600):** `MoneyBranching.CapitalisedPence ≤ Initial.SurplusPence`, the same bound as `ValidateTerminal`. What M′ fetched above c + v + s and was not spent as revenue is `PriceTransferPence`: value passed from the buyer, not surplus-value (L-CM2). `ReproductionFundPence + RevenuePence + CapitalisedPence + PriceTransferPence == RealisedPence`.

@@ -84,3 +84,7 @@ text: "[[02-exchange]]"
 - The buying and selling of labour-power — Ch. 4+; `agent-service`
 - Price oscillations around value (supply/demand dynamics) — deferred until `simulation-engine` drives ticks
 - Redis hot-cache of price state — deferred until `simulation-engine` tick loop is wired
+
+## Amendments: capital-simulator#600
+
+- **Price derives both values (#600):** `POST /v1/prices` requires `money_commodity_id` to be the crystallised `MoneyCommodity` (409) and takes both SNLTs from commodity-service (503 without it, 422 for an unknown commodity). `commodity_snlt` and `money_snlt` are optional; a stated one that disagrees is refused (422). A price expresses value and cannot assert it.

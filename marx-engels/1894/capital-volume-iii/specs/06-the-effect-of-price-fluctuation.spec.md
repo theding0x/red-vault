@@ -32,6 +32,7 @@ text: "[[06-the-effect-of-price-fluctuation]]"
   → `CapitalRelease{StockMonths: 3, OriginalPricePerUnit: 10, NewPricePerUnit: 7, StockUnits: 1000}.Released == 9000`
 - **§II** When prices rise: same stock quantity requires greater advance; capital tied up increases
   → `CapitalTieUp{StockMonths: 3, OriginalPricePerUnit: 7, NewPricePerUnit: 10, StockUnits: 1000}.TiedUp == 9000`
+- The £10 / £7 stock fixture above is illustrative, not Marx's: Ch. 6 §II gives no stock of months or units and no such price
 
 ## Invariants
 

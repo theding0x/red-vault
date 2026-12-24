@@ -70,3 +70,7 @@ text: "[[09-formation-of-a-general-rate-of-profit-average-rate-of-profit-and-tra
 - Equalisation through market competition and capital mobility — Ch. 10
 - Effect of wage fluctuations on prices of production — Ch. 11
 - Tendency of the general rate to fall — Ch. 13
+
+## Amendments: capital-simulator#600
+
+- **Merchant's capital enters the equalisation (#600):** `commercial_capital` B (default 0) gives `p̄′ = ΣS / (ΣC + B)`. In the social aggregate B draws its pro rata share of ΣS, so that `Σprice + merchant_profit == Σvalue` and `Σaverage profit + merchant_profit == ΣS` (Ch. 17: 1,062 + 18 = 1,080). `MerchantCapitalRequired(purchases, n)` = ⌈purchases / n⌉ states Ch. 18's effect of turnover on B.

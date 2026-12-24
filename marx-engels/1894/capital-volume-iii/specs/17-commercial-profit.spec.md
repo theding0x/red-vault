@@ -73,3 +73,13 @@ ListCommercialProfits(ctx) ([]*CommercialProfit, error)
 ### docs/architecture.md
 - Flip Ch. 17 row from `Pending` to `Done`
 - Add `### Ch. 17 — Commercial Profit` section
+
+## Amendment: capital-simulator#596
+
+A commercial-profit record may name a `money_circuit_id`. The merchant's share, s × Cc / (Cp + Cc), is then a deduction from the surplus-value realised in that circuit, shared with interest, the money-dealer's profit and ground rent; together they may not exceed it.
+
+## Amendments: capital-simulator#600
+
+- **s is the s produced in P (#600):** with `money_circuit_id`, `POST /v1/merchant/commercial-profit` takes s from the circuit (a stated `surplus_value` must equal it) and an omitted `productive_capital` is its c + v; `POST /v1/merchant/price-formation` takes c, v and s from it, and then none may be stated. Without a circuit the figures are the caller's, as for Marx's own examples.
+
+- **Magnitudes are bounded (#600):** each capital and s taken by the Ch. 17 constructors is at most 2,000,000,000 decimal pence (`ErrMagnitudeTooLarge`), so no product leaves int64.

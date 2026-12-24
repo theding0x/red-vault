@@ -76,3 +76,7 @@ type GroundRent struct {
 - **In**: `LandParcel`, `AgriculturalCapitalist`, `Landowner`, `GroundRent` domain types; store CRUD; `POST /v1/rent/parcels`, `GET /v1/rent/parcels/{id}`, `POST /v1/rent/rents`, `GET /v1/rent/rents`; api-gateway proxy `/v1/rent/` → `finance-service:8085`; seed migration with named fixtures.
 - **Out**: specific rent calculation algorithms (those appear in Ch. 38–47); feudal rent forms; share-cropping.
 - **Migrations**: `00058_v3_ch37_rent_schema.sql`, `00059_v3_ch37_rent_seed.sql`.
+
+## Amendment: capital-simulator#596
+
+A ground rent may name a `money_circuit_id`. The rent (minutes, rounded up to the decimal penny) is then a deduction from the surplus-value realised in that circuit, shared with interest, the money-dealer's profit and the merchant's share. Differential and absolute rent records decompose a ground rent and are not counted again.

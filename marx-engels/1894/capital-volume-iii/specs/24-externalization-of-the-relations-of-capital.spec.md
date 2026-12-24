@@ -73,3 +73,9 @@ ListCompoundInterestSchedules(ctx) ([]*CompoundInterestSchedule, error)
 ### docs/architecture.md
 - Flip Ch. 24 row from `Pending` to `Done`
 - Add `### Ch. 24 — Externalization / Fetish Capital` section
+
+## Amendment: capital-simulator#596
+
+- `FormSimpleInterest` charges the principal only; the other forms compound.
+- `AccumulationLimit` = (`WorkdayMinutes` − `NecessaryMinutes`) × `Labourers` × `WorkingDays`: the surplus-labour of all the simultaneously exploitable working days bounds the period's claim.
+- Money columns are decimal pence: Pitt's £250,000 is 25,000,000.

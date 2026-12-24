@@ -74,3 +74,7 @@ ListCapitalReleases(ctx) ([]*CapitalRelease, error)
 ### docs/architecture.md
 - Flip Ch. 32 row from `Pending` to `Done`
 - Add `### Ch. 32 — Money-Capital and Real Capital III` section
+
+## Amendment: capital-simulator#596
+
+- `CauseRevenuePassthrough` never reads as real accumulation, whether or not `Reinvested` is set: revenue awaiting consumption "does not by any means become capital". This supersedes any "Reinvested reading" for that cause.

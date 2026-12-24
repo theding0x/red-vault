@@ -77,3 +77,7 @@ text: "[[01-the-circuit-of-money-capital]]"
 - **Fixed vs. circulating capital** — Vol. II Ch. 8 onward.
 - **Where surplus-value comes from** — already covered in Vol. I Ch. 7 (labour-process & valorisation). Vol. II Ch. 1 *uses* the result; it does not re-derive it. The `ProductiveState` field simply records the magnitudes; the law that c-prime arises from unpaid surplus-labour is enforced by the existing Vol. I machinery, not re-enforced here.
 - **Multi-circuit interaction** (one capitalist's M—C is another's C′—M′) — Vol. II Ch. 18+ (reproduction of total social capital).
+
+## Amendment: capital-simulator#596
+
+- **§I labour-hours.** The fixture's `LabourPowerHours: 3000` cannot be implemented beside §II's figures. 3,000 hours with 1,500 surplus implies s = v, while §II gives s = £78 on v = £50 and £128 of new value. The code keeps the money magnitudes and derives **5,120** hours (£128 at the MELT). Read 5,120 wherever this spec's §I fixture says 3,000.

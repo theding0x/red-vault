@@ -73,3 +73,7 @@ ListMoneyDealingCapitals(ctx) ([]*MoneyDealingCapital, error)
 ### docs/architecture.md
 - Flip Ch. 19 row from `Pending` to `Done`
 - Add `### Ch. 19 — Money-Dealing Capital` section
+
+## Amendment: capital-simulator#596
+
+- `NewMoneyDealingCircuit(moneyAdvanced, generalRateBP)` derives `MoneyReturned` from the general rate; a dealer's M–M′ cannot state a gain of its own.

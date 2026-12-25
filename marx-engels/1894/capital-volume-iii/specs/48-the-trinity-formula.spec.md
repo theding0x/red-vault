@@ -33,7 +33,7 @@ const (
 type RevenueStream struct {
     ID              string            `json:"id"`
     Source          RevenueSourceKind `json:"source"`
-    ApparentRevenueBP int64           `json:"apparent_revenue_bp"` // the fetishized "yield"
+    ApparentRevenueBP int64           `json:"apparent_revenue_bp"` // the revenue as it appears, a "yield" of its source; capital's is after rent
     ActualSourceBP  int64             `json:"actual_source_bp"`    // portion of surplus-value it really represents
     IsFetishised    bool              `json:"is_fetishised"`       // true = surface appearance hides real relation
 }
@@ -58,10 +58,12 @@ type RevenueFetishForm struct {
 
 ## Fixtures
 
-**Full trinity** (100 invested, 20% average profit, 5% interest rate, remaining 15% profit of enterprise, ground-rent = 3%):
-- Capital stream: apparent = interest 5% + profit of enterprise 15% = 20%; actual = surplus-value (labour extraction).
-- Land stream: apparent = ground-rent 3% deducted from profit; actual = portion of surplus-value redirected to landlord.
-- Labour stream: apparent = wages 80 (variable capital); actual = price of labour-power, not of labour itself.
+**Full trinity** (new value v + s = 100: v = 80, s = 20; ground-rent 3, interest 5, profit of enterprise 12; the magnitudes are illustrative, the chapter gives none):
+- `we mean average profit (equal to profit of enterprise plus interest) which is already limited by the deduction of rent from the aggregate profit (identical in mass with aggregate surplus-value); the deduction of rent is assumed` → capital stream: apparent = interest 5 + profit of enterprise 12 = 17; actual = 17 of surplus-value.
+- `Profit of capital (profit of enterprise plus interest) and ground-rent are thus no more than particular components of surplus-value` → land stream: apparent = ground-rent 3; actual = 3 of surplus-value, redirected to the landlord.
+- Labour stream: apparent = wages 80 (variable capital); actual = 0 of surplus-value. Wages are the price of labour-power, not of labour itself.
+- `Added together, these form the sum of social surplus-value` → 17 + 3 = 20 = s; and as `three portions of total value annually produced`, 17 + 3 + 80 = 100 = v + s.
+- Double count: capital 20 + land 3 + labour 80 = 103 against s = 20 → `ErrSurplusNotConserved`, whether capital's actual source is put at 17 or at 20.
 
 Realm of necessity / freedom: if necessary labour = 3hrs, surplus-labour = 3hrs → total day = 6hrs, rate of surplus-labour = 100%. If necessary = 9hrs, surplus = 3hrs → rate = 33⅓%.
 
@@ -69,12 +71,13 @@ Seed IDs: `5eed000000000000004800` (TrinityFormula), `5eed000000000000004801` (R
 
 ## Invariants
 - `TrinityFormula.TotalApparentRevenueBP == sum of all RevenueStream.ApparentRevenueBP`.
-- `TrinityFormula.TotalSurplusValueBP == sum of all RevenueStream.ActualSourceBP` — total surplus-value is partitioned, not created anew, by the formula.
-- `TotalApparentRevenueBP - (TotalSurplusValueBP + VariableCapitalBP) == RentBP` — the apparent revenues **overshoot** newly-created value (v + s) by exactly the ground-rent. Capital's apparent yield is shown pre-rent (the full average profit, 20) and ground-rent (3) appears again as land's "independent" income, so the same rent is counted twice; the overshoot is the *measure of that fetish*, not extra value. Implemented as `CheckConservation`: `FetishOvershoot == Rent`. (The earlier reading `apparent <= v + s` is the one the fetish is designed to violate; it held only while the seed double-counted s as 23 — corrected to 20 by migration `00105` / #377. Reconciled per issue #403.)
+- `TrinityFormula.TotalSurplusValueBP == sum of all RevenueStream.ActualSourceBP` — total surplus-value is partitioned, not created anew, by the formula. `TotalSurplusValueBP` is stated by the caller as the surplus-value produced, and the parts are checked against it: the parts alone cannot show whether 20 + 3 is a surplus-value of 23 or one of 20 with the rent counted twice.
+- For capital and for land, `ApparentRevenueBP == ActualSourceBP`: each revenue is as large as the part of surplus-value it really is.
+- `TotalApparentRevenueBP == TotalSurplusValueBP + VariableCapitalBP` — the three revenues are together the newly-created value, v + s, and no more. Capital's revenue is profit after rent. The fetish is not in the sum. It is that three parts of one value appear to arise from three independent sources, capital, land and labour. Implemented as `CheckConservation`. (Issue #403. An earlier version of this spec set capital's revenue before rent, 20, and took the overshoot 103 − 100 = rent as the measure of the fetish; the text assumes the deduction of rent.)
 - Wages (`RevenueSourceLabour`) recover only the variable capital (v); they are not surplus-value.
 - `RevenueFetishForm.IsFetishised == true` for all three surface relations.
 
 ## Scope
 - **In**: `RevenueSourceKind`, `RevenueStream`, `TrinityFormula`, `RevenueFetishForm` domain types; store CRUD; `POST /v1/revenue/trinity-formulas`, `GET /v1/revenue/trinity-formulas/{id}`, `GET /v1/revenue/fetish-forms`; api-gateway proxy `/v1/revenue/` → `finance-service:8085`; seed with full trinity fixture.
 - **Out**: revenue component analysis (Ch. 49); distribution relations (Ch. 51).
-- **Migrations**: `00095_v3_ch48_trinity_schema.sql`, `00096_v3_ch48_trinity_seed.sql`, and `00105_v3_ch48_trinity_conservation_fix.sql` (#377 — corrects the seed's rent double-count: capital stream `actual` 20→17, formula `total_surplus_value_bp` 23→20, so Σ actual = profit 17 + rent 3 = s = 20).
+- **Migrations**: `00095_v3_ch48_trinity_schema.sql`, `00096_v3_ch48_trinity_seed.sql`, and `00105_v3_ch48_trinity_conservation_fix.sql` (#377 — corrects the seed's rent double-count: capital stream `actual` 20→17, formula `total_surplus_value_bp` 23→20, so Σ actual = profit 17 + rent 3 = s = 20); `00152_v3_ch48_trinity_after_rent.sql` (#403 — capital stream `apparent` 20→17, formula `total_apparent_revenue_bp` 103→100).

@@ -18,7 +18,7 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 | Over-accumulation | `Overaccumulation` | struct | `tendency` | Excess capital (relative or absolute) that yields below-average or zero profit |
 | Capital concentration | `CapitalConcentration` | struct | `tendency` | Growth of individual capital through accumulation of surplus-value |
 | Capital centralisation | `CapitalCentralisation` | struct | `tendency` | Absorption of many small capitals into fewer large capitals through competition and credit |
-| Crisis | `Crisis` | struct | `tendency` | Violent temporary resolution of contradictions; devalues capital, restores conditions for renewed accumulation |
+| Crisis | `Crisis` | struct | `tendency` | Violent temporary resolution of contradictions; writes down constant capital c by a percentage, v and s held as they were; carries `ConstantCapital`, `VariableCapital`, `SurplusValue` (LabourMinutes), from which the rates before and after are derived |
 | Crisis ID | `CrisisID` | named string | `tendency` | 96-bit hex, `NewCrisisID()` |
 | Part III summary | `PartIIISummary` | struct | `tendency` | Aggregates trajectory, counteracting scenarios, and crisis events into a complete model of the law |
 
@@ -32,15 +32,17 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
   → `CapitalConcentration{InitialC: 1000000, SurplusValueRate: 2000, Periods: 3}.FinalC > InitialC`
 - **§centralisation** Ten capitals of 100,000 absorbed into one of 1,000,000 through competition
   → `CapitalCentralisation{AbsorbedCapitals: 10, AbsorbedSize: 100000}.ResultingCapital == 1000000`
-- **§crisis** Crisis devalues constant capital by 30%; restores p' from 10% to 14%
-  → `Crisis{ConstantCapitalWritedown: 30, PreCrisisProfitRate: 1000}.PostCrisisProfitRate ≈ 1429` (bp)
+- **§III** `the depreciation of the elements of constant capital would itself tend to raise the rate of profit`: 80c + 20v + 10s, c written down by 30% to 56 (illustrative figures; the chapter gives none)
+  → `Crisis{ConstantCapitalWritedown: 30, ConstantCapital: 80, VariableCapital: 20, SurplusValue: 10}`: `PreCrisisProfitRate == 1000`, `PostCrisisProfitRate == 1316` (bp; 10/76)
 
 ## Invariants
 
 - `InternalContradiction.IsCoexistent == true` for `KindFallingRateRisingMass` when C grows [§I]
 - `Overproduction.UnrealisedValue == ExcessCommodityValue - RealisableValue` [§over-production]
 - `CapitalConcentration.FinalC > CapitalConcentration.InitialC` [§concentration]
-- `Crisis.PostCrisisProfitRate > Crisis.PreCrisisProfitRate` (crisis restores conditions temporarily) [§crisis]
+- `Crisis.PreCrisisProfitRate == s / (c + v)` and `Crisis.PostCrisisProfitRate == s / ((1 - w)c + v)`, in basis points rounded half up; only c is written down, never v [§III]
+- `Crisis.PostCrisisProfitRate > Crisis.PreCrisisProfitRate` when c > 0 and s > 0, up to basis-point rounding (crisis restores conditions temporarily) [§III]
+- `Crisis.ConstantCapitalWritedown` is an integer percentage from 1 to 99; c, v, s ≥ 0 and c + v > 0 [structural]
 - `PartIIISummary.Trajectory` references a `CompositionTrajectory` from Ch. 13 [structural]
 
 ## Scope

@@ -78,3 +78,7 @@ ListCommercialCapitals(ctx) ([]*CommercialCapital, error)
 ### docs/architecture.md
 - Flip Ch. 16 row from `Pending` to `Done`
 - Add `### Ch. 16 — Commercial Capital` section
+
+## Amendments: capital-simulator#600
+
+- **The pure form only (#600, supersedes the four-function enum above):** *"We obtain its pure form after stripping it of all these incidental functions."* `NewCommercialCapital` accepts `FunctionRealisation` alone and returns `ErrIncidentalFunction` (422) for storage, transport and distribution, which Vol. II Ch. 6 models in market-service. The other values remain so that older records can be read.

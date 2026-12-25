@@ -32,6 +32,7 @@ text: "[[22-national-differences-of-wages]]"
 - `StandardiseWage(w, ref).Amount == w.NominalPence * ref / w.WorkingDayMinutes` — standardisation is a proportional reduction to the reference day length
 - `ComputeRelativePrice(w, ni).Ratio` is inversely related to `ni.Factor`: higher national intensity → lower relative price of labour despite potentially higher nominal wage
 - `SpindleRatio.SpindlesPerWorker > 0` — must be positive; GB 74 > all continental entries in Redgrave's table
+- Seeds carry a day-wage and an intensity only for Great Britain and the Oldenburg mill, the comparison the text gives magnitudes for. The other countries appear only in the spindle table
 
 ## Scope
 

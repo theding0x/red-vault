@@ -44,6 +44,7 @@ text: "[[01-the-circuit-of-money-capital]]"
 - **C′ = C + c:** `CommodityCapital.Total() == CommodityCapital.ValueOriginal + CommodityCapital.ValueSurplus`. The commodity-capital carries its capitalist birthmark in its internal composition, not its absolute price. [§III]
 - **M′ = M + m closes a valorising circuit:** `Realisation.SurplusRealised() == RealisedPence - MoneyAdvance.Amount`. Positive ⇒ valorising; zero ⇒ simple reproduction; negative ⇒ loss. [§III]
 - **Phases are linear and non-skipping:** `MoneyCircuit.Phases` must appear in order M → M-C → P → C′ → C′—M′ → M′. `TransitionTo()` returns `ErrInvalidPhaseTransition` on attempts to skip P or re-enter a completed phase. [§I introduction]
+- A sourced purchase sends into P exactly what was advanced: `v` is the wage bill of the named labour-power purchase (with its at/below/above-value reading), `c` is commodity-service's value of the named quantity of means of production, and a value that is not a whole number of pence is refused, not rounded
 
 ## Scope
 
@@ -77,3 +78,7 @@ text: "[[01-the-circuit-of-money-capital]]"
 - **Fixed vs. circulating capital** — Vol. II Ch. 8 onward.
 - **Where surplus-value comes from** — already covered in Vol. I Ch. 7 (labour-process & valorisation). Vol. II Ch. 1 *uses* the result; it does not re-derive it. The `ProductiveState` field simply records the magnitudes; the law that c-prime arises from unpaid surplus-labour is enforced by the existing Vol. I machinery, not re-enforced here.
 - **Multi-circuit interaction** (one capitalist's M—C is another's C′—M′) — Vol. II Ch. 18+ (reproduction of total social capital).
+
+## Amendment: capital-simulator#596
+
+- **§I labour-hours.** The fixture's `LabourPowerHours: 3000` cannot be implemented beside §II's figures. 3,000 hours with 1,500 surplus implies s = v, while §II gives s = £78 on v = £50 and £128 of new value. The code keeps the money magnitudes and derives **5,120** hours (£128 at the MELT). Read 5,120 wherever this spec's §I fixture says 3,000.

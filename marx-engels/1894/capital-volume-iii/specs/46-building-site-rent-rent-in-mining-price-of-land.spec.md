@@ -44,7 +44,7 @@ type BuildingSiteRent struct {
 type MiningRent struct {
     ID                  string `json:"id"`
     ParcelID            string `json:"parcel_id"`
-    OreGrade            int    `json:"ore_grade"`            // richness of vein, 1 = worst (no rent)
+    OreGrade            int    `json:"ore_grade"`            // richness of vein, 1 = worst (no differential rent)
     AnnualRentLabourMinutes int64 `json:"annual_rent_labour_minutes"`
     SurplusProfitBP     int64  `json:"surplus_profit_bp"`
 }
@@ -75,7 +75,7 @@ type LandPriceScenario struct {
 
 **Building site** (London, Edward Capps 1857): Ground lease £300/yr; improvements allow landlord to raise to £400-450/yr; improved ground-rent = £100-150/yr. Lease 99 years → reversion to original landlord.
 
-**Mining** (Scotland, Adam Smith): Worst coal mine — yield barely covers wages and profit, no rent; landlord cannot let it to anyone willing to pay rent.
+**Mining** (Scotland, Adam Smith): Worst coal mine — yield barely covers wages and profit, no rent; landlord cannot let it to anyone willing to pay rent. `They afford some profit to the undertaker of the work, but no rent to the landlord` → OreGrade 1, AnnualRentLabourMinutes 0; a positive rent on grade 1 → `ErrMarginalMineRent`.
 
 **Monopoly price rent** (fine Burgundy): 100 bottles, value £200, sold at £400 due to buyer demand → monopoly rent = £200.
 
@@ -88,11 +88,12 @@ Seed IDs: `5eed000000000000004600` (BuildingSiteRent, London ground lease), `5ee
 - `MonopolyPriceRent.MonopolyRentLabourMinutes == MonopolySalePriceLabourMinutes - ValueLabourMinutes` (must be ≥ 0).
 - `LandPriceScenario.NewLandPriceBP == NewAnnualRentBP × 10000 / NewInterestRateBP` (capitalised-rent formula).
 - `BuildingSiteRent.LeaseTermYears` default 99 (English convention); after expiry land + buildings revert to landlord.
-- `MiningRent.AnnualRentLabourMinutes == 0` for the worst (marginal) mine — same law as worst agricultural soil.
+- `MiningRent.AnnualRentLabourMinutes == 0` for the worst (marginal) mine — same law as worst agricultural soil. `MiningRent` is differential rent only; an absolute rent on such a mine (Ch. 45) is recorded as an `AbsoluteRent`.
+- `MiningRent.AnnualRentLabourMinutes > 0` requires `SurplusProfitBP > 0`: the proprietor `will wrest this surplus-profit from functioning capital in the form of rent`, so without a surplus-profit there is no differential rent. The magnitudes are not compared, because the rent is in labour-minutes and the surplus-profit in basis points.
 - Building site rent is a form of differential rent: determined by location differences, not absolute site value.
 
 ## Scope
 
 - **In**: `LandPriceScenarioKind`, `BuildingSiteRent`, `MiningRent`, `MonopolyPriceRent`, `LandPriceScenario` domain types; store CRUD; `POST /v1/rent/building-rents`, `POST /v1/rent/mining-rents`, `POST /v1/rent/monopoly-rents`, `POST /v1/rent/land-price-scenarios`, `GET /v1/rent/land-price-scenarios`; function `CapitalisedLandPrice(annualRent, interestRateBP int64) int64`; seed with London building lease, Scottish coal mine, Burgundy vineyard.
 - **Out**: historical genesis (Ch. 47); revenue and trinity formula (Part VII).
-- **Migrations**: `00076_v3_ch46_land_price_schema.sql`, `00077_v3_ch46_land_price_seed.sql`.
+- **Migrations**: `00091_v3_ch46_land_price_schema.sql`, `00092_v3_ch46_land_price_seed.sql`.

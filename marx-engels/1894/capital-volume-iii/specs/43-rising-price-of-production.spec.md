@@ -38,7 +38,7 @@ type RisingPriceDR2Outcome struct {
     TotalCapitalShillings int64             `json:"total_capital_shillings"`
     TotalRentShillings   int64              `json:"total_rent_shillings"`
     TotalOutputBushels   int64              `json:"total_output_bushels"`
-    PricePerBushelShillings int64           `json:"price_per_bushel_shillings"`
+    PricePerBushelPence   int64            `json:"price_per_bushel_pence"` // 12 to the shilling, since 7½s is not whole
 }
 
 type RentSequence struct {
@@ -74,19 +74,33 @@ Total rental = 120 shillings. Regulating price = 6s/bushel.
 
 Five cases where total rent doubles (Table XII, XVIII, XIX, XX, XXI); four where it more-than-doubles (Tables XV, XXII, XXIII, XXIV); one where it rises but not double (Table XIV); three where it stays the same (Tables XIII, XVI, XVII).
 
-Eventuality B: Inferior soil `a` (producing 7 bu at 6s) enters; A yields rent n, B yields n+m, etc. RentSequence: n:n+m:n+2m:n+3m.
+Eventuality B: Inferior soil `a` enters and regulates; A yields rent n, B yields n+m, etc. RentSequence: n:n+m:n+2m:n+3m.
 
-Seed IDs: `5eed000000000000004300` (Table XI baseline entry for A), `5eed000000000000004301` (Table XI entry E), `5eed000000000000004302` (RentSequence Table XI), `5eed000000000000004303` (RisingPriceDR2Outcome Eventuality B Variant 1).
+Table XXII (Eventuality B, Variant 1: second 50s on every soil, same productivity as the first). `Table XXII, rent = 15 × 30 = 450 shillings` → n = m = 30s. The vault text has lost the table itself, so its rows are worked out from that sum: price of production per acre 2 × 60 = 120s; A yields 20 bu and rent 30s, so the price is (120 + 30) ÷ 20 = 7½s, and a yields 120 ÷ 7½ = 16 bu.
+
+| Soil | Capital (s) | Yield (bu) | Price (s/bu) | Rent (s) |
+|------|-------------|------------|--------------|----------|
+| a    | 100         | 16         | 7½           | 0        |
+| A    | 100         | 20         | 7½           | 30       |
+| B    | 100         | 24         | 7½           | 60       |
+| C    | 100         | 28         | 7½           | 90       |
+| D    | 100         | 32         | 7½           | 120      |
+| E    | 100         | 36         | 7½           | 150      |
+
+→ RisingPriceDR2Outcome{Variant 3, capital 600s, rent 450s, output 156 bu, price 90d}. The price has risen from 72d (6s).
+
+Seed IDs: `5eed000000000000004300`–`4304` (Table XI entries A to E), `5eed000000000000004305` (RentSequence Table XI), `5eed000000000000004306` (RisingPriceDR2Outcome Eventuality B Variant 1, Table XXII).
 
 ## Invariants
 
 - `RentSequence`: rent at grade g = BaseRent + (g-1) × Increment; rent is never determined by absolute yield but by yield *differences* from the rentless regulating soil.
 - `TotalRentShillings` ≥ original rental for all cases except when the poorest soil is excluded (A/B ejected → their positive rents vanish).
+- In the fixture (not checked on input, since other prices need not be whole pence): proceeds (output × price) == price of production (capital + 20%) + rent; Table XXII: 156 × 7½ = 1170 = 720 + 450.
 - `EngelsTableEntry` with `SoilGradeLabel == "A"` and no inferior soil: `RentShillings == 0`.
 - Compensation: in cases where price rises, money-rent × output is constant (price and quantity are inversely proportional when productivity decreases at the same rate).
 
 ## Scope
 
-- **In**: `RisingPriceVariant`, `RisingPriceDR2Outcome`, `RentSequence`, `EngelsTableEntry` domain types; store CRUD; `POST /v1/rent/rising-price-outcomes`, `GET /v1/rent/engels-tables`; function `ComputeRentSequence(baseRent, increment int64, numGrades int) []int64`; seed with Table XI.
+- **In**: `RisingPriceVariant`, `RisingPriceDR2Outcome`, `RentSequence`, `EngelsTableEntry` domain types; store CRUD; `POST /v1/rent/rising-price-outcomes`, `GET /v1/rent/engels-tables`; function `ComputeRentSequence(baseRent, increment int64, numGrades int) []int64`; seed with Table XI and the totals of Table XXII.
 - **Out**: absolute rent (Ch. 45); price of land (Ch. 46).
-- **Migrations**: `00070_v3_ch43_dr2_rising_schema.sql`, `00071_v3_ch43_dr2_rising_seed.sql`.
+- **Migrations**: `00085_v3_ch43_dr2_rising_schema.sql`, `00086_v3_ch43_dr2_rising_seed.sql`, `00156_v3_ch43_dr2_table_xxii.sql` (#625).

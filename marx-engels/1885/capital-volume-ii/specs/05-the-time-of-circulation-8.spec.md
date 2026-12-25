@@ -85,7 +85,7 @@ text: "[[05-the-time-of-circulation-8]]"
   2. Three natural-process examples (grain ripening, wine fermenting, leather tanning) with their canonical durations.
   3. A "perishability cliff" widget: a `SellingPhase` timer counts down against a configurable `Perishability.WindowNanos`; once the timer expires, the commodity flips to `OutcomeSpoiled`.
   4. A toggle that collapses `CirculationTimeNanos` to 0 (the payment-on-delivery limit case), showing the corresponding rise in `ActiveFractionBasisPoints`.
-- Seed migration `NNNNN_v2_ch05_seed.sql`: one `TurnoverTime` for the Spinning Mill 1871 industrial capital; three `NaturalProcessSpan` exemplars (grain, wine, leather); two `Perishability` rows (milk = 2 days, beer = 7 days, yarn = none); one `LatentProductiveCapital` row (£50 cotton stockpile). Seed IDs use the `5eed00000000000000` magic-prefix convention with a `v2-ch05` suffix.
+- Seed migration `NNNNN_v2_ch05_seed.sql`: one `TurnoverTime` for the Spinning Mill 1871 industrial capital; three `NaturalProcessSpan` exemplars (grain, wine, leather), each on its own `TurnoverTime` (they are three different branches, none of them spinning); two `Perishability` rows (milk = 2 days, beer = 7 days, yarn = none); one `LatentProductiveCapital` row (£50 cotton stockpile). Seed IDs use the `5eed00000000000000` magic-prefix convention with a `v2-ch05` suffix.
 
 ### Explicitly deferred to later chapters
 

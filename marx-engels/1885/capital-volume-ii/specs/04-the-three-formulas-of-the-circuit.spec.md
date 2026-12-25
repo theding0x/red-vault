@@ -47,6 +47,8 @@ text: "[[04-the-three-formulas-of-the-circuit]]"
 
 ## Invariants
 
+- **One C′, three circuits (#599):** every circuit an `IndustrialCapital` names exists, and those that have recorded a C′ record the same c + v and the same s; otherwise `ErrDivergentCommodityCapital`. The three forms are moments of one capital, so a difference among them is not a second point of view but a second capital. Unnamed circuits are not compared.
+
 - **The three circuits coexist:** for any `IndustrialCapital` in steady state (i.e., not at first investment), the most recent `StageDistribution` has `MoneyPence > 0 && ProductionPence > 0 && CommodityPence > 0`. [§intro, "every individual industrial capital is present simultaneously in all three circuits"]
 
 - **Total capital is conserved across stages:** `StageDistribution.MoneyPence + ProductionPence + CommodityPence == IndustrialCapital.TotalPence` at every snapshot. [§intro, "the magnitude of the available capital determines the dimensions of the process of production"]

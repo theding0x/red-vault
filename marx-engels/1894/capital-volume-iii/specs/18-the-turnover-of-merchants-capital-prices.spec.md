@@ -73,3 +73,7 @@ ListMerchantTurnovers(ctx) ([]*MerchantTurnover, error)
 ### docs/architecture.md
 - Flip Ch. 18 row from `Pending` to `Done`
 - Add `### Ch. 18 — Turnover of Merchant's Capital` section
+
+## Amendments: capital-simulator#600
+
+- **The stored general rate (#600):** `POST /v1/merchant/turnover` and `/turnover-effect` accept `general_rate_id`; the record is then the source of `general_rate_bp`, and a different stated rate is refused (422).

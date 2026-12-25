@@ -36,7 +36,7 @@ type RentHistoricalForm struct {
     Stage           RentFormStage `json:"stage"`
     Name            string        `json:"name"`            // "labour-rent", "product-rent", etc.
     CoercionKind    string        `json:"coercion_kind"`   // "extra-economic", "economic", "contractual"
-    SurplusForm     string        `json:"surplus_form"`    // "direct_labour", "product", "money", "profit_deduction"
+    SurplusForm     string        `json:"surplus_form"`    // "direct_labour", "product", "money", "surplus_profit" (stage 4)
     ExampleRegion   string        `json:"example_region"`
     ExamplePeriod   string        `json:"example_period"`
 }
@@ -68,7 +68,7 @@ type SmallPeasantProduction struct {
 
 **Money-rent** (England, 15th–17th CE): fixed money sum paid annually; peasant sells produce on market. DrivingForce = "market integration, urban demand". ExampleRegion = "England, France". ExamplePeriod = "15th–17th century".
 
-**Capitalist rent** (England, 18th–19th CE): farmer-capitalist leases land, employs wage-labourers; landlord receives pure ground-rent. ExampleRegion = "England". ExamplePeriod = "18th century onward".
+**Capitalist rent** (England, 18th–19th CE): farmer-capitalist leases land, employs wage-labourers; landlord receives pure ground-rent. `it descends to a mere excess of this surplus-labour over that portion of it appropriated by the exploiting capitalist in the form of profit` → SurplusForm = "surplus_profit". ExampleRegion = "England". ExamplePeriod = "18th century onward".
 
 **Small peasant** (France, 19th CE): peasant owns 5-acre plot; income = undifferentiated — includes rent (£2/acre), profit (£1/acre), wages (£3/acre). IsConflated = true.
 
@@ -81,9 +81,10 @@ Seed IDs: `5eed000000000000004700` (RentHistoricalForm Labour), `5eed00000000000
 - `SmallPeasantProduction.TotalIncomeBP == RentComponentBP + ProfitComponentBP + WagesComponentBP`.
 - `SmallPeasantProduction.IsConflated == true` iff peasant is simultaneously owner, capitalist, and labourer.
 - Capitalist ground-rent (`RentFormStage == 4`) requires: landowner ≠ capitalist ≠ worker (three-class separation).
+- Capitalist ground-rent (`RentFormStage == 4`) has `SurplusForm == "surplus_profit"`: it is an excess over the average profit, not a deduction from it. A payment that cuts into the average profit `does not constitute rent, but a deduction from profit` (section I); Ch. 45 says the same of the rent of the worst soil, `neither a deduction from wages nor from the average profit of capital`.
 
 ## Scope
 
 - **In**: `RentFormStage`, `RentHistoricalForm`, `HistoricalRentTransition`, `SmallPeasantProduction` domain types; store CRUD; `GET /v1/rent/historical-forms`, `GET /v1/rent/historical-transitions`, `POST /v1/rent/small-peasant-productions`; seed with four rent stages, two transitions, and French peasant example; update `docs/architecture.md` Part VI row to `Done`.
 - **Out**: Part VII revenue analysis (Ch. 48–52).
-- **Migrations**: `00078_v3_ch47_rent_genesis_schema.sql`, `00079_v3_ch47_rent_genesis_seed.sql`.
+- **Migrations**: `00093_v3_ch47_rent_genesis_schema.sql`, `00094_v3_ch47_rent_genesis_seed.sql`, `00153_v3_ch47_rent_surplus_profit.sql` (#624 — the seeded capitalist stage's `surplus_form` from `profit_deduction` to `surplus_profit`).

@@ -35,6 +35,7 @@ text: "[[02-the-rate-of-profit]]"
 - `ProfitRateAnalysis.ProfitRate <= ProfitRateAnalysis.SurplusValueRate` always [§2]
 - `ProfitRateAnalysis.ProfitRate == ProfitRateAnalysis.SurplusValueRate` only when `ConstantCapital == 0` [§2]
 - `MystificationDegree == (SurplusValueRate - ProfitRate) * 10000 / SurplusValueRate` [§2]
+- `p' = s/(c+v)` may be reckoned on a money circuit's own `c`, `v` and `s` (`money_circuit_id`); the caller then states none of them
 
 ## Scope
 

@@ -17,7 +17,7 @@ text: "[[14-counteracting-influences]]"
 | Exploitation intensity effect | `ExploitationIntensityEffect` | struct | `tendency` | Rise in s' (longer working day, more intensity) that slows p' fall |
 | Constant capital cheapening | `ConstantCapitalCheapening` | struct | `tendency` | Productivity gain reduces value of constant capital elements; lowers C, raises p' |
 | Foreign trade effect | `ForeignTradeEffect` | struct | `tendency` | Cheaper inputs and higher colonial s' partially counter falling p' in home country |
-| Counteracting scenario | `CounteractingScenario` | struct | `tendency` | Applies one or more forces to a `CompositionTrajectory`; shows modified p' path |
+| Counteracting scenario | `CounteractingScenario` | struct | `tendency` | Applies one or more forces to a `CompositionTrajectory`. The forces act on c, v and s cumulatively from the second period on: §I and §IV raise s, §II moves part of v from wages to s, §III and §V cheapen c, §VI stays outside. How much each does per period is a calibration of the code, not a figure of Marx's |
 | Counteracting scenario ID | `CounteractingScenarioID` | named string | `tendency` | 96-bit hex, `NewCounteractingScenarioID()` |
 
 ## Fixtures
@@ -31,10 +31,15 @@ text: "[[14-counteracting-influences]]"
   → `ForeignTradeEffect{CheapeningFactor: 80, SRateBoost: 2000}.NetProfitRateEffect > 0`
 - **§VI** Stock capital (railways etc.) yields only interest, not average profit; excluded from general rate levelling
   → `CounteractingForce{Kind: KindStockCapital}.ExcludedFromGeneralRate == true`
+- **§V, conclusion** `counter-effects, which hamper, retard, and partly paralyse this fall`: v = 100, s' = 100%, c = 50, 100, 200, 300, 400, with forces I–V acting
+  → `CounteractingScenario.BaseTrajectory.ProfitRates == [6667, 5000, 3333, 2500, 2000]` (bp; falls 70% of its starting level), `CounteractingScenario.ModifiedRates == [6667, 5440, 3986, 3295, 2913]` (bp; falls 56%). The c series and the modified rates are illustrative, not Marx's
 
 ## Invariants
 
 - `CounteractingForce` does not abolish the law, only retards it: `CounteractingScenario.FinalProfitRate < CounteractingScenario.InitialProfitRate` after many periods even with all forces active [§general]
+- Retardation: with at least one of forces I–V, `(InitialProfitRate - FinalProfitRate) / InitialProfitRate` is smaller than the same relative fall of `BaseTrajectory.ProfitRates`, up to basis-point rounding; a uniform rise of the whole path does not satisfy this [§V, conclusion]
+- `CounteractingScenario.ModifiedRates[0] == BaseTrajectory.ProfitRates[0]`: the first period is the starting-point, where no force has acted yet [structural]
+- `KindStockCapital` changes no element of `ModifiedRates` [§VI]
 - `ExploitationIntensityEffect.ModifiedProfitRate > BaselineProfitRate` for same C [§I]
 - `ConstantCapitalCheapening.NewProfitRate > OldProfitRate` when `NewC < OldC` and s, v unchanged [§III]
 - `CounteractingScenario.Forces` length ≥ 1 [structural]

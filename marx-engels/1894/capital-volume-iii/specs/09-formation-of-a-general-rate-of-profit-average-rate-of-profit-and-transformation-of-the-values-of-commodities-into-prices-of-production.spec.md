@@ -15,12 +15,12 @@ text: "[[09-formation-of-a-general-rate-of-profit-average-rate-of-profit-and-tra
 | General rate of profit | `GeneralProfitRate` | struct | `avgprofit` | Weighted average of all sphere rates; p̄' = ΣS / ΣC |
 | General rate ID | `GeneralProfitRateID` | named string | `avgprofit` | 96-bit hex, `NewGeneralProfitRateID()` |
 | Average profit | `AverageProfit` | struct | `avgprofit` | Profit at the general rate for a given capital: p = C × p̄' |
-| Price of production | `PriceOfProduction` | struct | `avgprofit` | k + average profit; the transformed form of value under competition |
+| Price of production | `PriceOfProduction` | struct | `avgprofit` | k + p̄' × capital advanced (not merely consumed); the transformed form of value under competition |
 | Price of production ID | `PriceOfProductionID` | named string | `avgprofit` | 96-bit hex, `NewPriceOfProductionID()` |
-| Value-price deviation | `ValuePriceDeviation` | struct | `avgprofit` | Difference between commodity value and price of production; positive for high-v spheres, negative for high-c spheres |
+| Value-price deviation | `ValuePriceDeviation` | struct | `avgprofit` | Difference between commodity value and price of production; price − value: positive for high-c spheres, negative for high-v spheres |
 | Social capital aggregate | `SocialCapitalAggregate` | struct | `avgprofit` | Collection of production spheres; computes general rate and prices of production |
-| Higher-composition capital | `HigherCompositionCapital` | const of `CompositionKind` | `avgprofit` | c proportion > social average; price of production < value |
-| Lower-composition capital | `LowerCompositionCapital` | const of `CompositionKind` | `avgprofit` | v proportion > social average; price of production > value |
+| Higher-composition capital | `HigherCompositionCapital` | const of `CompositionKind` | `avgprofit` | c proportion > social average; price of production > value |
+| Lower-composition capital | `LowerCompositionCapital` | const of `CompositionKind` | `avgprofit` | v proportion > social average; price of production < value |
 | Average-composition capital | `AverageCompositionCapital` | const of `CompositionKind` | `avgprofit` | price of production = value |
 
 ## Fixtures
@@ -31,23 +31,30 @@ text: "[[09-formation-of-a-general-rate-of-profit-average-rate-of-profit-and-tra
 - **§five-spheres** Price of production for each sphere = cost-price + 22:
   sphere I value = 120, price of prod = 122 → deviation +2
   sphere III value = 140, price of prod = 122 → deviation −18
-  → `PriceOfProduction{CostPrice: 100, GeneralRate: 2200}.Price == 122`
+  → `PriceOfProduction{CostPrice: 100, CapitalAdvanced: 100, GeneralRate: 2200}.Price == 122`
   → `ValuePriceDeviation{Value: 140, PriceOfProduction: 122}.Deviation == -18`
 - **§weighted-average** A = 200 cap, 25v%; B = 300, 40v%; C = 1000, 15v%; D = 4000, 10v%
   → weighted p̄' = (50+120+150+400) / 5500 = 720/5500 ≈ 13.09%
   → `SocialCapitalAggregate.WeightedGeneralRate ≈ 1309` (bp)
-- **§price-formula** k = 300, p̄' = 15% → price of production = 300 + 300×15/100 = 345
-  → `PriceOfProduction{CostPrice: 300, GeneralRate: 1500}.Price == 345`
+  → average profits sum to 720 and prices of production to 6,220, with no rounding residue
+- **§used-up c** the same five spheres, of whose constant capital only 50, 51, 51, 40 and 10 pass into the product
+  → cost-prices 70, 81, 91, 55, 15; values 90, 111, 131, 70, 20; average profit 22 each
+  → prices of production 92, 103, 113, 77, 37; Σ prices == Σ values == 422
+- **§price-formula** "a capital of 500, of which 100 is fixed capital", 10% of it worn out; average profit 10%: "410 cost-price plus (10% profit on 500) 50 = 460"
+  → `PriceOfProduction{CostPrice: 410, CapitalAdvanced: 500, GeneralRate: 1000}.Price == 460`
+- **§price-formula** all capital used up: k = C = 300, p̄' = 15% → price of production = 300 + 300×15/100 = 345
+  → `PriceOfProduction{CostPrice: 300, CapitalAdvanced: 300, GeneralRate: 1500}.Price == 345`
 
 ## Invariants
 
 - `GeneralProfitRate.Rate == SumSurplusValues * 10000 / SumTotalCapitals` (weighted) [§nine]
 - Sum of all prices of production == sum of all commodity values [§nine] (`SocialCapitalAggregate.TotalPricesOfProduction == SocialCapitalAggregate.TotalValues`)
 - Sum of all average profits == sum of all surplus-values [§nine]
-- `PriceOfProduction.Price == CostPrice + CostPrice * GeneralRate / 10000` [§formula]
+- `PriceOfProduction.Price == CostPrice + CapitalAdvanced * GeneralRate / 10000` [§formula]: the profit falls "on the total capital invested (not merely consumed)". `CapitalAdvanced == CostPrice` only where the whole constant capital passes into the product
+- Within a `SocialCapitalAggregate`, each profit is the capital's share of ΣS itself, not of the rounded rate; the rounding residue is assigned, so both sums above hold exactly
 - For average-composition sphere: `PriceOfProduction.Price == CommodityValue` [§nine]
-- For higher-composition sphere: `PriceOfProduction.Price < CommodityValue` [§nine]
-- For lower-composition sphere: `PriceOfProduction.Price > CommodityValue` [§nine]
+- At an equal s', for higher-composition sphere: `PriceOfProduction.Price > CommodityValue` [§nine]
+- At an equal s', for lower-composition sphere: `PriceOfProduction.Price < CommodityValue` [§nine]
 
 ## Scope
 
@@ -63,3 +70,7 @@ text: "[[09-formation-of-a-general-rate-of-profit-average-rate-of-profit-and-tra
 - Equalisation through market competition and capital mobility — Ch. 10
 - Effect of wage fluctuations on prices of production — Ch. 11
 - Tendency of the general rate to fall — Ch. 13
+
+## Amendments: capital-simulator#600
+
+- **Merchant's capital enters the equalisation (#600):** `commercial_capital` B (default 0) gives `p̄′ = ΣS / (ΣC + B)`. In the social aggregate B draws its pro rata share of ΣS, so that `Σprice + merchant_profit == Σvalue` and `Σaverage profit + merchant_profit == ΣS` (Ch. 17: 1,062 + 18 = 1,080). `MerchantCapitalRequired(purchases, n)` = ⌈purchases / n⌉ states Ch. 18's effect of turnover on B.

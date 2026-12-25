@@ -53,7 +53,7 @@ type SurplusValuePartition struct {
 
 Aggregate annual social capital: c=6000, v=1500, s=1500. Total value=9000. New value=3000 (v+s). Revenue limit = 3000. Constant capital 6000 must be reproduced entirely; 3000 distributable as wages (1500) + profit+rent (1500).
 
-Surplus-value partition: s=1500 → profit of enterprise=900, interest=300, ground-rent=300. Total = 1500 ✓.
+Surplus-value partition (illustrative; Marx gives no split): s=1500 → profit of enterprise=900, interest=300, ground-rent=300. Total = 1500 ✓.
 
 Smith's error: resolves 9000 into wages+profit+rent without accounting for c=6000 replacement → error of 6000.
 

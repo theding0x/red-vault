@@ -32,7 +32,7 @@ text: "[[08-constant-capital-and-variable-capital]]"
 
 - **§1** `"the 36 lbs. of cotton absorb only the same amount of labour as formerly did the 6 lbs."` → `ConstantCapital` value is fixed by the SNLT at time of production, not by the productivity of the labour that processes it.
 
-- **§1** `"Suppose a machine to be worth £1,000, and to wear out in 1,000 days. Then one thousandth part of the value of the machine is daily transferred to the day's product."` → `Instrument{OriginalValue: 100_000 /* pence */, ServiceLifeDays: 1000}` → daily `TransferredValue` = `100` pence (= 1 LabourMinutes equivalent at prevailing SNLT).
+- **§1** `"Suppose a machine to be worth £1,000, and to wear out in 1,000 days. Then one thousandth part of the value of the machine is daily transferred to the day's product."` → `Instrument{OriginalValue: 2_400_000 /* LabourMinutes; £1,000 at £1 = 2,400 */, ServiceLifeDays: 1000}` → daily `TransferredValue` = `2400` LabourMinutes.
 
 - **§2** `"That part of capital ... which is represented by the means of production ... does not, in the process of production, undergo any quantitative alteration of value. I therefore call it the constant part of capital, or, more shortly, constant capital."` → `ConstantCapital.TransferredValue(qty) == originalValue` (no increment); `DecomposeProductValue.Constant == sum of all transferred values`.
 

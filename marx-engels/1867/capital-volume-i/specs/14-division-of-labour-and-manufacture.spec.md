@@ -35,7 +35,7 @@ text: "[[14-division-of-labour-and-manufacture]]"
 
 - **§2 (type manufacture proportionality)** `"there are four founders and two breakers to one rubber: the founder casts 2,000 type an hour, the breaker breaks up 4,000, and the rubber polishes 8,000"` → `ProportionalGroupSize(roles=[founder@2000/hr, breaker@4000/hr, rubber@8000/hr], targetOutput=8000)` returns `{founder: 4, breaker: 2, rubber: 1}`; product of each group's rate × headcount equals `8000`
 
-- **§2 (serial manufacture — needle wire)** Wire passes through 72 different detail workmen. → `Manufacture{Form: "serial", Roles: [r1..r72]}` with `len(Roles) == 72`; `ManufactureProductivePower` is strictly greater than the same 72 workers performing all 72 ops sequentially in isolation
+- **§2 (serial manufacture — needle wire)** Wire passes through 72 different detail workmen. → `Manufacture{Form: "serial", Roles: [r1..r72]}` with `len(Roles) == 72`; a recorded `productive_power_factor > 1` makes `ManufactureProductivePower` exceed that of the same 72 workers in isolation
 
 - **§3 (glass furnace group)** A glass "hole" consists of 5 detail workers (bottlemaker, blower, gatherer, putter-up, taker-in); the whole group is paralysed if any one is absent. → `CollectiveLabourer{Roles: [bottlemaker, blower, gatherer, putter-up, taker-in]}` has `IsParalysed(absentRoles=1) == true`; for `absentRoles == 0`, output is positive
 
@@ -48,7 +48,7 @@ text: "[[14-division-of-labour-and-manufacture]]"
 ## Invariants
 
 - `PartialProduct` of any single `DetailRole` is not a commodity; only the finished output of the `CollectiveLabourer` is. [§4] — enforced structurally: `PartialProduct` has no `ExchangeValue` field
-- `ManufactureProductivePower(m) > CollectiveWorkingDay(m.TotalWorkers, m.IndividualWorkingDay)` for any manufacture with `len(Roles) > 1` [§2, §3]
+- `ManufactureProductivePower(m) >= CollectiveWorkingDay(m.TotalWorkers, m.IndividualWorkingDay)`, strictly greater only when an observed `productive_power_factor > 1` is recorded (Marx gives no formula for the gain) [§2, §3]
 - `ProportionalGroupSize` must satisfy: for every `DetailRole` r, `r.OutputRate * r.Headcount == targetOutputRate` [§2]
 - `ScaleManufacture(m, k)` for integer `k >= 1` must produce `ManufactureProductivePower == k * original power` [§3]
 - `RoleLabourPowerValue(unskilled) <= RoleLabourPowerValue(skilled)` for all roles; equality only if skill distinction carries no apprenticeship cost [§2]
@@ -66,7 +66,7 @@ text: "[[14-division-of-labour-and-manufacture]]"
   - `DetailRole` — named fractional function within a manufacture; fields: `Name string`, `SkillLevel SkillLevel`, `OutputRatePerHour int64`, `HeadCount int`, `ToolName string`
   - `LabourHierarchy` — `[]DetailRole` ordered by skill level descending; type with `Len()`, `At(i)`, `Unskilled()` helper
   - `PartialProduct` — `LabourMinutes` alias representing fractional output of one `DetailRole` per period; deliberately not embeddable in a commodity or exchange
-  - `CollectiveLabourer` — aggregate of all `DetailRole` workers in a `Manufacture`; methods: `TotalWorkers() int`, `IsParalysed(absentRoles int) bool`, `OutputPerPeriod(periodMinutes int64) LabourMinutes`
+  - `CollectiveLabourer` — aggregate of all `DetailRole` workers in a `Manufacture`; methods: `TotalWorkers() int`, `IsParalysed(absentRoles int) bool`, `OutputPerPeriod(periodMinutes int64) UseValueUnits`
   - `Manufacture` — extends `Cooperation` (Ch. 13); fields: `Form ManufactureForm`, `Origin ManufactureOrigin`, `Roles []DetailRole`; holds reference to a `Capitalist` owner
 - New pure functions:
   - `ProportionalGroupSize(roles []DetailRole, targetOutputRate int64) (map[string]int, error)` — returns required headcount per role; returns `ErrBottleneck` if no integer solution exists
@@ -92,3 +92,7 @@ text: "[[14-division-of-labour-and-manufacture]]"
 - The reserve army created by deskilling — Ch. 25 (General Law of Capitalist Accumulation)
 - Social division of labour at the level of whole branches of industry and world market — Ch. 3 (market-service) models commodity exchange but the societal DOL analysis remains descriptive commentary in this chapter; no new market-service endpoints needed
 - Colonial markets as condition of possibility for manufacture's scale — historical note only; not modelled as a service interaction until accumulation chapters
+
+## Amendments (capital-simulator#598)
+
+`OutputPerPeriod` counts products (`UseValueUnits`), not value. `ManufactureProductivePower` is the labour-time isolated workers would need for the same output.

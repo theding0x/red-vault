@@ -85,3 +85,7 @@ Most of the production-time decomposition was introduced in Vol. II Ch. 5 (`Prod
 - **Rent on naturally-conditioned production** (forestry rent, agricultural rent) — Vol. III Part Six.
 - **The specific labour-process biology** of breeding, fermentation, ripening — out of scope; the simulator treats them as black-box natural processes.
 - **Climate-change / weather risk to production-time** — not modelled; `WorkingPeriodInterruption` can carry a flood/drought tag but no probabilistic modelling.
+
+## Amendments (capital-simulator#598)
+
+`WorkingPeriod.ProductionDaysCount` holds the production span; `WorkingDayCount` is the labour-days. It is 0 or at least `WorkingDayCount`. The labour-day splits in the seed and benchmarks are illustrative; Marx gives the natural spans only.

@@ -98,3 +98,7 @@ This is one of the load-bearing chapters of Vol. II. Marx derives the ANNUAL RAT
 - **The detailed labour-power reproduction cycle** — Vol. I Ch. 6 / Ch. 23. Ch. 16 uses labour-power as a black-box variable-capital component.
 - **Sectoral variation in `n`** (why some industries have inherently higher turnover than others) — flagged but the explanatory work is in earlier chapters (Ch. 12 working-period, Ch. 13 production-time).
 - **Crisis-cycle effects on annual rates** — Vol. III crisis theory. Ch. 16 records per-period rates; the multi-period dynamics belong elsewhere.
+
+## Amendments (capital-simulator#598)
+
+In the interruption invariant, d is the whole time interrupted during the year: `n' = n × (year − d) / year` (so halving Capital A's n = 10 takes 25 idle weeks of 50, not one 5-week interruption). The working-period floor is checked when an advance names a `working_period_id`.

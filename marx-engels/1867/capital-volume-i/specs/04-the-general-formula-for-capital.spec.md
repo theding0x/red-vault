@@ -84,3 +84,7 @@ text: "[[04-the-general-formula-for-capital]]"
 ## Amendment: capital-simulator#596
 
 A capitalist's money is held once. For an `Agent` of class `capitalist`, the Ch. 6 `Capitalist` with the same id holds it (`money_capital`, labour-minutes, 24 to the decimal penny); `Agent.money_balance` is read from that record, rounded down, and a circuit moves it there. Misers and workers keep their own balance.
+
+## Amendment: capital-simulator#601
+
+A `CapitalCircuit` names where its ∆M comes from (`surplus_origin`): `none` when M′ = M, `unexplained` when the difference is seen only in circulation (the contradiction this chapter ends on), and `production` when `money_circuit_id` names the agent's own completed money circuit (Vol. II Ch. 1), from which M and M′ are then taken. One money circuit is recorded once. Unexplained gains are still recorded and credited.

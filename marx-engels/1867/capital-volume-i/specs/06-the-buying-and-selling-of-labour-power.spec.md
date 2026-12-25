@@ -95,3 +95,7 @@ text: "[[06-the-buying-and-selling-of-labour-power]]"
 ## Amendment: capital-simulator#596
 
 `Capitalist.money_capital` is the single record of a capitalist's money, including for Ch. 4 capitalist agents of the same id. It supersedes any statement that the Ch. 4 `Agent` is a separate money record.
+
+## Amendment: capital-simulator#601
+
+`LabourPowerPurchase` records `CapacityMinutesPerDay` from the seller at the sale. Capacity × `ContractDays` is the living labour the buyer acquires, and a money circuit whose labour leg is sourced from the purchase takes its `labour_power_hours` from it; the caller may not state a different figure.

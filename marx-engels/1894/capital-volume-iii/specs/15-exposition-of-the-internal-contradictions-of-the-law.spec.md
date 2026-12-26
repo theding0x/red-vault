@@ -16,7 +16,7 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 | Contradiction kind | `ContradictionKind` | named string + consts | `tendency` | `KindFallingRateRisingMass`, `KindOverproductionUnderConsumption`, `KindOveraccumulationRelativeOverpopulation`, `KindConcentrationCentralisation` |
 | Over-production | `Overproduction` | struct | `tendency` | Excess commodity-capital that cannot be realised at prevailing prices of production |
 | Over-accumulation | `Overaccumulation` | struct | `tendency` | Excess capital (relative or absolute) that yields below-average or zero profit |
-| Capital concentration | `CapitalConcentration` | struct | `tendency` | Growth of individual capital through accumulation of surplus-value |
+| Capital concentration | `CapitalConcentration` | struct | `tendency` | Growth of an individual capital out of its own profit: each period it adds the profit `p′·C` less the revenue the capitalist consumes. Carries `InitialC` (LabourMinutes), `ProfitRate` (p′ on the whole capital, bp), `RevenueShare` (share of profit consumed as revenue, bp), `Periods`. The rate of surplus-value is not a rate of growth of the whole capital, since p′ = s′ only if c = 0 |
 | Capital centralisation | `CapitalCentralisation` | struct | `tendency` | Absorption of many small capitals into fewer large capitals through competition and credit |
 | Crisis | `Crisis` | struct | `tendency` | Violent temporary resolution of contradictions; writes down constant capital c by a percentage, v and s held as they were; carries `ConstantCapital`, `VariableCapital`, `SurplusValue` (LabourMinutes), from which the rates before and after are derived |
 | Crisis ID | `CrisisID` | named string | `tendency` | 96-bit hex, `NewCrisisID()` |
@@ -28,8 +28,10 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
   → `InternalContradiction{Kind: KindFallingRateRisingMass}.IsCoexistent == true`
 - **§over-production** Commodities produced at prices-of-production cannot find buyers at those prices → crisis
   → `Overproduction{ExcessCommodityValue: 50000, RealisableValue: 40000}.UnrealisedValue == 10000`
-- **§concentration** Accumulation from surplus-value grows single capital over three periods
-  → `CapitalConcentration{InitialC: 1000000, SurplusValueRate: 2000, Periods: 3}.FinalC > InitialC`
+- **§concentration** `being equal to the profit minus the revenue consumed by the capitalists`: 1,000,000 at p′ = 20%, half the profit consumed, three periods (illustrative figures)
+  → `CapitalConcentration{InitialC: 1000000, ProfitRate: 2000, RevenueShare: 5000, Periods: 3}.Path == [1000000, 1100000, 1210000, 1331000]`
+- **§concentration** `yet more can be accumulated out of 100 than out of 20`: a capital of 1,000 with 100 of added labour (p′ = 10%) against a capital of 100 with 20 (p′ = 20%), the added labour taken as profit as Marx's rates take it, nothing consumed
+  → `CapitalConcentration{InitialC: 1000, ProfitRate: 1000, Periods: 1}.FinalC == 1100` and `CapitalConcentration{InitialC: 100, ProfitRate: 2000, Periods: 1}.FinalC == 120`: the higher rate gives the faster increment, the larger capital the larger mass
 - **§centralisation** Ten capitals of 100,000 absorbed into one of 1,000,000 through competition
   → `CapitalCentralisation{AbsorbedCapitals: 10, AbsorbedSize: 100000}.ResultingCapital == 1000000`
 - **§III** `the depreciation of the elements of constant capital would itself tend to raise the rate of profit`: 80c + 20v + 10s, c written down by 30% to 56 (illustrative figures; the chapter gives none)
@@ -39,7 +41,9 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 
 - `InternalContradiction.IsCoexistent == true` for `KindFallingRateRisingMass` when C grows [§I]
 - `Overproduction.UnrealisedValue == ExcessCommodityValue - RealisableValue` [§over-production]
-- `CapitalConcentration.FinalC > CapitalConcentration.InitialC` [§concentration]
+- Each period `C ← C + accumulated`, with `profit = C · ProfitRate / 10000` and `accumulated = profit · (10000 − RevenueShare) / 10000`, both truncated; so the increment never exceeds `p′ · C` [§concentration]
+- `CapitalConcentration.FinalC ≥ InitialC`; it equals `InitialC` when the whole profit is consumed (`RevenueShare == 10000`, simple reproduction) or nothing is profited [§concentration]
+- `ProfitRate ≥ 0`, `RevenueShare` from 0 to 10000, `Periods ≥ 1` [structural]
 - `Crisis.PreCrisisProfitRate == s / (c + v)` and `Crisis.PostCrisisProfitRate == s / ((1 - w)c + v)`, in basis points rounded half up; only c is written down, never v [§III]
 - `Crisis.PostCrisisProfitRate > Crisis.PreCrisisProfitRate` when c > 0 and s > 0, up to basis-point rounding (crisis restores conditions temporarily) [§III]
 - `Crisis.ConstantCapitalWritedown` is an integer percentage from 1 to 99; c, v, s ≥ 0 and c + v > 0 [structural]

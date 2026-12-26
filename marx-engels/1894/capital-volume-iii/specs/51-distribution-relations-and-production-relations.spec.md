@@ -63,9 +63,9 @@ type ProductiveForceContradiction struct {
 
 **Ground-rent**: Form="rent", ProductionBasis="landed_property" (monopoly of earth). RealCharacter="portion of surplus-value transferred to landlord by barrier to free capital investment; historically specific". CorrespondsToSurplusForm="s(rent)".
 
-**Productive-forces contradiction**: ProductiveForce="steam-powered social production, credit system, joint-stock companies". SocialForm="private property, anarchy of market, wage-labour". CrisisSignal="commercial and industrial crises (1825, 1847, 1857)".
+**Productive-forces contradiction**: ProductiveForce="steam-powered social production, credit system, joint-stock companies". SocialForm="private property, anarchy of market, wage-labour". CrisisSignal="the depth and breadth of the contradictions between the distribution relations, with their production relations, and the productive forces". The chapter: `The moment of arrival of such a crisis is disclosed by the depth and breadth attained by the contradictions and antagonisms between the distribution relations`; it names no commercial crises or dates (#611).
 
-Seed IDs: `5eed000000000000005100` (ProductionRelationBasis wage-labour), `5eed000000000000005101` (DistributionRelation wages), `5eed000000000000005102` (DistributionRelation profit), `5eed000000000000005103` (DistributionRelation rent), `5eed000000000000005104` (HistoricalTransience wages→post-capitalist), `5eed000000000000005105` (ProductiveForceContradiction 19th-century crises).
+Seed IDs: `5eed000000000000005100` (ProductionRelationBasis wage-labour), `5eed000000000000005101` (DistributionRelation wages), `5eed000000000000005102` (DistributionRelation profit), `5eed000000000000005103` (DistributionRelation rent), `5eed000000000000005104` (HistoricalTransience wages→post-capitalist), `5eed000000000000005105` (ProductiveForceContradiction).
 
 ## Invariants
 

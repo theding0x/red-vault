@@ -24,10 +24,14 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 
 ## Fixtures
 
-- **§I** Falling p' + rising mass: C doubles, p' halves, mass of profit unchanged; then C triples at same rate → mass grows
-  → `InternalContradiction{Kind: KindFallingRateRisingMass}.IsCoexistent == true`
-- **§over-production** Commodities produced at prices-of-production cannot find buyers at those prices → crisis
+- **§I** composition `50c + 50v to 75c + 25v` at s' = 100%: `a capital of 1,000 will yield a profit of 500 in the first case, and in the second a Capital of 4,000 will yield a profit of 1,000`
+  → `NewRateMassInternalContradiction(ComputeRateMassContradiction(1000, 5000, 4000, 2500), …).IsCoexistent == true`
+- **§over-production** (illustrative figures; the chapter gives none)
   → `Overproduction{ExcessCommodityValue: 50000, RealisableValue: 40000}.UnrealisedValue == 10000`
+- **§III** `If a total capital of 1,000 yielded a profit of 100, and after being increased to 1,500 still yielded 100`
+  → rate 1000 → 667 bp; `ComputeAbsoluteOveraccumulation(500, 0).IsAbsolute == true`
+- **§IV** (in shillings) cost-price 20, rate 10%: the price of production `remains unaltered = 22s.` while the value falls to 21s.
+  → `ComputePriceOfProduction(…, 20, 20, 1000, 21)`: `Price == 22`, `Deviation == 1`
 - **§concentration** `being equal to the profit minus the revenue consumed by the capitalists`: 1,000,000 at p′ = 20%, half the profit consumed, three periods (illustrative figures)
   → `CapitalConcentration{InitialC: 1000000, ProfitRate: 2000, RevenueShare: 5000, Periods: 3}.Path == [1000000, 1100000, 1210000, 1331000]`
 - **§concentration** `yet more can be accumulated out of 100 than out of 20`: a capital of 1,000 with 100 of added labour (p′ = 10%) against a capital of 100 with 20 (p′ = 20%), the added labour taken as profit as Marx's rates take it, nothing consumed
@@ -39,7 +43,7 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 
 ## Invariants
 
-- `InternalContradiction.IsCoexistent == true` for `KindFallingRateRisingMass` when C grows [§I]
+- For `KindFallingRateRisingMass` read from figures (`rate_mass_id`), `IsCoexistent` is true exactly when the rate fell and the mass rose; recorded by name alone it is taken on the chapter's word [§I]
 - `Overproduction.UnrealisedValue == ExcessCommodityValue - RealisableValue` [§over-production]
 - Each period `C ← C + accumulated`, with `profit = C · ProfitRate / 10000` and `accumulated = profit · (10000 − RevenueShare) / 10000`, both truncated; so the increment never exceeds `p′ · C` [§concentration]
 - `CapitalConcentration.FinalC ≥ InitialC`; it equals `InitialC` when the whole profit is consumed (`RevenueShare == 10000`, simple reproduction) or nothing is profited [§concentration]
@@ -60,5 +64,6 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 - `web/src/api.ts` functions: `createCrisis`, `listCrises`, `getCrisis`, `createContradiction`, `getPartIIISummary`
 
 ### Explicitly deferred
+- Any derivation of a `Crisis` from `Overproduction`, `Overaccumulation` or the §IV values: they are computed on their own and the caller states the writedown, so the path from contradiction to crisis is not simulated
 - Commercial capital as a specific arena where over-production manifests — Ch. 16–20 (Part IV)
 - Credit as both accelerator of accumulation and mechanism of crisis — Ch. 25–27

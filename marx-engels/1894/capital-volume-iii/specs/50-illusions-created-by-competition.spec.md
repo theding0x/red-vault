@@ -62,6 +62,13 @@ Individual capitalist's view: capital invested £100 (c=70, v=30). Cost-price = 
 
 Society-wide: c=6000, v=1500, s=1500. Annual new value = 3000. Wages = 1500. Profit+rent = 1500. C (6000) circulates between departments (Dept I produces means of production for Dept II and replaces its own constant capital) — appears as self-reproducing, obscuring that past labour created it.
 
+**Value first, then divided** `400c + 100v + 150s = 650`; with wages at 150, `the newly produced value` is still 250 and the product 650, and s is 100; the rate of profit falls `from 30% to 18 2/11%`
+→ `DivideNewValue(250, 100) == 150`, `DivideNewValue(250, 150) == 100`; `POST /v1/revenue/annual-accounts` takes `new_value_created_lm` and rejects shares that do not add up to it
+
+The `*_bp` fields of `CostPriceFetish` hold the £ magnitudes above, not rates; the names are kept for the wire format (#611).
+
+Fourth seeded illusion (#611): "Wages, profit and rent compose value" — `it would be a mistake to state the converse, namely, that the value of wages, rate of profit and rate of rent form independent constituent elements of value`.
+
 Competition illusions seeded: (1) "Profit arises in exchange" — ProducedBy="price_competition"; (2) "Interest arises from capital as a thing" — ProducedBy="interest_form"; (3) "Wages pay for labour (not labour-power)" — ProducedBy="wage_form".
 
 Seed IDs: `5eed000000000000005000` (CompetitionIllusion "profit in exchange"), `5eed000000000000005001` (CompetitionIllusion "interest from capital"), `5eed000000000000005002` (CompetitionIllusion "wages pay labour"), `5eed000000000000005003` (CostPriceFetish £100 capital), `5eed000000000000005004` (AnnualRevenueAccount 6000/1500/1500).
@@ -70,7 +77,7 @@ Seed IDs: `5eed000000000000005000` (CompetitionIllusion "profit in exchange"), `
 
 - `CostPriceFetish.CostPriceBP == ConstantCapitalBP + VariableCapitalBP`.
 - `CostPriceFetish.ActualValueBP == CostPriceBP + ProfitBP`.
-- `AnnualRevenueAccount.NewValueCreatedLM == WagesShareLM + ProfitAndRentShareLM`.
+- `AnnualRevenueAccount.NewValueCreatedLM == WagesShareLM + ProfitAndRentShareLM`; where the new value is given, it is the premise and the shares divide it (`WagesShareLM <= NewValueCreatedLM`).
 - `AnnualRevenueAccount.TotalSocialProductLM == ConstantCapitalLM + NewValueCreatedLM`.
 - `AnnualRevenueAccount.ConstantCapitalLM` is reproduced, not distributed as revenue — `ConstantCapitalLM` must not appear in any revenue partition.
 

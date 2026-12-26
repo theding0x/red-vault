@@ -24,7 +24,7 @@ text: "[[25-the-general-law-of-capitalist-accumulation]]"
 
 ## Fixtures
 
-- **§1 composition unchanged** `"accumulation doubles total capital while composition remains same"` → if `vc == ValueComposition{8000,2000}` and capital doubles to 20,000, then `ComputeLabourDemand(20000, ComputeOrganicComposition(vc))` should return double the original demand — additional workers absorbed, reserve army shrinks
+- **§1 composition unchanged** `"accumulation doubles total capital while composition remains same"` → if `vc == ValueComposition{8000,2000}` and capital doubles to 20,000, then `ComputeLabourDemand(20000, ComputeOrganicComposition(vc))` should return double the original demand — additional workers absorbed, reserve army shrinks. In `RunGeneralLaw` this needs a population growing more slowly than capital (`SupplyGrowthBP < 10000`, illustrative; Marx gives no figure). Once demand exceeds supply, `"wages may rise"`: the wage is bid up until the variable capital is absorbed, and surplus falls by what wages gain
 - **§2 rising organic composition** as machinery displaces labour, `OrganicComposition` rises: `ComputeOrganicComposition(ValueComposition{9000,1000}).Ratio == 0.9 > ComputeOrganicComposition(ValueComposition{8000,2000}).Ratio == 0.8` — with same total capital, demand for labour falls
 - **§3 reserve army** `"the greater the social wealth, the functioning capital ... the greater also is the industrial reserve army"` → `ComputeReserveArmy(supply, demand)` grows as total capital grows and organic composition rises simultaneously
 - **§4 strata** three forms: floating (factory workers discharged by machinery); latent (agricultural population ready to enter industry); stagnant (irregular casual labour) → `RelativeSurplusPopulation{Floating:f, Latent:l, Stagnant:s}` where f+l+s == total reserve army
@@ -35,6 +35,8 @@ text: "[[25-the-general-law-of-capitalist-accumulation]]"
 - `ComputeLabourDemand(total, oc).Workers == int64(float64(total) * (1-oc.Ratio) / wagePence)` — variable portion divided by wage
 - `IndustrialReserveArmy.Size == workerSupply - ComputeLabourDemand(total, oc).Workers` — positive when supply exceeds demand; can be 0 but not negative (workers don't disappear into negative employment)
 - `IndustrialReserveArmy.RelativeProportion == float64(Size) / float64(ComputeLabourDemand.Workers)` — reserve relative to active army; rises as organic composition rises
+
+- In the abode readout, `TotalVariablePence == EmployedCount × WagePence` (§1, variable capital as `"the sum total of wages"`); a wage pressed below the value of labour-power adds the difference to surplus-value (Ch. 24 §4)
 
 ## Scope
 

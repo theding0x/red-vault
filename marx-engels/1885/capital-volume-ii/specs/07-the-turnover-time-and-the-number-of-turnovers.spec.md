@@ -40,9 +40,11 @@ text: "[[07-the-turnover-time-and-the-number-of-turnovers]]"
 
 - **Commodity-capital lens is rejected for turnover analysis:** `Create(Turnover{Lens: LensCommodity, …})` returns `ErrLensNotApplicableForTurnover`. Marx is explicit: Form III "is not to be used in connection with the turnover of capital, which always begins with the advance of capital-value". Form I and Form II are admissible. [§, "But it is not to be used in connection with the turnover of capital"]
 
-- **A turnover cycle closes when the advanced capital-value has returned in its starting form:** `TurnoverCycle.ReturnedPence ≥ AdvancePence` AND the capital is back in its starting functional form. `RecordCycle` returns `ErrCycleNotComplete` if either condition is missing. [§, "An individual circuit is but a constantly repeated section in the life of a capital"]
+- **A turnover cycle closes when the advanced capital-value has returned in its starting form:** `TurnoverCycle.ReturnedPence ≥ AdvancePence` AND the capital is back in its starting functional form. `RecordCycle` returns `ErrCycleNotComplete` if the value falls short, and `ErrCycleNotInStartingForm` if the optional `returned_form` differs from the lens's form (`money` or `productive`). A request that omits `returned_form` is read as returned in the lens's form. [§, "An individual circuit is but a constantly repeated section in the life of a capital"]
 
 - **Lens choice determines analytical use, not the underlying turnover-time:** `Lens == LensMoney` is the analytical view for surplus-value formation (used by Ch. 16); `Lens == LensProductive` is the view for product formation (used by Ch. 9 for aggregate turnover). The `TurnoverTimeMinutes` value is the same regardless of lens. [§, "Of the circuits I and II, the former is of service in a study primarily of the influence of the turnover on the formation of surplus-value and the latter in a study of its influence on the creation of the product."]
+
+- **One capital, one n:** the seeded weekly spinning mill names no `industrial_capital_id`; the Ch. 4 mill of £5,000 turns its circulating part five times a year and is a different example.
 
 - **Year unit is fixed at 525600 minutes:** `YearReferenceMinutes` is a constant, not configurable per turnover. Multi-year turnovers report `BasisPoints < 10000`; sub-year turnovers report `BasisPoints > 10000`. [§, "Just as the working day is the natural unit for measuring the function of labour-power, so the year is the natural unit for measuring the turnovers of functioning capital."]
 

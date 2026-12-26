@@ -34,10 +34,10 @@ text: "[[01-commodities]]"
 - **§1** `"power-looms reduced by one-half the labour required to weave"` → `ProductivityChange{Factor: 2.0}.Apply(handLoom)` yields `SNLTPerUnit == handLoom.SNLTPerUnit / 2`
 - **§2** `"if 10 yards of linen = W, the coat = 2W"` → `coat.SNLTPerUnit == 2 * linen.SNLTPerUnit` in the standard two-commodity fixture
 - **§2** `"20 yds of linen must have the same value as one coat"` → `linen.Value(20) == coat.Value(1)` when coat SNLT is double linen SNLT
-- **§3A** `"20 yards of linen = 1 coat"` → `SimpleFormOf(linen, coat)` returns `SimpleForm` where `RelativeQty == 20`, `EquivalentQty == 1`, `CommonValue == linen.Value(20)`
-- **§3B** `"20 yards of linen = 1 coat or = 10 lbs. tea or = 40 lbs. coffee"` → `ExpandedFormOf(linen, population)` returns one `SimpleForm` per equivalent, all sharing equal `CommonValue`
-- **§3C** `"1 coat = … 20 yards of linen"` → `GeneralFormOf(linen, population)` returns `GeneralForm` where every `Relatives[i].CommonValue` is equal
-- **§3D** `"2 oz. gold = … all commodities"` → `MoneyFormOf(gold, population)` returns `MoneyForm` with `MoneyCommodity == gold` and `GeneralForm.Relatives` covering the full population
+- **§3A** `"20 yards of linen = 1 coat"` → `SimpleFormOf(linen, coat, 20)` returns `SimpleForm` where `RelativeQty == 20`, `EquivalentQty == 1`, `CommonValue == linen.Value(20)`
+- **§3B** `"20 yards of linen = 1 coat or = 10 lbs. tea or = 40 lbs. coffee"` → `ExpandedFormOf(linen, 20, population)` returns one `SimpleForm` per equivalent (1 coat, 10 lbs tea, 40 lbs coffee, 1 quarter corn, 2 oz gold, ½ ton iron), all sharing equal `CommonValue`
+- **§3C** `"1 coat = … 20 yards of linen"` → `GeneralFormOf(linen, 20, population)` returns `GeneralForm` where every `Relatives[i].CommonValue` is equal and every `Relatives[i].EquivalentQty == 20`
+- **§3D** `"2 oz. gold = … all commodities"` → `MoneyFormOf(gold, 2, population)` returns `MoneyForm` with `MoneyCommodity == gold` and `GeneralForm.Relatives` covering the full population
 - **§4** `"a coat is worth 20 yards of linen … a direct reflection of social labour-time"` → `SocialRelationsOf(coat, []Commodity{linen})` has `LabourRelations[0].LabourTime == linen.Value(20)` and `LabourPerUnit == coat.SNLTPerUnit`
 
 ## Invariants
@@ -47,8 +47,8 @@ text: "[[01-commodities]]"
 - `ProductivityChange{Factor: f}.Apply(c)` → result `SNLTPerUnit == LabourMinutes(math.Round(float64(c.SNLTPerUnit) / f))` for all f > 0 [§1]
 - For any valid `SimpleForm sf`: `sf.CommonValue == sf.Relative.Value(sf.RelativeQty)` and `sf.CommonValue == sf.Equivalent.Value(sf.EquivalentQty)` [§3A]
 - For any valid `ExpandedForm ef`: all `ef.Equivalents[i].CommonValue` are equal and equal `ef.CommonValue` [§3B]
-- `GeneralFormOf(e, pop)` → every `sf` in `Relatives` satisfies `sf.Equivalent.ID == e.ID` [§3C]
-- `MoneyFormOf(m, pop).MoneyCommodity.ID == MoneyFormOf(m, pop).GeneralForm.Equivalent.ID` [§3D]
+- `GeneralFormOf(e, q, pop)` → every `sf` in `Relatives` satisfies `sf.Equivalent.ID == e.ID`, `sf.EquivalentQty == q` and `sf.CommonValue == e.Value(q)` [§3C]
+- `MoneyFormOf(m, q, pop).MoneyCommodity.ID == MoneyFormOf(m, q, pop).GeneralForm.Equivalent.ID` [§3D]
 - `SocialRelationsOf(s, pop).LabourPerUnit == s.SNLTPerUnit` regardless of population size [§4]
 
 ## Scope

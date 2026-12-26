@@ -23,7 +23,7 @@ text: "[[24-conversion-of-surplus-value-into-capital]]"
 - **§ spinner example §1** `"capital of £10,000; four-fifths (£8,000) in cotton/machinery; one-fifth (£2,000) in wages; surplus-value 100%; surplus product = £2,000"` → `CapitalStock{ConstantCapital:8000, VariableCapital:2000}; SurplusRate:1.0 → SurplusProduced:2000`
 - **§ reinvestment §1** `"to convert £2,000 into capital: four-fifths (£1,600) in cotton/machinery, one-fifth (£400) in wages"` → `SplitSurplus(2000, 1.0, 0.8) == AdditionalCapital{Constant:1600, Variable:400}`
 - **§ compound §1** second cycle on new capital: `AdditionalCapital{1600,400}` generates surplus of `400 × 1.0 == £400`; `SplitSurplus(400, 1.0, 0.8) == AdditionalCapital{320,80}`
-- **§ Abraham begat Isaac** `"£10,000 → £2,000 surplus → £400 new surplus → £80 further surplus"`: first three iterations of `RunExtendedReproduction(CapitalStock{8000,2000}, 1.0, 1.0, 3)` should match these values
+- **§ Abraham begat Isaac** `"£10,000 → £2,000 surplus → £400 new surplus → £80 further surplus"`: `RunExtendedReproduction(CapitalStock{8000,2000}, 1.0, 1.0, 0.8, 3)` reports these as `LayerSurplus` (2000, 400, 80). §1 also says that `"by the side of the newly-formed capital, the original capital continues to reproduce itself"` → the whole `CapitalStock` is 10000, 12000, 14400 and `SurplusProduced` 2000, 2400, 2880
 - **§ partial accumulation §3** if capitalist consumes half the surplus: `AccumulationRate:0.5`; `SplitSurplus(2000, 0.5, 0.8) == AdditionalCapital{800,200}`; Revenue == 1000
 
 ## Invariants
@@ -32,7 +32,7 @@ text: "[[24-conversion-of-surplus-value-into-capital]]"
 - `SplitSurplus(surplus, rate, ratio).Variable == int64(float64(surplus) * rate * (1 - ratio))` — variable portion
 - `SplitSurplus(surplus, rate, ratio).Constant + SplitSurplus(surplus, rate, ratio).Variable == int64(float64(surplus) * rate)` — additional capital totals the accumulated portion
 - Under full accumulation (`rate == 1.0`): `Revenue == 0`; entire surplus-value is converted to capital
-- `cycle.CapitalStock.ConstantCapital + cycle.CapitalStock.VariableCapital > prev.CapitalStock.ConstantCapital + prev.CapitalStock.VariableCapital` for any `rate > 0` — capital grows each period
+- `cycle.CapitalStock.ConstantCapital + cycle.CapitalStock.VariableCapital > prev.CapitalStock.ConstantCapital + prev.CapitalStock.VariableCapital` for any `rate > 0` with non-zero surplus — the whole capital grows each period; `CapitalStock` and `SurplusProduced` are totals, `LayerCapital` and `LayerSurplus` the youngest layer
 
 ## Scope
 

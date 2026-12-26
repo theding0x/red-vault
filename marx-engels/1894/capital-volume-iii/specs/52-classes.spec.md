@@ -74,6 +74,7 @@ Seed IDs: `5eed000000000000005200` (SocialClass wage-labourers), `5eed0000000000
 - `ClassTendency.Direction` ∈ {"expansion", "concentration", "dissolution", "subordination"}.
 - `ClassAmbiguity.WhyNotAClass` records the unanswered question — seeded with "manuscript_breaks_off" to mark incompleteness faithfully.
 - Together the three class income sources partition v + s: wages = v; profit + rent = s.
+- `ValidateClassPartition` requires exactly one source each of wages, profit and rent. The wages magnitude is not recorded, so `wages = v` is stated, not checked. The stores validate each income source and tendency direction on write (#611); the partition itself is checked by no endpoint, since none writes sources or records s.
 
 ## Scope
 

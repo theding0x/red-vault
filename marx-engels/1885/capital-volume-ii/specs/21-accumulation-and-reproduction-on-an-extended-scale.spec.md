@@ -55,7 +55,7 @@ This is the final chapter of Vol. II and the bridge to Vol. III. Marx extends Ch
 
 - **§ (composition)** Within the scheme `CompositionShift` is flat: `OrganicCompositionBasisPoints` stays at 40000 in Department I and 20000 in Department II of the first illustration, and at about 50000 in both departments of the second, up to the rounding.
 
-- **§ (money supply enlargement)** With extended reproduction, the commodity mass grows each year. `ExtendedMoneyRequirement{BaseMoneyPence: 1000000, AdditionalMoneyPence: 100000, TotalRequirementPence: 1100000}` for year 1 — the social money-stock must grow ~10% to circulate the enlarged commodity-mass at the same velocity. (Where this additional money comes from — gold mining, credit expansion — links back to Ch. 17.)
+- **§ (money supply enlargement)** The money-stock grows in the same proportion as the product at an unchanged velocity. In year 1 of the first illustration the product grows from 9,000 to 9,800, so `ExtendedMoneyRequirement{BaseMoneyPence: 1000000, AdditionalMoneyPence: 88889, TotalRequirementPence: 1088889}` (the base stock is illustrative). (Where the additional money comes from links back to Ch. 17.)
 
 - **§ (the extended-reproduction equation, balanced)** `I(v + Δv + s_consumed) == II(c + Δc)` with the year-1 numbers: `I_side = 100000 + 10000 + 50000 = 160000`; `II_side = 150000 + 10000 = 160000`. Balanced. Test asserts this balance for the year-1 scheme and verifies the same equation holds for years 2–5 of the multi-period projection.
 
@@ -72,6 +72,8 @@ This is the final chapter of Vol. II and the bridge to Vol. III. Marx extends Ch
 - **The composition of each department is constant within the scheme:** new capital is divided in the existing proportion c : v, so `CompositionShift.OrganicCompositionBasisPoints` changes only by rounding. [§: both illustrations.]
 
 - **Year n+1 magnitudes are computable from year n:** given `ExtendedReproductionScheme{Period: n}` and the `Reinvestment` rows, the `Period: n+1` scheme's `DepartmentalCapital` magnitudes are determined by: `DepartmentI{n+1}.ConstantPence == DepartmentI{n}.ConstantPence + DeltaConstantPence`, etc. [§: the recurrence relation.]
+
+- **Social composition is that of the whole capital:** `CompositionShift.SocialCompositionBasisPoints` = 10000 × Σc / Σv over both departments (5,500c / 1,750v = 31428 for the first illustration), not the mean of the two department ratios. [§: Marx adds the two departments.]
 
 - **Money supply must grow proportionally with the commodity mass under accumulation:** `ExtendedMoneyRequirement.AdditionalMoneyPence > 0` for any cycle with non-zero accumulation. Where this additional money comes from (Ch. 17's `SourceGoldProduction`, `SourceCredit`) is the realisation question carried forward to Vol. III. [§: implicit cross-link.]
 

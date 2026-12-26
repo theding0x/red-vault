@@ -18,24 +18,24 @@ Ch. 17 opens Part Three of Vol. II (Reproduction and Circulation of Total Social
 | Source of the realising-money | `RealisationSource` | type | `reproduction` | `type RealisationSource string`; constants `SourceCapitalistConsumption` (capitalists spend their own surplus on luxury / personal goods, money returns via Department II), `SourceCapitalisedSurplus` (surplus reinvested in MP and additional labour, money flows to Department I), `SourceForeignTrade` (export of surplus product for gold), `SourceGoldProduction` (newly mined gold enters circulation), `SourceCredit` (deferred realisation via bills/credit). |
 | Aggregate realisation-source breakdown | `RealisationSourceMix` | type | `reproduction` | `SurplusCirculationID`, per-source `Pence` rows summing to `TotalSurplusPence`. The accounting balance. |
 | Social-capital aggregate snapshot | `SocialCapitalAggregate` | type | `reproduction` | `Period`, `TotalAdvancedPence Pence` (Σ across all `IndustrialCapital`), `TotalAnnualOutputPence Pence`, `TotalAnnualSurplusPence Pence`, `DepartmentIShare` and `DepartmentIIShare` placeholders (Ch. 20–21 will populate the department-specific breakdowns). |
-| Question Marx poses (the puzzle Ch. 20–21 answers) | `RealisationPuzzle` | type | `reproduction` | Documentation type: `SurplusCirculationID`, `PuzzleStatement string`, `ResolvedInChapter int64`. Marx is explicit that Ch. 17 raises the question and Ch. 20–21 answer it. |
+| Question Marx poses and answers | `RealisationPuzzle` | type | `reproduction` | Documentation type: `SurplusCirculationID`, `PuzzleStatement string`, `ResolvedInChapter int64`. Marx raises the question and answers it in Ch. 17 itself; Ch. 20–21 carry the answer into the reproduction schemes. |
 | Surplus-circulation store contract | `SurplusCirculationStore` | type | `store` (simulation-engine) | Interface: `Create` / `Get` / `List` / `RecordRealisationSource` / `SnapshotAggregate(period)` |
 
 ## Fixtures
 
-- **§ (the puzzle as Marx states it)** *"As soon as the surplus-value is realised by the sale of the commodity, the question arises: where does the money come from?"* → `RealisationPuzzle{PuzzleStatement: "Where does the money come from to realise the aggregate annual surplus-value at the social level, given that the capitalists already possess only the money-capital they advanced?", ResolvedInChapter: 21}`. The Ch. 17 spec records the puzzle; Ch. 20 and Ch. 21 resolve it through the reproduction schemes.
+- **§ (the question and Marx's answer)** *"The question is where this money comes from, whether it is £1,000 or £100."* Answer: *"The problem itself therefore does not exist"*, and *"it is the capitalist class itself that throws the money into circulation which serves for the realisation of the surplus-value incorporated in the commodities."* → `RealisationPuzzle{ResolvedInChapter: 17}`, the statement recording this answer.
 
-- **§ (the first answer: capitalist consumption)** Capitalists spend their personal surplus-revenue on luxuries (yachts, mansions, fine wine). The money flows to Department II (consumption-goods producers), who use it to buy MP from Department I, returning the money to the capital circuit. Test fixture: `RealisationSourceMix{SourceCapitalistConsumption: <80% of surplus>}` is the default Marx works with (the rest being capitalised).
+- **§ (capitalist consumption)** In simple reproduction the capitalists spend their whole surplus-value on their own consumption, and it is the money they throw into circulation for it that realises the surplus-value. `RealisationSourceMix{SourceCapitalistConsumption: <all of s>}`.
 
-- **§ (the second answer: capitalised surplus)** Capitalists reinvest part of their surplus as additional MP and L. The money flows to Department I (means-of-production producers) and to additional labourers. Test fixture: `RealisationSourceMix{SourceCapitalisedSurplus: <20% of surplus>}`.
+- **§ (capitalised surplus)** Under accumulation part of the surplus-value is laid out on additional MP and L: `SourceCapitalisedSurplus`. The chapter fixes no share; any split in a fixture is illustrative.
 
-- **§ (the gold-production answer)** Newly mined gold enters circulation. Marx treats this as a minor but real source: the gold-producing industry's own surplus is itself realised in the form of money, and the increment to the social money-supply lubricates the realisation of other surplus. Test fixture: `RealisationSourceMix{SourceGoldProduction: <1% of surplus>}`.
+- **§ (gold production)** Newly mined gold is the only source of new money. In Marx's simple-reproduction case the annual production of gold *"merely replaces the money worn out during the year, hence only keeps intact the quantity of social money"*. Any share of gold in a mix is illustrative.
 
 - **§ (the foreign-trade answer, abstracted)** Marx flags foreign trade but Vol. II abstracts from it. The spec records the source category but the canonical fixture has `SourceForeignTrade: 0`.
 
-- **§ (canonical aggregate)** For a hypothetical society with 100 capitalists each producing £78 of annual surplus (the Spinning Mill 1871 fixture × 100), `SurplusCirculation{TotalSurplusPence: 780000}`. `RealisationSourceMix`: capitalist consumption £624000 (80%), capitalised surplus £156000 (20%), gold-production £7800 (1%), foreign-trade £0. Sum = £787800, with the 1% gold being an INCREMENT (not a redistribution), illustrating how the gold-stock grows alongside the social capital.
+- **§ (canonical aggregate, Marx's figures)** A capital of £5,000 (£4,000 means of production, £1,000 labour-power) with £1,000 of surplus-value. At 240 pence to the pound: `SurplusCirculation{TotalSurplusPence: 240000}`, `RealisationSourceMix{SourceCapitalistConsumption: 240000}`, `SocialCapitalAggregate{TotalAdvancedPence: 1200000, TotalAnnualOutputPence: 1440000, TotalAnnualSurplusPence: 240000}`.
 
-- **§ (the credit caveat)** *"…to the extent that the credit system supplies the medium of circulation, money in advance is replaced by promises to pay"* → `RealisationSourceMix{SourceCredit: <variable>}` is admissible but Marx flags that the credit modelling proper is Vol. III. The Ch. 17 fixture has `SourceCredit: 0` by default.
+- **§ (the credit caveat)** Where credit supplies the medium of circulation, payment is deferred: `RealisationSourceMix{SourceCredit: <variable>}` is admissible, but credit proper is Vol. III. The Ch. 17 fixture has `SourceCredit: 0`.
 
 ## Invariants
 
@@ -45,13 +45,13 @@ Ch. 17 opens Part Three of Vol. II (Reproduction and Circulation of Total Social
 
 - **Capitalised surplus also recirculates within the capitalist class:** money paid for additional MP and additional labour-power flows back into the capitalist class through the wage-recipients' subsequent consumption of Department II goods and through Department II's MP purchases from Department I. [§: implicit; full demonstration in Ch. 21.]
 
-- **Gold-production is the only source that actually adds to the social money-stock:** `SourceGoldProduction` is a true increment; all other realisation sources merely redistribute the existing money-stock. Test asserts that, in any period, the social money-stock grows by exactly `SourceGoldProduction.Pence`. [§: Marx's implicit answer to the "where does the money come from" puzzle when no credit is available.]
+- **Gold production is the only source of new money:** `SourceGoldProduction` is the one source that does not redistribute existing money. It does not follow that the social money-stock grows by it: annual gold may merely replace worn coin (Marx's simple-reproduction case), and the stock grows only when the quantity required by circulation does. No Ch. 17 type holds a money stock. [§: gold production.]
 
 - **Foreign trade in this volume is abstracted to zero:** `RealisationSourceMix.SourceForeignTrade == 0` for the canonical Vol. II fixtures. The category is reserved for later population; non-zero values are admissible but mark the analysis as cross-volume. [§: Marx's explicit methodological abstraction.]
 
 - **Credit, when present, defers but does not eliminate the realisation requirement:** `SourceCredit > 0` reduces the immediate money-realisation requirement by the same amount but adds a `DeferredRealisationPence` claim that must eventually be met. Vol. III owns the modelling; Ch. 17 only records the offset. [§: implicit caveat.]
 
-- **The realisation puzzle is unresolvable at the individual-capital level:** for any single `IndustrialCapital`, asking "where does the money to realise my surplus come from?" is meaningless — the money came from the buyer, who is another capitalist or worker. The puzzle exists ONLY at the social-aggregate level, and is resolvable only by Ch. 20–21's department-mix accounting. [§: the framing insight.]
+- **The question is a social one:** for a single `IndustrialCapital` the money came from the buyer. For the capitalist class as a whole Marx answers that the class itself throws it into circulation; Ch. 20–21 show this department by department. [§: the framing insight.]
 
 - **`SocialCapitalAggregate.DepartmentIShare` and `DepartmentIIShare` are placeholders here:** Ch. 17 records them as unallocated; Ch. 20–21 populates them. The Ch. 17 spec defines the field shape so Ch. 20's schema is additive, not breaking. [§: forward-looking schema design.]
 
@@ -64,17 +64,17 @@ Ch. 17 opens Part Three of Vol. II (Reproduction and Circulation of Total Social
 - Services: `simulation-engine` (primary — new `internal/reproduction` package, `SurplusCirculationStore`, schema migration `NNNNN_v2_ch17_surplus_circulation.sql` + seed `NNNNN_v2_ch17_seed.sql`). Reads `AnnualSurplusRate` (Ch. 16) and `IndustrialCapital` (Ch. 4) from existing packages.
 - New domain types: `SurplusCirculation`, `SurplusCirculationID`, `RealisationSource`, `RealisationSourceMix`, `SocialCapitalAggregate`, `RealisationPuzzle`.
 - New HTTP endpoints (all under `/v1/reproduction` and proxied to simulation-engine):
-  - `POST /v1/reproduction/surplus-circulations` — create with `period`; server snapshots `TotalSurplusPence` from existing Ch. 16 data.
+  - `POST /v1/reproduction/surplus-circulations` — create with `period`; when `total_surplus_pence` is omitted the server takes it from the Ch. 16 annual rates recorded for the period (422 if there are none).
   - `GET /v1/reproduction/surplus-circulations/{id}` — fetch with the realisation-source mix.
   - `POST /v1/reproduction/surplus-circulations/{id}/realisation-source` — register a `RealisationSource` with `pence`.
   - `GET /v1/reproduction/social-aggregate?period=` — return the `SocialCapitalAggregate` snapshot (with placeholders for department shares).
   - `GET /v1/reproduction/realisation-puzzles` — return the canonical puzzle (for the React panel to display).
 - React: extend `web/src/types.ts`; add a Vol. II Ch. 17 panel at `web/src/chapters/vol2/Ch17CirculationOfSurplus.tsx` showing
-  1. The "puzzle" statement at the top with a link to Ch. 20–21 where it's resolved.
-  2. A Sankey diagram of the canonical 100-spinning-mill fixture: total surplus flows out by source — capitalist consumption (80%), capitalised surplus (20%), gold-production (1%), foreign-trade (0%).
+  1. The question and Marx's Ch. 17 answer at the top, with a link to Ch. 20–21.
+  2. A diagram of Marx's figures: £4,000 means of production, £1,000 labour-power, £1,000 surplus-value.
   3. A "where does the money come from?" toy: tweak the mix and see the aggregate stay consistent; flip on credit and watch deferred realisation appear.
   4. A "social aggregate" view that totals all Ch. 16 annual surplus across all simulated capitalists with `DepartmentI` / `DepartmentII` placeholders flagged "populated in Ch. 20".
-- Seed migration `NNNNN_v2_ch17_seed.sql`: one `SurplusCirculation` row for the canonical 100-spinning-mill aggregate; its `RealisationSourceMix`; one `SocialCapitalAggregate` snapshot with unallocated department shares; the canonical `RealisationPuzzle` row. Seed IDs use the `5eed00000000000000` magic-prefix convention with a `v2-ch17` suffix.
+- Seed migration `NNNNN_v2_ch17_seed.sql`: one `SurplusCirculation` row with Marx's figures (£1,000 of surplus-value); its `RealisationSourceMix`; one `SocialCapitalAggregate` snapshot with unallocated department shares; the canonical `RealisationPuzzle` row. Seed IDs use the `5eed00000000000000` magic-prefix convention with a `v2-ch17` suffix.
 
 ### Explicitly deferred to later chapters
 

@@ -37,8 +37,8 @@ The simple-reproduction equation: **I(v + s) == II(c)**. Department I's variable
   - `IsBalanced: true` because `I(v+s) = 100000 + 100000 = 200000 == II(c) = 200000`.
 
 - **§ (the three exchanges in pence)** Three `InterDepartmentExchange` rows per cycle:
-  - Exchange 1: `I.Variable = 100000` flows from Department I capitalists to Department I workers (wages); workers then spend it on Department II goods. Money flows I → II.
-  - Exchange 2: `I.Surplus = 100000` flows from Department I capitalists to Department II for personal consumption. Money flows I → II.
+  - Exchange 1: `I.Variable = 100000` flows from Department I capitalists to Department I workers (wages); workers then spend it on Department II goods. Money flows I → II, goods II → I.
+  - Exchange 2: `I.Surplus = 100000` flows from Department I capitalists to Department II for personal consumption. Money flows I → II, goods II → I.
   - Exchange 3: `II.Constant = 200000` worth of MP flows from Department I to Department II. Money flows II → I (reversing the previous two flows).
   - The three exchanges together: `200000` flows from I → II in money, `200000` flows back from II → I in money — net zero money flow at year-end, but real goods have rotated.
 
@@ -61,6 +61,8 @@ The simple-reproduction equation: **I(v + s) == II(c)**. Department I's variable
 - **Department II's v+s is consumed INTERNALLY within Department II:** `DepartmentII.VariablePence + DepartmentII.SurplusPence` worth of Department II's output is consumed by Department II's own workers and capitalists. (Like the Department I loop, this is invisible to the cross-department balance.) [§II: parallel to the Department I rule.]
 
 - **Total social output equals total social value:** `DepartmentI.TotalPence + DepartmentII.TotalPence == Σ_all_capitalists Annual_Output` from Ch. 17. The two departments partition the entire social product. [§: implicit.]
+
+- **Direction of an exchange row:** `FromDepartment` → `ToDepartment` is the direction of the money. Dept I's labourers and capitalists buy articles of consumption from II (I → II); II buys means of production from I (II → I). A row within one department crosses no boundary and is left out of the money loop. The money-loop endpoint computes `IsClosed` and the net flow from the recorded rows. [§III.]
 
 - **The three exchanges sum to zero net money flow:** over one cycle, `Σ InterDepartmentExchange{From: I, To: II}.Pence == Σ InterDepartmentExchange{From: II, To: I}.Pence`. Money flows out of Department I in exchanges 1 and 2; flows back from Department II in exchange 3. [§III: the closed-loop demonstration.]
 

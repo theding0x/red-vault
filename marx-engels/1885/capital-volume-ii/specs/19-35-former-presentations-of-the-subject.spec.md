@@ -14,7 +14,7 @@ No new domain types. This chapter is the Part-Three history-of-theory chapter �
 | Marx term | Treatment in this spec |
 |---|---|
 | Quesnay's *Tableau Économique* (1758) | New `EconomistAttribution` row (reusing the type from Ch. 10) for Quesnay, with `Anticipates: "Two-department reproduction schemes — Quesnay's productive vs sterile classes anticipate Department I vs Department II in skeletal form."` and partial credit for the inter-class money-flow circuit. |
-| Quesnay's specific errors | New `KnownEconomistError` enum entries: `ErrorQuesnayProductiveSterileDivision` (the productive-class-is-only-agriculture mistake), `ErrorQuesnayMissingValueTheory` (no labour-theory-of-value foundation). |
+| Quesnay's specific errors | New `KnownEconomistError` enum entries: `ErrorQuesnayProductiveSterileDivision` (the productive-class-is-only-agriculture mistake). |
 | Smith's "all revenue resolves into wages, profit, rent" dogma | The central target of the chapter. New `KnownEconomistError` entry: `ErrorSmithRevenueDogma`. The dogma is: aggregate annual product = aggregate annual revenue (= wages + profit + rent). Marx's critique: this OMITS the c (constant capital) that must be replaced from the annual product. This omission is what makes Smith's reproduction-scheme inconsistent. |
 | Smith's missing constant-capital-replacement | New `KnownEconomistError` entry: `ErrorSmithMissingConstantReplacement`. The constructive refutation is Ch. 20's I(c) + II(c) terms which Smith has nowhere to put. |
 | Smith's reduction of c to a labour-source historical regress | New `KnownEconomistError` entry: `ErrorSmithLabourRegress`. Smith tries to reduce constant capital to past labour ad infinitum; Marx shows this regress is incoherent because the c that must be replaced THIS year is a specific magnitude with a specific use-form, not a historical-labour abstraction. |
@@ -33,8 +33,8 @@ This chapter introduces no numerical fixtures of its own. The spec records, as R
 All quotes fetched live from the chapter text via `obsidian` MCP; not duplicated in code.
 
 The `EconomistAttribution` rows seeded by this chapter:
-- `{Theorist: "Quesnay", EditionYear: 1758, Errors: [ErrorQuesnayProductiveSterileDivision, ErrorQuesnayMissingValueTheory]}`
-- `{Theorist: "Adam Smith", EditionYear: 1776, Errors: [ErrorSmithConflation, ErrorSmithCirculationCapitalConflation, ErrorSmithRevenueInCapital, ErrorSmithRevenueDogma, ErrorSmithMissingConstantReplacement, ErrorSmithLabourRegress]}` (extending Ch. 10's three errors with three more from Ch. 19).
+- `{Theorist: "Quesnay", EditionYear: 1758, Errors: [ErrorQuesnayProductiveSterileDivision]}`
+- `{Theorist: "Adam Smith", EditionYear: 1776, Errors: [ErrorSmithConflation, ErrorSmithCirculationCapitalConflation, ErrorSmithRevenueInCapital, ErrorSmithRevenueDogma, ErrorSmithMissingConstantReplacement, ErrorSmithLabourRegress]}` (Ch. 10's two errors plus those of Ch. 19, including `ErrorSmithValueProductConfusion`).
 - `{Theorist: "David Ricardo", EditionYear: 1817, Errors: [..., ErrorRicardoIncompleteReproduction]}` (extending Ch. 11's errors with the reproduction-specific one).
 
 ## Invariants
@@ -54,7 +54,7 @@ This chapter introduces no new invariants. It restates the Ch. 17, Ch. 18, Ch. 2
 ### This chapter builds
 
 - Services: `simulation-engine` (primary — extends `economist_attributions` table from Ch. 10 with new errors and two new theorist rows; seed migration `NNNNN_v2_ch19_seed.sql`).
-- Extensions to the existing `KnownEconomistError` enum (originally from Ch. 10): six new constants: `ErrorQuesnayProductiveSterileDivision`, `ErrorQuesnayMissingValueTheory`, `ErrorSmithRevenueDogma`, `ErrorSmithMissingConstantReplacement`, `ErrorSmithLabourRegress`, `ErrorRicardoIncompleteReproduction`.
+- Extensions to the existing `KnownEconomistError` enum (originally from Ch. 10): these constants: `ErrorSmithRevenueInCapital` (§II.1: capital brought back "through a side door — the ambiguity of the word “revenue.”"; previously misattributed to Ch. 10), `ErrorSmithValueProductConfusion` (§II.3), `ErrorQuesnayProductiveSterileDivision`, `ErrorSmithRevenueDogma`, `ErrorSmithMissingConstantReplacement`, `ErrorSmithLabourRegress`, `ErrorRicardoIncompleteReproduction`.
 - No new HTTP endpoint — the existing `GET /v1/circulation/economist-attributions?theorist=` (from Ch. 10) serves all attributions.
 - React: extend the Vol. II Ch. 10 / Ch. 11 panel pattern with a Vol. II Ch. 19 panel at `web/src/chapters/vol2/Ch19FormerPresentations.tsx` showing
   1. A genealogy diagram: Quesnay (1758) → Smith (1776) → Ricardo (1817) → Marx (1885), with the anticipations and errors annotated as arrows.

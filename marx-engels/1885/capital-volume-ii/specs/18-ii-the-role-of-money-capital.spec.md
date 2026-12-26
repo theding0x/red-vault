@@ -27,17 +27,19 @@ Ch. 18 examines the money-capital required to sustain social reproduction — ho
 
 ## Fixtures
 
-- **§ (the canonical money-supply apportionment)** For a society aggregating to £100,000 of annual social capital with `s = £20,000`: `MoneySupplyApportionment{TotalCirculatingMoneyPence: 1000000, DepartmentIReservePence: 400000, DepartmentIIReservePence: 350000, WageRotationFundPence: 200000, IdleHoardPence: 50000}` (£10,000 total, distributed as 40 + 35 + 20 + 5).
+All magnitudes below are **illustrative**. Ch. 18 gives no apportionment, no velocity and no model economy. Money is in pence at 240 to the pound.
 
-- **§ (department reserves, MP-purchase purpose)** Department I capitalists need a reserve to buy raw materials and labour-power on a continuous basis. `DepartmentMoneyReserve{Department: DepartmentI, Purpose: PurposeMPPurchase, ReservePence: 400000}`.
+- **§ (the canonical money-supply apportionment)** `MoneySupplyApportionment{TotalCirculatingMoneyPence: 2400000, DepartmentIReservePence: 960000, DepartmentIIReservePence: 840000, WageRotationFundPence: 480000, IdleHoardPence: 120000}` (£10,000 total, distributed as 40 + 35 + 20 + 5).
 
-- **§ (department reserves, wage-payment purpose)** Department II capitalists need a reserve to pay wages weekly even though their products sell quarterly. `DepartmentMoneyReserve{Department: DepartmentII, Purpose: PurposeWagePayment, ReservePence: 200000}`.
+- **§ (department reserves, MP-purchase purpose)** Department I capitalists need a reserve to buy raw materials and labour-power on a continuous basis. `DepartmentMoneyReserve{Department: DepartmentI, Purpose: PurposeMPPurchase, ReservePence: 960000}`.
 
-- **§ (circulating-money equation)** With `EffectiveCirculatingValuePence = MoneyStockPence × Velocity`: if `MoneyStockPence = 1000000` and `VelocityPerYearBasisPoints = 100000` (= 10 turnovers per year), then `EffectiveCirculatingValuePence = 10000000` (£100,000 of annual value circulated by only £10,000 of money). Test fixture demonstrates the leverage.
+- **§ (department reserves, wage-payment purpose)** Department II capitalists need a reserve to pay wages weekly even though their products sell quarterly. `DepartmentMoneyReserve{Department: DepartmentII, Purpose: PurposeWagePayment, ReservePence: 480000}`.
 
-- **§ (wage-rotation fund)** Capitalists pay £200,000 of annual wages from a rotating fund of £20,000 (a 10× turnover, weekly pay-cycle). `WageRotationFund{Pence: 200000, TurnoverPerYearBasisPoints: 100000}` (n=10). The labourer immediately spends the wages on Department II goods; the money returns to a Department II capitalist who uses it to buy MP from Department I; the Department I capitalist pays his workers; the cycle continues.
+- **§ (circulating-money equation)** With `EffectiveCirculatingValuePence = MoneyStockPence × Velocity`: if `MoneyStockPence = 2400000` and `VelocityPerYearBasisPoints = 100000` (= 10 turnovers per year), then `EffectiveCirculatingValuePence = 24000000` (£100,000 of annual value circulated by only £10,000 of money). Test fixture demonstrates the leverage.
 
-- **§ (inter-department settlement, canonical)** Annual settlement: Department I has `v + s = £30,000` in money to spend; Department II has `c = £30,000` worth of MP to buy. The £30,000 flows Department I → Department II (workers and capitalists buying consumption goods) and then Department II → Department I (Department II capitalists buying MP). `InterDepartmentSettlement{From: DepartmentI, To: DepartmentII, Pence: 3000000, Purpose: PurposeI_v_plus_s_to_II_c}`. (This is exactly the I(v+s) ↔ II(c) equation that Ch. 20 will codify.)
+- **§ (wage-rotation fund)** Capitalists pay £200,000 of annual wages from a rotating fund of £20,000 (a 10× turnover, weekly pay-cycle). `WageRotationFund{Pence: 4800000, TurnoverPerYearBasisPoints: 100000}` (n=10). The labourer immediately spends the wages on Department II goods; the money returns to a Department II capitalist who uses it to buy MP from Department I; the Department I capitalist pays his workers; the cycle continues.
+
+- **§ (inter-department settlement, canonical)** Annual settlement: Department I has `v + s = £30,000` in money to spend; Department II has `c = £30,000` worth of MP to buy. The £30,000 flows Department I → Department II (workers and capitalists buying consumption goods) and then Department II → Department I (Department II capitalists buying MP). `InterDepartmentSettlement{From: DepartmentI, To: DepartmentII, Pence: 7200000, Purpose: PurposeI_v_plus_s_to_II_c}`. (This is exactly the I(v+s) ↔ II(c) equation that Ch. 20 will codify.)
 
 ## Invariants
 

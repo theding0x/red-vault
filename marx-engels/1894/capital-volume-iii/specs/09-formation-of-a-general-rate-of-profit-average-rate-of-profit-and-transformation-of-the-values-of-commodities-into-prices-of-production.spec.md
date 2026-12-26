@@ -52,6 +52,8 @@ text: "[[09-formation-of-a-general-rate-of-profit-average-rate-of-profit-and-tra
 - Sum of all average profits == sum of all surplus-values [§nine]
 - `PriceOfProduction.Price == CostPrice + CapitalAdvanced * GeneralRate / 10000` [§formula]: the profit falls "on the total capital invested (not merely consumed)". `CapitalAdvanced == CostPrice` only where the whole constant capital passes into the product
 - Within a `SocialCapitalAggregate`, each profit is the capital's share of ΣS itself, not of the rounded rate; the rounding residue is assigned, so both sums above hold exactly
+- `Composition` compares v/C with the social average ΣV/ΣC exactly (`ClassifyByCapital`) wherever those are known (the aggregate; the endpoint with `variable_capital`, `social_variable_capital`, `social_total_capital`). Only without them is it read from the sign of the deviation, which assumes an equal s' (#611)
+- `AverageProfit.Amount == CapitalAdvanced * GeneralRate / 10000`, rounded half-up
 - For average-composition sphere: `PriceOfProduction.Price == CommodityValue` [§nine]
 - At an equal s', for higher-composition sphere: `PriceOfProduction.Price > CommodityValue` [§nine]
 - At an equal s', for lower-composition sphere: `PriceOfProduction.Price < CommodityValue` [§nine]

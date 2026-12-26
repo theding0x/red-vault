@@ -67,6 +67,8 @@ type RevenueFetishForm struct {
 
 Realm of necessity / freedom: if necessary labour = 3hrs, surplus-labour = 3hrs → total day = 6hrs, rate of surplus-labour = 100%. If necessary = 9hrs, surplus = 3hrs → rate = 33⅓%.
 
+Despite the suffix, the `*_bp` fields hold magnitudes of value (s = 20, wages 80), not rates in basis points; the names are kept for the wire format (#611).
+
 Seed IDs: `5eed000000000000004800` (TrinityFormula), `5eed000000000000004801` (RevenueStream Capital), `5eed000000000000004802` (RevenueStream Land), `5eed000000000000004803` (RevenueStream Labour), `5eed000000000000004804` (RevenueFetishForm "Capital—Interest").
 
 ## Invariants

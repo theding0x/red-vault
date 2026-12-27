@@ -44,6 +44,19 @@ Vol. II Ch. 4 named `ValueRevolutionEvent`, `MoneyCapitalSetFree`, and `MoneyCap
 
 - **§ illustrative compound case (not in the chapter)** Over one year: a revaluation of -7400, a realisation delta of -5000 and an inventory delta of -2000 give `RevaluationDeltaPence: -7400` and `NetEffectPence: -7000`. The released advance is not counted as a loss.
 
+## §§I-IV: capital for the time of circulation
+
+Type `circulation.CirculationCapital` (`WeeklyOutlayPence`, `WeeklyVariablePence`, `WorkingPeriodMinutes`, `CirculationPeriodMinutes`, `YearMinutes`; a week is 10,080 minutes, pence at 100 to the pound). Its `Schedule()` derives:
+
+- capital I = weekly outlay × working period; additional capital = weekly outlay × time of circulation. Fixture: "Let this value be £900, so that the weekly outlay is £100" with three weeks' circulation needs "additional circulating capital, in the above-named case of £300"; without it the £900 "distributed over twelve weeks makes £75 per week".
+- capital set free at the close of each working period, once the first return is in = weekly outlay × (time of circulation mod working period). §IV: none when the two are equal or circulation is a whole multiple; fixtures £300 (6 + 3 weeks), £100 (4 + 5 weeks), £0 (3 + 6).
+- the money minimum of the released capital is its wage share (§IV).
+- the year's turnover, taking each portion as an independent capital: portion × (year − its start) / turnover period, half-up. Fixtures over 51 weeks: £4,875 (4½ + 4½), £4,900 (6 + 3), £4,800 (3 + 6) on £900. Where the circulation is not a multiple of the working period the same rule is applied to the remainder portion; the chapter gives no year's total for that case.
+
+`ChangeCirculation(minutes)`: a shorter time of circulation sets money-capital free, a longer one ties more up. §IV fixtures on 6 + 3 weeks: two weeks releases £100; five weeks needs £200 more.
+
+Endpoints: `POST` / `GET /v1/circulation-capitals`, `GET /v1/circulation-capitals/{id}`, `GET /v1/circulation-capitals/{id}/change?circulation_period_minutes=`. Seeds `00151`: the £900 + £300 opening case and the §§I-III schedules. The panel is the first section of `Ch15PriceChanges.tsx`. Engels's note at the end of §IV disputes the weight Marx gives to the "release"; the figures here are the text's.
+
 ## Invariants
 
 - **Surplus is measured against the original advance, not the revalued advance:** `SurplusAgainstOriginalAdvance() == ActualRealisationPence - OldAdvancePence`. The revaluation creates a separate adjustment (`RevaluedCapital.DeltaPence`) that affects the NEXT advance, not the surplus calculation of the current circuit. [A modelling rule of this spec, not a sentence of the chapter.]
@@ -88,7 +101,6 @@ Vol. II Ch. 4 named `ValueRevolutionEvent`, `MoneyCapitalSetFree`, and `MoneyCap
 
 ### Explicitly deferred to later chapters
 
-- **§§I-IV of this chapter: the additional capital for the circulation period and its release** — the chapter's main argument (e.g. a £900 working-period capital needing £300 more for a 3-week circulation time, and the periodic setting free of part of it). Not modelled; this spec and `price_revolution.go` cover §V only. No chapter is assigned to pick it up.
 - **Annual rate of surplus-value with price-revolution adjustments** — Vol. II Ch. 16. Ch. 15's `SurplusAgainstOriginalAdvance` feeds Ch. 16 directly.
 - **Profit-rate equalisation across spheres of different organic compositions** — Vol. III Part Two. Marx's note in Ch. 4 that price-shifts "tend to bring about an increase in prices, in short, serves as one of the causes of equalising profits" is fully developed in Vol. III, not here.
 - **Prices of production vs values** — Vol. III. Ch. 15 stays within the value-form world; the price-of-production translation is Vol. III.

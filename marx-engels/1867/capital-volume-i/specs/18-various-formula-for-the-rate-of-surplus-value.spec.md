@@ -33,6 +33,7 @@ text: "[[18-various-formula-for-the-rate-of-surplus-value]]"
 
 ## Invariants
 
+- Formulae I and III express the rate of surplus-value. Formula II does not: in it "the actual degree of exploitation of labour, or the rate of surplus-value, is falsely expressed". It is a derivative formula for the share of the working day, and the response (`formula_ii_note`) and panel must say so
 - `scenario.NecessaryLabour.Minutes + scenario.SurplusLabour.Minutes == workingDay.TotalMinutes` — working day partitions entirely into necessary and surplus labour
 - `FormulaI(s, v) == FormulaIII(unpaid, paid)` — Formulae I and III are identical in magnitude; only the labels differ (value terms vs. time terms)
 - `FormulaII(s, wd) < 1.0` always, because `s.Minutes < wd.TotalMinutes` by definition

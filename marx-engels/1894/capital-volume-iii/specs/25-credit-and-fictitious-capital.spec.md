@@ -44,6 +44,7 @@ The credit system develops from money's function as a means of payment, with bil
 3. `BillOfExchange.MaturityDays > 0`.
 4. `CommercialCredit.Amount > 0`.
 5. `CreditFunction` must be one of the two defined constants.
+6. Only public debt and shares are capitalised. `NewFictitiousCapital` refuses bills (which run for a period and are discounted) and bank-notes (which yield no income), and unknown kinds. Discounting, and the `fictitious and mere accommodation paper` among bills, are not modelled.
 
 ## Scope
 

@@ -37,7 +37,7 @@ The Currency School (Overstone, Torrens, Norman) applied Ricardo's quantity theo
 
 ## Invariants
 
-1. `NoteIssueConstraint.MaxNotes == GoldBacking + UnbackedLimit` (under Act of 1844).
+1. `NoteIssueConstraint.MaxNotes == GoldBacking + UnbackedLimit` (under Act of 1844 and its suspension). Before the Act there was no statutory maximum: `UnbackedLimit == 0` and `MaxNotes == 0` meaning none.
 2. `BankActRegime` must be one of the three defined constants.
 3. `BankDepartment` must be one of the two defined constants.
 4. `GoldDrain.Amount >= 0`.
@@ -79,3 +79,7 @@ ListNoteIssueConstraints(ctx) ([]*NoteIssueConstraint, error)
 ## Amendment: capital-simulator#596
 
 - `CurrencyPrincipleAnalysis.InterestRunsCounterToGold()` states Hubbard's positive law: gold out, interest up; gold in, interest down.
+
+## Amendment: capital-simulator#630
+
+- `IssueAccount.Drain(GoldDrain)`: issuable notes fall pound for pound out of the banking reserve; the reserve can be exhausted while the issue department still holds metal.

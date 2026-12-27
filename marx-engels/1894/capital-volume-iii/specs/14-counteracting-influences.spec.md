@@ -56,3 +56,4 @@ text: "[[14-counteracting-influences]]"
 
 ### Explicitly deferred
 - Crises as violent resolution when counteracting forces are exhausted — Ch. 15
+- The other side of §V, not modelled: foreign trade also hastens accumulation and shrinks v relative to c, `and thus hastens a fall in the rate of profit`, and `in the long run it again has an opposite effect`. `ForeignTradeEffect` and the scenario compute only the cheapening side

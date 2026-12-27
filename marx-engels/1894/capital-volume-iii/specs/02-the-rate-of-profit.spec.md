@@ -23,6 +23,8 @@ text: "[[02-the-rate-of-profit]]"
 
 - **§2** Capital: 400c + 100v + 100s; p' = s/C = 100/500 = 20%; s' = 100/100 = 100%
   → `ProfitRateAnalysis{C: 400, V: 100, S: 100}.ProfitRate == 2000` (bp) and `.SurplusValueRate == 10000` (bp)
+- **§2** c is the capital advanced, fixed capital in full. On Ch. 1's figures: 1580c + 100v + 100s, p' = 100/1680
+  → `ComputeAdvancedRateOfProfit(100, CapitalOutlay{400, 100, 20, 1200}).BasisPoints == 595`
 - **§2** p' : s' = v : C; 20% : 100% = 100 : 500 — profit rate always smaller than surplus-value rate
   → `ProfitRateAnalysis.ProfitRate < ProfitRateAnalysis.SurplusValueRate` for any c > 0
 - **§2** If v = C (no constant capital), then p' = s' — the only case of equality
@@ -30,7 +32,7 @@ text: "[[02-the-rate-of-profit]]"
 
 ## Invariants
 
-- `ProfitRateAnalysis.ProfitRate == SurplusValue * 10000 / TotalCapital` [§2]
+- `ProfitRateAnalysis.ProfitRate == round_half_up(SurplusValue * 10000 / TotalCapital)`, `TotalCapital` being the capital advanced [§2]
 - `ProfitRateAnalysis.SurplusValueRate == SurplusValue * 10000 / VariableCapital` [§2]
 - `ProfitRateAnalysis.ProfitRate <= ProfitRateAnalysis.SurplusValueRate` always [§2]
 - `ProfitRateAnalysis.ProfitRate == ProfitRateAnalysis.SurplusValueRate` only when `ConstantCapital == 0` [§2]

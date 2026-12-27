@@ -34,6 +34,7 @@ text: "[[03-the-relation-of-the-rate-of-profit-to-the-rate-of-surplus-value]]"
 ## Invariants
 
 - `ProfitRateFormula.ProfitRate == SurplusValueRate * VariableCapital / TotalCapital` (integer arithmetic with basis-point precision) [§intro]
+- `VariationAnalysis.ProportionalChange` is true exactly when v/C is unchanged (compared on the magnitudes, not on rounded basis points) and the initial s' is non-zero [§II]
 - `ProfitRateComparison` with equal s': `P1 : P2 == V1/C1 : V2/C2` [§I]
 - `VariationAnalysis` with s' constant and v/C rising: `NewProfitRate > OldProfitRate` [§I.4c]
 - `VariationAnalysis` with s' constant and v/C falling: `NewProfitRate < OldProfitRate` [§I.4a]

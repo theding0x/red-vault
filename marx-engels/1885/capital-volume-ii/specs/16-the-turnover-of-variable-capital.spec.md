@@ -33,7 +33,7 @@ This is one of the load-bearing chapters of Vol. II. Marx derives the ANNUAL RAT
 
 - **§I (the same weekly-labour observation)** Both capitalists hire the same weekly labour and extract the same weekly surplus: the difference is that A's £500 covers only 5 weeks of operations (then it returns to him and he advances it again), whereas B's £5,000 must cover all 50 weeks at once. A's £500 produces £5,000 of annual surplus from £5,000 of total annual variable-capital paid; B's £5,000 produces £5,000 of annual surplus from £5,000 of total annual variable-capital paid. Same total surplus, but A advanced 10× less capital.
 
-- **§II (variable interruption case)** A capitalist whose working period is 5 weeks but who experiences a 5-week interruption (Ch. 12 `WorkingPeriodInterruption`) effectively has n = 5 instead of n = 10. `AnnualSurplusRate.AnnualBasisPoints` drops from 100000 to 50000 (5 × 10000). Test fixture documents this halving.
+- **§II (variable interruption case)** A capitalist whose working period is 5 weeks but who stands idle for 25 weeks of the 50-week year (Ch. 12 `WorkingPeriodInterruption`) effectively has n = 5 instead of n = 10. `AnnualSurplusRate.AnnualBasisPoints` drops from 100000 to 50000 (5 × 10000). Test fixture documents this halving.
 
 - **§III (compound effect: working period × per-circuit rate)** A capitalist whose s/v doubles (Vol. I-style productivity improvement reduces necessary labour) AND whose n doubles (turnover speed-up from Ch. 7) sees a 4× rise in annual surplus. Test fixture: `AnnualBasisPoints = 2 * (n × 10000) * 2 * (s/v × 10000) / 10000`.
 

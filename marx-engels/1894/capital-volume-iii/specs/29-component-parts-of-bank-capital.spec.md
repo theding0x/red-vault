@@ -34,7 +34,7 @@ Bank capital consists of: (1) cash (gold or bank-notes); (2) securities — subd
 | Government bond £100 at 5% | `NominalValue=10000` p (£100), `AnnualIncome=500` p (£5), `InterestRateBP=500` (5%); `MarketValue=10000` p; if rate falls to 250 bp (2.5%): `MarketValue=20000` p (£200) | Ch. 29 |
 | Government bond at higher rate | Same bond; if rate rises to 1000 bp (10%): `MarketValue=5000` p (£50) — inversely related | Ch. 29 |
 | Stock yielding 10% | `NominalValue=10000` p, `DividendRateBP=1000`, `InterestRateBP=500`; `MarketValue=20000` p (£200) — price rises when yield > interest | Ch. 29 |
-| Scotland: £3m currency, £27m deposits | `CashReserve=300000000` p (£3m), `TotalDeposits=2700000000` p (£27m); 9/10 of deposits are book entries with no cash backing | Ch. 29 |
+| Scotland: £3m currency, £27m deposits | `DepositBase.Currency=300000000` p (£3m), `DepositBase.Deposits=2700000000` p (£27m); £24m (8889 bp) of deposits exceed all the currency; "nine-tenths" is the quotation's remark on the United Kingdom as a whole | Ch. 29 |
 
 ## Invariants
 
@@ -82,3 +82,9 @@ ListFictitiousCapitalValuations(ctx) ([]*FictitiousCapitalValuation, error)
 ### docs/architecture.md
 - Flip Ch. 29 row from `Pending` to `Done`
 - Add `### Ch. 29 — Component Parts of Bank Capital` section
+
+## Amendment: capital-simulator#630
+
+- `DepositBase{Currency, Deposits}` carries the Scottish figures; they are not one bank's assets.
+- `IssueAccount` carries the Bank of England example: £14m + £14m metal, £20m circulating, reserve £8m, £6m drain leaves £2m.
+- Components, when given, sum to `CashAmount` (cash) and `SecuritiesAmount` (all other kinds); amounts are non-negative.

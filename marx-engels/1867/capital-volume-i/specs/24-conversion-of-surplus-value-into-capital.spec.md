@@ -24,7 +24,8 @@ text: "[[24-conversion-of-surplus-value-into-capital]]"
 - **§ reinvestment §1** `"to convert £2,000 into capital: four-fifths (£1,600) in cotton/machinery, one-fifth (£400) in wages"` → `SplitSurplus(2000, 1.0, 0.8) == AdditionalCapital{Constant:1600, Variable:400}`
 - **§ compound §1** second cycle on new capital: `AdditionalCapital{1600,400}` generates surplus of `400 × 1.0 == £400`; `SplitSurplus(400, 1.0, 0.8) == AdditionalCapital{320,80}`
 - **§ Abraham begat Isaac** `"£10,000 → £2,000 surplus → £400 new surplus → £80 further surplus"`: `RunExtendedReproduction(CapitalStock{8000,2000}, 1.0, 1.0, 0.8, 3)` reports these as `LayerSurplus` (2000, 400, 80). §1 also says that `"by the side of the newly-formed capital, the original capital continues to reproduce itself"` → the whole `CapitalStock` is 10000, 12000, 14400 and `SurplusProduced` 2000, 2400, 2880
-- **§ partial accumulation §3** if capitalist consumes half the surplus: `AccumulationRate:0.5`; `SplitSurplus(2000, 0.5, 0.8) == AdditionalCapital{800,200}`; Revenue == 1000
+- **§4** `"Suppose that 80 per cent. were capitalised and 20 per cent. eaten up, the accumulated capital will be £2,400 or £1,200, according as the total surplus-value has amounted to £3,000 or £1,500."` → `SplitSurplus(3000, 0.8, 0.8)` accumulates 2400 (revenue 600); `SplitSurplus(1500, 0.8, 0.8)` accumulates 1200 (revenue 300). The 4/5 composition is carried over from §1
+- **illustrative partial accumulation** (not Marx's figure) capitalist consumes half: `AccumulationRate:0.5`; `SplitSurplus(2000, 0.5, 0.8) == AdditionalCapital{800,200}`; Revenue == 1000
 
 ## Invariants
 

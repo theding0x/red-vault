@@ -44,6 +44,7 @@ text: "[[16-absolute-and-relative-surplus-value]]"
 - `AbsoluteSurplusValue.LabourMinutes == WorkingDay.SurplusLabour` [§1] — surplus magnitude equals surplus-labour time in the absolute case.
 - `RelativeSurplusValue.LabourMinutes == (oldNecessaryLabour - newNecessaryLabour)` [§1] — surplus gain equals the reduction in necessary labour when total day is fixed.
 - `RateOfProfit(sv, totalCapital) < RateSurplusValue(sv, necessaryLabour)` when `totalCapital > necessaryLabour` [§1, Mill critique] — profit rate is always lower than rate of surplus-value because denominator includes constant capital.
+- `totalCapitalAdvanced >= necessaryLabour` — the advance is c + v with c >= 0, so `GET /v1/surplus-value/rate` answers a smaller total with 400 rather than reporting Marx's correction of Mill as failing [§1]
 - `NecessaryLabour > 0` — precondition for any wage relation; `SurplusLabour` is undefined if the worker produces nothing for themselves.
 
 ## Scope

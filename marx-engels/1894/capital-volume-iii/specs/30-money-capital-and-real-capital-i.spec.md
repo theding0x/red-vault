@@ -77,3 +77,7 @@ ListRealCapitalAccumulations(ctx) ([]*RealCapitalAccumulation, error)
 ## Amendment: capital-simulator#596
 
 - `CreditLimit` holds both limits of the text: the drawers' own reserve capital (`ReserveCapital`) and the returns (`Returns ReturnFlow`). It is not the Bank of England's reserve.
+
+## Amendment: capital-simulator#630
+
+- `Corresponds` may be true only when money-capital and real-capital growth have the same sign.

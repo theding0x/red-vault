@@ -19,21 +19,22 @@ Credit performs three historical roles in capitalist production: (I) equalises t
 | Concept | Go type | Package | Notes |
 |---------|---------|---------|-------|
 | Credit role | `CreditRole` | `credit` | `int` enum: `RoleEqualiseProfitRate=1`, `RoleReduceCirculationCosts=2`, `RoleStockCompanies=3` |
-| Stock company | `StockCompany` | `credit` | Joint-stock enterprise; capital pooled from associated individuals |
+| Stock company | `StockCompany` | `credit` | Joint-stock enterprise; capital pooled from associated individuals. `AnnualDividend` (pence, 0 = unstated) is the profit `received only in the form of interest`; `DividendRateBP` is derived on `TotalCapital`, half up. Its exclusion from the general rate is Ch. 14 `KindStockCapital`, not linked to these records |
 | Stock company ID | `StockCompanyID` | `credit` | `string`; 96-bit hex via `NewStockCompanyID()` |
 | Manager | `Manager` | `credit` | Salaried superintendent; labour ≠ capital ownership; `WageMinutes int64` |
 | Cooperative factory | `CooperativeFactory` | `credit` | Workers as their own capitalists; transitional form; positive sprout |
 | Cooperative factory ID | `CooperativeFactoryID` | `credit` | `string`; 96-bit hex via `NewCooperativeFactoryID()` |
-| Credit function analysis | `CreditFunctionAnalysis` | `credit` | Quantifies credit's effect on profit-rate equalisation and circulation costs |
+| Credit function analysis | `CreditFunctionAnalysis` | `credit` | Compute-only record of one role; `NewCreditFunctionAnalysis` refuses an undefined role. Role I (equalisation) is not modelled |
 | Credit function analysis ID | `CreditFunctionAnalysisID` | `credit` | `string`; 96-bit hex via `NewCreditFunctionAnalysisID()` |
-| Circulation cost saving | `CirculationCostSaving` | `credit` | Pence saved by credit substituting for money; `LabourMinutes int64` equivalent |
+| Circulation cost saving | `CirculationCostSaving` | `credit` | Pence saved by credit substituting for money; `SavingLabourMinutes int64` is the same magnitude at the MELT |
 
 ## Fixtures (Marx's examples)
 
 | Name | Values | Source |
 |------|--------|--------|
 | United Alkali Trust | `Name="United Alkali Trust"`, `FixedCapital=500000000` p (£5m), `FloatingCapital=100000000` p (£1m), `TotalCapital=600000000` p — 30+ plants merged into one stock company | Ch. 27 |
-| Scottish banking | £3m currency supports £27m deposits through credit; circulation cost saving = £24m vs. equivalent metallic currency | Ch. 27 |
+| Scottish circulation | `ComputeCirculationCostSaving(42000, 10000)`: `with £100, to effect the same quantity of monetary transactions, which in England it requires £420 to accomplish` → saving 32000 p (£320), 768000 labour-minutes | Ch. 27, note 1 |
+| Other seeded rows (illustrative figures) | Railway company (£9m + £1m, dividend £400,000 = 400 bp) and two co-operative factories (28 workers, £28; 120 workers, £5,000). The chapter names no co-operative factory | not from the text |
 
 ## Invariants
 

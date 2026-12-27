@@ -28,7 +28,7 @@ type SuccessiveInvestment struct {
     TrancheNumber   int    `json:"tranche_number"`   // 1 = first outlay, 2 = second, etc.
     CapitalBP       int64  `json:"capital_bp"`
     OutputQuarters  int64  `json:"output_quarters"`  // in 1/100 quarters
-    SurplusProfitBP int64  `json:"surplus_profit_bp"`
+    SurplusProfitBP int64  `json:"surplus_profit_bp"` // derived from the DR I table
 }
 
 type DifferentialRentIITable struct {
@@ -36,7 +36,10 @@ type DifferentialRentIITable struct {
     ParcelID            string `json:"parcel_id"`
     TotalCapitalBP      int64  `json:"total_capital_bp"`
     TotalOutputQuarters int64  `json:"total_output_quarters"`
+    TotalSurplusProfitBP  int64 `json:"total_surplus_profit_bp"`
     TotalRentBP         int64  `json:"total_rent_bp"`
+    TenantSurplusProfitBP int64 `json:"tenant_surplus_profit_bp"`
+    LeaseTermID         string `json:"lease_term_id,omitempty"`
     RentPerAcreBP       int64  `json:"rent_per_acre_bp"`
 }
 
@@ -62,7 +65,7 @@ Seed IDs: `5eed000000000000004000` (DifferentialRentIITable for D), `5eed0000000
 
 ## Invariants
 
-- `DifferentialRentIITable.TotalRentBP == sum of SurplusProfitBP across all tranches` (at end of lease).
+- With no lease running, `TotalRentBP == TotalSurplusProfitBP == sum of SurplusProfitBP across all tranches`. While one runs, `TotalRentBP == LeaseTerm.FixedRentBP` and `TenantSurplusProfitBP == TotalSurplusProfitBP − TotalRentBP`.
 - `RentPerAcreBP` increases when capital invested in rent-bearing soil increases, even if rate of surplus-profit falls (per-acre measure with fixed denominator).
 - DR II always requires DR I as its foundation: the regulating baseline for surplus-profit is still the worst cultivated soil.
 - During the lease term, `LeaseTerm.FixedRentBP` is locked; the tenant captures any newly formed surplus-profit.
@@ -72,3 +75,9 @@ Seed IDs: `5eed000000000000004000` (DifferentialRentIITable for D), `5eed0000000
 - **In**: `SuccessiveInvestment`, `DifferentialRentIITable`, `LeaseTerm` domain types; store CRUD; `POST /v1/rent/successive-investments`, `GET /v1/rent/dr2-tables/{parcel_id}`; seed with D-soil tranches.
 - **Out**: cases of constant/falling/rising price of production under DR II (Ch. 41–43); absolute rent (Ch. 45).
 - **Migrations**: `00064_v3_ch40_dr2_schema.sql`, `00065_v3_ch40_dr2_seed.sql`.
+
+## Amendment: capital-simulator#631
+
+- `POST /v1/rent/successive-investments` requires `dr1_table_id`: the surplus-profit is (output − the regulating soil's output for the same capital) × its price. A figure sent by the caller must agree. A tranche less productive than the regulating soil is refused (a rising price is Ch. 43).
+- A lease runs in years `[StartYear, StartYear + DurationYears)`. `GET /v1/rent/dr2-tables/{parcel_id}?year=N` applies the lease running in year N (the latest-begun if several); with no year, the parcel's latest-begun lease.
+- Seeded parcel: surplus-profit £18, lease rent £9 → rent £9, tenant £9.

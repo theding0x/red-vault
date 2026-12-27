@@ -30,13 +30,14 @@ const (
     RisingPriceEventualityB_Variant1 RisingPriceVariant = 3 // Inferior soil 'a' regulates, constant productivity
     RisingPriceEventualityB_Variant2 RisingPriceVariant = 4 // Inferior soil 'a' regulates, falling productivity
     RisingPriceEventualityB_Variant3 RisingPriceVariant = 5 // Inferior soil 'a' regulates, rising productivity
+    RisingPriceEventualityAVariant3 RisingPriceVariant = 6 // A regulates, rising productivity on 2nd investment
 )
 
 type RisingPriceDR2Outcome struct {
     ID                   string             `json:"id"`
     Variant              RisingPriceVariant `json:"variant"`
     TotalCapitalShillings int64             `json:"total_capital_shillings"`
-    TotalRentShillings   int64              `json:"total_rent_shillings"`
+    TotalRentPence       int64              `json:"total_rent_pence"`
     TotalOutputBushels   int64              `json:"total_output_bushels"`
     PricePerBushelPence   int64            `json:"price_per_bushel_pence"` // 12 to the shilling, since 7½s is not whole
 }
@@ -53,7 +54,7 @@ type EngelsTableEntry struct {
     TableNumber     int    `json:"table_number"` // XI–XXIV
     SoilGradeLabel  string `json:"soil_grade_label"` // "A", "B", "C", "D", "E", "a"
     OutputBushels   int64  `json:"output_bushels"`
-    RentShillings   int64  `json:"rent_shillings"`
+    RentPence       int64  `json:"rent_pence"`
     CapitalShillings int64 `json:"capital_shillings"`
 }
 ```
@@ -94,9 +95,9 @@ Seed IDs: `5eed000000000000004300`–`4304` (Table XI entries A to E), `5eed0000
 ## Invariants
 
 - `RentSequence`: rent at grade g = BaseRent + (g-1) × Increment; rent is never determined by absolute yield but by yield *differences* from the rentless regulating soil.
-- `TotalRentShillings` ≥ original rental for all cases except when the poorest soil is excluded (A/B ejected → their positive rents vanish).
+- `TotalRentPence` ≥ original rental for all cases except when the poorest soil is excluded (A/B ejected → their positive rents vanish).
 - In the fixture (not checked on input, since other prices need not be whole pence): proceeds (output × price) == price of production (capital + 20%) + rent; Table XXII: 156 × 7½ = 1170 = 720 + 450.
-- `EngelsTableEntry` with `SoilGradeLabel == "A"` and no inferior soil: `RentShillings == 0`.
+- `EngelsTableEntry` with `SoilGradeLabel == "A"` and no inferior soil: `RentPence == 0`.
 - Compensation: in cases where price rises, money-rent × output is constant (price and quantity are inversely proportional when productivity decreases at the same rate).
 
 ## Scope
@@ -104,3 +105,9 @@ Seed IDs: `5eed000000000000004300`–`4304` (Table XI entries A to E), `5eed0000
 - **In**: `RisingPriceVariant`, `RisingPriceDR2Outcome`, `RentSequence`, `EngelsTableEntry` domain types; store CRUD; `POST /v1/rent/rising-price-outcomes`, `GET /v1/rent/engels-tables`; function `ComputeRentSequence(baseRent, increment int64, numGrades int) []int64`; seed with Table XI and the totals of Table XXII.
 - **Out**: absolute rent (Ch. 45); price of land (Ch. 46).
 - **Migrations**: `00085_v3_ch43_dr2_rising_schema.sql`, `00086_v3_ch43_dr2_rising_seed.sql`, `00156_v3_ch43_dr2_table_xxii.sql` (#625).
+
+## Amendment: capital-simulator#631
+
+- A third variant under eventuality A (rising productivity of the second investment) is `RisingPriceEventualityAVariant3 = 6`. This is an inference: the text promises all three variants and names Tables XIX–XXI, but sets out only two subheads under A.
+- Rent is kept in pence, 12 to the shilling (`total_rent_pence`, `rent_pence`), since Table XXIV sums to 581¼s. Migration `00215` converts the stored figures.
+- `ComputeRisingPriceRents(soils, regulatingLabel, pricePence)`: rent = (output − the regulator's output for the same capital) × price. An outcome may send `soils`, from which the totals are derived; stated totals must agree. The regulator is `A` under eventuality A and `a` under B.

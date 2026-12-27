@@ -79,3 +79,9 @@ Seed IDs: `5eed000000000000004400` (RentOnWorstSoil Mechanism 1), `5eed000000000
 - **In**: `RentEmergenceMechanism`, `RentOnWorstSoil`, `SoilImprovementCapital`, `RegulatingPriceShift` domain types; store CRUD; `POST /v1/rent/worst-soil-rents`, `POST /v1/rent/soil-improvements`, `GET /v1/rent/worst-soil-rents`; seed with Mechanisms 1 and 3 and drainage improvement.
 - **Out**: absolute rent (Ch. 45); price of land (Ch. 46).
 - **Migrations**: `00072_v3_ch44_worst_soil_rent_schema.sql`, `00073_v3_ch44_worst_soil_rent_seed.sql`.
+
+## Amendment: capital-simulator#631
+
+- Mechanism 2 (rising productivity on A) works with the price unchanged or lower: rent = max(0, A's total output × price − A's total price of production). Three quarters at £3 against £6 give £3; at A's average of £2 the rent is nil. It requires `total_output_quarters` and `total_price_of_production_bp`.
+- Mechanism 3 seed: the price rises from £3 to £3¾, rent £¾.
+- The drainage seed is £30. Marx gives no drainage figures, so the sum, the gain and the 15 years are illustrative (migration `00216`).

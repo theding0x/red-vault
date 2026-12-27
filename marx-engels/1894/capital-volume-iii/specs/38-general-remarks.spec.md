@@ -72,3 +72,7 @@ type CapitalisedRentPrice struct {
 - **In**: `SurplusProfit`, `MonopolisedNaturalForce`, `DifferentialRent`, `CapitalisedRentPrice` domain types; store CRUD; `POST /v1/rent/surplus-profits`, `GET /v1/rent/differential-rents`; seed with waterfall fixtures.
 - **Out**: specific soil-type tables (Ch. 39); absolute rent (Ch. 45); mining/building-site rent (Ch. 46).
 - **Migrations**: `00060_v3_ch38_differential_rent_schema.sql`, `00061_v3_ch38_differential_rent_seed.sql`.
+
+## Amendment: capital-simulator#631
+
+- The text gives the waterfall capital's individual price of production as 103½ (cost-price £90 and 15% profit: `IndividualPriceOfProduction(9000, 1350) = 10350`), and also a surplus-profit of £10, which is 115 − (90 + 15). The two do not agree. The simulator follows the £10, since the rent and the £200 land price rest on it.

@@ -77,9 +77,14 @@ Seed IDs: `5eed000000000000004800` (TrinityFormula), `5eed000000000000004801` (R
 - For capital and for land, `ApparentRevenue == ActualSource`: each revenue is as large as the part of surplus-value it really is.
 - `TotalApparentRevenue == TotalSurplusValue + VariableCapital` — the three revenues are together the newly-created value, v + s, and no more. Capital's revenue is profit after rent. The fetish is not in the sum. It is that three parts of one value appear to arise from three independent sources, capital, land and labour. Implemented as `CheckConservation`. (Issue #403. An earlier version of this spec set capital's revenue before rent, 20, and took the overshoot 103 − 100 = rent as the measure of the fetish; the text assumes the deduction of rent.)
 - Wages (`RevenueSourceLabour`) recover only the variable capital (v); they are not surplus-value.
-- `RevenueFetishForm.IsFetishised == true` for all three surface relations.
+- `RevenueStream.IsFetishised == true` for all three surface relations.
 
 ## Scope
 - **In**: `RevenueSourceKind`, `RevenueStream`, `TrinityFormula`, `RevenueFetishForm` domain types; store CRUD; `POST /v1/revenue/trinity-formulas`, `GET /v1/revenue/trinity-formulas/{id}`, `GET /v1/revenue/fetish-forms`; api-gateway proxy `/v1/revenue/` → `finance-service:8085`; seed with full trinity fixture.
 - **Out**: revenue component analysis (Ch. 49); distribution relations (Ch. 51).
 - **Migrations**: `00095_v3_ch48_trinity_schema.sql`, `00096_v3_ch48_trinity_seed.sql`, and `00105_v3_ch48_trinity_conservation_fix.sql` (#377 — corrects the seed's rent double-count: capital stream `actual` 20→17, formula `total_surplus_value` 23→20, so Σ actual = profit 17 + rent 3 = s = 20); `00152_v3_ch48_trinity_after_rent.sql` (#403 — capital stream `apparent` 20→17, formula `total_apparent_revenue` 103→100).
+
+## Amendment: capital-simulator#631
+
+- `IsFetishised` is a field of `RevenueStream`, not of a `RevenueFetishForm`, and the server sets it true for every stream of a trinity; the caller's value is ignored.
+- The chapter's worked figures are necessary and surplus-labour of 3 and 3 (rate 100%), then 9 and 3 (33⅓%). The 80 wages and the 20 of surplus-value split 5 / 12 / 3 are illustrative.

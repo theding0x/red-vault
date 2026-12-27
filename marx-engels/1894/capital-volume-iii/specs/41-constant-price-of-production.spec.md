@@ -66,6 +66,11 @@ Seed IDs: `5eed000000000000004100` (Outcome Case II, D), `5eed000000000000004101
 
 ## Scope
 
-- **In**: `CapitalProductivityCase`, `DifferentialRentIIOutcome`, `IntensiveExtensiveComparison` domain types; store CRUD; `POST /v1/rent/dr2-outcomes`, `GET /v1/rent/dr2-outcomes`; function `ComputeDR2Outcome(case CapitalProductivityCase, entries []SuccessiveInvestment) DifferentialRentIIOutcome`; seed with Table II and Table III entries.
+- **In**: `CapitalProductivityCase`, `DifferentialRentIIOutcome`, `IntensiveExtensiveComparison` domain types; store CRUD; `POST /v1/rent/dr2-outcomes`, `GET /v1/rent/dr2-outcomes`; function `ComputeDR2Outcome(case CapitalProductivityCase, entries []SuccessiveInvestment) (DifferentialRentIIOutcome, error)`; seed with Table II and Table III entries.
 - **Out**: falling price of production (Ch. 42); absolute rent (Ch. 45).
 - **Migrations**: `00066_v3_ch41_dr2_constant_schema.sql`, `00067_v3_ch41_dr2_constant_seed.sql`.
+
+## Amendment: capital-simulator#631
+
+- The tranches must be the case they are labelled (`CheckDR2Case`), each additional investment against the first: I, no surplus-profit; II, the same surplus-profit per unit of capital; III, lower but positive; IV, higher. Outcomes need a first and at least one additional investment on one parcel; otherwise HTTP 422.
+- Table III, soil D: surplus-profit £9 and £6 → total rental £15, rate 300%. The seed (`00213`) is corrected from £13.50.

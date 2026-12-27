@@ -50,6 +50,7 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 ## Invariants
 
 - For `KindFallingRateRisingMass` read from figures (`rate_mass_id`), `IsCoexistent` is true exactly when the rate fell and the mass rose; recorded by name alone it is taken on the chapter's word [§I]
+- `Overaccumulation.ExcessCapital ≥ 0` and `AverageProfitRate ≥ 0`; `ActualProfitRate` may be negative (`no more, or even less, profit than capital C before its expansion`), and any rate ≤ 0 is absolute [§III]
 - `Overproduction.UnrealisedValue == ExcessCommodityValue - RealisableValue` [§over-production]
 - Each period `C ← C + accumulated`, with `profit = C · ProfitRate / 10000` and `accumulated = profit · (10000 − RevenueShare) / 10000`, both truncated; so the increment never exceeds `p′ · C` [§concentration]
 - `CapitalConcentration.FinalC ≥ InitialC`; it equals `InitialC` when the whole profit is consumed (`RevenueShare == 10000`, simple reproduction) or nothing is profited [§concentration]

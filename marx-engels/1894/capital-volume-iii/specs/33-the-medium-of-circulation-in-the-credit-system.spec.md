@@ -73,3 +73,7 @@ ListClearingHouseSettlements(ctx) ([]*ClearingHouseSettlement, error)
 ### docs/architecture.md
 - Flip Ch. 33 row from `Pending` to `Done`
 - Add `### Ch. 33 — Medium of Circulation in the Credit System` section
+
+## Amendment: capital-simulator#630
+
+- The law of circulation: the mass of money, and of notes, follows prices and transactions at given velocity (`RequiredCirculation`); superfluous convertible notes return to the issuer (`Reflux`). Notes do not follow the gold reserve (Kinnear: notes £20,900,000 to £20,815,000, bullion £16,273,000 to £10,246,000, 1846-47).

@@ -35,6 +35,7 @@ text: "[[11-effects-of-general-wage-fluctuations-on-prices-of-production]]"
 ## Invariants
 
 - For average-composition sphere: price of production unchanged regardless of wage rise or fall [§main]
+- s ≥ 0: `WageFactor ≤ 100 + s′/100` (wages cannot exceed the new value v + s); otherwise the request is refused [§main]
 - Wage rise + lower-composition sphere → `SphereWageOutcome.Direction == KindPriceRises` [§lower]
 - Wage rise + higher-composition sphere → `SphereWageOutcome.Direction == KindPriceFalls` [§higher]
 - Wage fall reverses both of the above [§reverse]

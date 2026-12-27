@@ -12,7 +12,7 @@ text: marx-engels/1894/capital-volume-iii/texts/31-money-capital-and-real-capita
 
 ## Summary
 
-Two distinct sources of loanable money-capital are identified: (1) the simple transformation of money into loan capital — including idle industrial capital after a crisis and economies from the banking system — which is inversely related to actual accumulation; and (2) the transformation of capital or revenue into money that then becomes loan capital, which accompanies actual accumulation. The chapter shows how bill-brokers (Lombard Street) act as redistribution nodes, channelling surplus rural deposits to manufacturing districts through rediscounting. The mass of loanable capital differs from the quantity of monetary circulation: the same £20 can represent £100 of loan capital if lent five times.
+Two distinct sources of loanable money-capital are identified: (1) the simple transformation of money into loan capital — including idle industrial capital after a crisis and economies from the banking system — which, after a crisis, is inversely related to actual accumulation (while banking technique makes loan capital grow independently of it, and the surplus of the improvement accompanies it without causing it); and (2) the transformation of capital or revenue into money that then becomes loan capital, which accompanies actual accumulation. The chapter shows how bill-brokers (Lombard Street) act as redistribution nodes, channelling surplus rural deposits to manufacturing districts through rediscounting. The mass of loanable capital differs from the quantity of monetary circulation: the same £20 can represent £100 of loan capital if lent five times.
 
 ## Concepts → Go types
 
@@ -74,3 +74,8 @@ ListFloatingCapitals(ctx) ([]*FloatingCapital, error)
 ### docs/architecture.md
 - Flip Ch. 31 row from `Pending` to `Done`
 - Add `### Ch. 31 — Money-Capital and Real Capital II` section
+
+## Amendment: capital-simulator#630
+
+- `FloatingCapitalSource`: 1 idle industrial capital after a crisis (inverse); 2 conversion of capital/revenue (accompanies); 3 banking technique (independent); 4 surplus in the improvement (accompanies, not its cause).
+- The 12 November 1857 deposits are source 3.

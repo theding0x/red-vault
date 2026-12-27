@@ -24,6 +24,7 @@ text: "[[12-supplementary-remarks]]"
   → `PriceOfProductionChange{Cause: CauseGeneralRateChange, ValueChanged: false}.PriceChanged == true`
 - **§I** General rate unchanged; individual sphere's value changes (e.g. productivity gain in cotton spinning)
   → `PriceOfProductionChange{Cause: CauseIndividualValueChange, ValueChanged: true}.PriceChanged == true`
+- **§I** k = 200, p′ = 20% → price of production 240 [§I]
 - **§II** Average-composition capital: cost-price may deviate from true value of means of production (price-of-production already modified inputs); but surplus-value still equals average profit
   → `PartIISummary.AverageCompositionCheck.SurplusValueEqualsAverageProfit == true`
 - **§III** Compensation ground "slow turnover" = capitalist claiming share of aggregate surplus-value, not creating value
@@ -31,9 +32,10 @@ text: "[[12-supplementary-remarks]]"
 
 ## Invariants
 
-- `PriceOfProductionChange.PriceChanged == true` when `Cause != ""` [§I]
+- `PriceOfProductionChange.PriceChanged == (OldPrice != NewPrice)`: a price of production "may clearly remain the same, in spite of a change in the value of the commodities" [§I]
+- `Cause` is one of the three constants; any other value, or none, is refused [§I]
 - If `Cause == CauseGeneralRateChange`: price may change without individual value changing [§I]
-- If `Cause == CauseIndividualValueChange`: price changes with value change in that sphere [§I]
+- If `Cause == CauseIndividualValueChange`: price may change with the value change in that sphere [§I]
 - `CompensationGround` does not create new value; `ActuallyIs == "share in aggregate surplus-value"` always [§III]
 - `PartIISummary.TotalPricesOfProduction == PartIISummary.TotalValues` (conservation law from Ch. 9) [§II]
 - `PartIISummary.AverageCompositionCheck.SurplusValueEqualsAverageProfit == (TotalSurplusValue == TotalAverageProfit)`, both totals taken over the same recorded prices of production as the value and price totals, with `s = CommodityValue − CostPrice`; a record with no stated value is left out of every total and counted in `UnvaluedCount` [§II]

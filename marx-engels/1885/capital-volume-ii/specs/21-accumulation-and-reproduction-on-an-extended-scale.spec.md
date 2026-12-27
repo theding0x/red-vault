@@ -38,7 +38,7 @@ This is the final chapter of Vol. II and the bridge to Vol. III. Marx extends Ch
   - The system grew: I from 6000 to 6600 (10% growth), II from 3000 to 3200 (~6.7% growth). Department I leads in this year only.
   - Reckoned again on these magnitudes, I needs `1,100v + 110v + 550s = 1,760`. II's constant capital is 1,600, so `Δc = 160` (Marx: 50 + 110) and `Δv = 80` (25 + 55): 240 of 800. Balance: 1,760 = 1,760. The capital is then I 4,840c + 1,210v = 6,050 and II 1,760c + 880v = 2,640.
 
-- **§ (multi-year projection, Marx's table)** Marx carries the first illustration through five years of production. From year 2 both departments grow by 10% a year, and the composition stays at 4 : 1 in Department I and 2 : 1 in Department II. The capital of both rises from `5,500c + 1,750v = 7,250` to `8,784c + 2,782v = 11,566`. Marx rounds fractions, so later years are compared to within £3. Test fixture: `MultiPeriodScheme{Periods: 5 cycles}`.
+- **§ (multi-year projection, Marx's table)** Marx carries the first illustration through five years of production. From year 2 both departments grow by 10% a year, and the composition stays at 4 : 1 in Department I and 2 : 1 in Department II. The capital of both rises from `5,500c + 1,750v = 7,250` to `8,784c + 2,782v = 11,566`. Marx rounds fractions, so later years are compared to within £3 (in whole pounds the model ends at `8,785c + 2,783v`). Test fixture: `MultiPeriodScheme{Periods: 5 cycles}`, that is, the opening scheme and five projected years.
 
 - **§ (second illustration)** Department I has 5,000c + 1,000v + 1,000s = 7,000 and Department II has 1,430c + 285v + 285s = 2,000, a composition of about 5 : 1 in both. Department I again accumulates one half.
   - Year 1: `"In I the 500s which are being capitalised divide into five-sixths, or 417c plus one-sixth, or 83v."` → shares of new capital are rounded half up. I needs `1,000 + 83 + 500 = 1,583`, so II adds `Δc = 153` (70 + 83) and `Δv = 31` (14 + 17). The capital is I 5,417c + 1,083v = 6,500 and II 1,583c + 316v = 1,899.
@@ -73,7 +73,7 @@ This is the final chapter of Vol. II and the bridge to Vol. III. Marx extends Ch
 
 - **Year n+1 magnitudes are computable from year n:** given `ExtendedReproductionScheme{Period: n}` and the `Reinvestment` rows, the `Period: n+1` scheme's `DepartmentalCapital` magnitudes are determined by: `DepartmentI{n+1}.ConstantPence == DepartmentI{n}.ConstantPence + DeltaConstantPence`, etc. [§: the recurrence relation.]
 
-- **Social composition is that of the whole capital:** `CompositionShift.SocialCompositionBasisPoints` = 10000 × Σc / Σv over both departments (5,500c / 1,750v = 31428 for the first illustration), not the mean of the two department ratios. [§: Marx adds the two departments.]
+- **Social composition is that of the whole capital:** `CompositionShift.SocialCompositionBasisPoints` = 10000 × Σc / Σv over both departments (5,500c / 1,750v = 31429, rounded half up, for the first illustration), not the mean of the two department ratios. [§: Marx adds the two departments.]
 
 - **Money supply must grow proportionally with the commodity mass under accumulation:** `ExtendedMoneyRequirement.AdditionalMoneyPence > 0` for any cycle with non-zero accumulation. Where this additional money comes from (Ch. 17's `SourceGoldProduction`, `SourceCredit`) is the realisation question carried forward to Vol. III. [§: implicit cross-link.]
 
@@ -95,8 +95,8 @@ This is the final chapter of Vol. II and the bridge to Vol. III. Marx extends Ch
   - `POST /v1/reproduction/extended/schemes` — create an `ExtendedReproductionScheme` for a period.
   - `GET /v1/reproduction/extended/schemes/{id}` — fetch with both departments, reinvestments, and balance status.
   - `POST /v1/reproduction/extended/schemes/{id}/reinvestments` — record a `Reinvestment` per department.
-  - `POST /v1/reproduction/extended/schemes/{id}/tick` — advance one cycle; server computes next-period magnitudes deterministically and persists a new scheme.
-  - `POST /v1/reproduction/extended/multi-period` — create a `MultiPeriodScheme` by specifying the initial conditions and projection length; server runs `LengthCycles` ticks.
+  - `POST /v1/reproduction/extended/schemes/{id}/tick` — advance one cycle; server computes next-period magnitudes deterministically and advances the scheme in place, recording the reinvestments. Successive years as separate schemes come from the multi-period projection.
+  - `POST /v1/reproduction/extended/multi-period` — create a `MultiPeriodScheme` either from `scheme_ids`, or from `initial_scheme_id` and `length_cycles` (1–50), when the server reckons each year and persists it as a new scheme.
   - `GET /v1/reproduction/extended/multi-period/{id}/composition-shift` — return the `CompositionShift` series.
   - `GET /v1/reproduction/extended/multi-period/{id}/growth-lead` — return the per-cycle `DepartmentIGrowthLead` rows.
   - `GET /v1/reproduction/extended/schemes/{id}/money-requirement` — return the `ExtendedMoneyRequirement` for the cycle.

@@ -39,6 +39,8 @@ text: "[[10-equalisation-of-the-general-rate-of-profit-through-competition-marke
 - `Equalisation` converges: as capital flows in, `CurrentRate` moves toward `GeneralRate` [§equalisation]
 - `CapitalFlow.Direction == KindInflow` when `CurrentSphereRate > GeneralRate` [§competition]
 - `CapitalFlow.Direction == KindOutflow` when `CurrentSphereRate < GeneralRate` [§competition]
+- `MarketValue.Case` follows the rounded market-value: at the bulk's value the average conditions regulate (I), above it the worse (II), below it the better (III); Marx gives no numerical threshold for a weighty extreme [§market-value]
+- `ComputeSocialEqualisation`: with each sphere's demand held at C × (1 + p′), the final capitals sum to ΣC, the final profits to ΣS, and every sphere draws ΣS/ΣC to the nearest unit [§equalisation]
 - Sum of `ValuePriceDeviation` across all spheres in `SocialCapitalAggregate` == 0 [§nine/ten]
 
 ## Scope
@@ -46,7 +48,7 @@ text: "[[10-equalisation-of-the-general-rate-of-profit-through-competition-marke
 ### This chapter builds
 - Services: `finance-service` — market value/price and surplus-profit; capital flow simulation
 - New domain types: `MarketValue`, `MarketPrice`, `SurplusProfit`, `CapitalFlow`, `CapitalFlowDirection` (const group), `EqualisationID`, `Equalisation`, `IndividualValue`
-- New HTTP endpoints: `POST /v1/avgprofit/market-value`, `GET /v1/avgprofit/market-value/{id}`, `POST /v1/avgprofit/surplus-profit`, `GET /v1/avgprofit/surplus-profit/{id}`, `POST /v1/avgprofit/capital-flow`, `GET /v1/avgprofit/equalisation/{id}`
+- New HTTP endpoints: `POST /v1/avgprofit/market-value`, `GET /v1/avgprofit/market-value/{id}`, `POST /v1/avgprofit/surplus-profit`, `GET /v1/avgprofit/surplus-profit/{id}`, `POST /v1/avgprofit/capital-flow`, `GET /v1/avgprofit/equalisation/{id}`, `POST /v1/avgprofit/social-equalisation` (all spheres together; not persisted)
 - React: `web/src/chapters/vol3/Ch10Equalisation.tsx` — interactive capital-flow visualiser; sphere selector showing current vs general rate; surplus-profit calculator for below-average-value firms; `v3-ch10`, `circuitNode: ["C-prime-M-prime", "M-C"]`, `part: "II"`
 - `web/src/types.ts` mirrors: `MarketValueResponse`, `SurplusProfitResponse`, `CapitalFlowResponse`, `EqualisationResponse`
 - `web/src/api.ts` functions: `createMarketValue`, `computeSurplusProfit`, `createCapitalFlow`, `getEqualisation`

@@ -30,8 +30,8 @@ Tooke and Fullarton confuse three distinct categories — money as medium of cir
 
 | Name | Values | Source |
 |------|--------|--------|
-| Bank of England 1844 | `CurrencyOutstanding=20000000` p×100 (£20m notes in circulation), `ReserveFund=8000000` p×100 (£8m reserve); reserve = surplus beyond legal note-issue limit | Ch. 28/29 cross-ref |
-| Scottish banking | £100 in Scotland achieves what £420 achieves in England via credit velocity | Ch. 28 |
+| Bank of issue | `CurrencyOutstanding=2000000000` p (£20m notes in circulation), `ReserveFund=800000000` p (£8m banking-department reserve out of £28m issuable); any coin/capital split is illustrative | Ch. 29 |
+| Scottish circulation | "with £100, to effect the same quantity of monetary transactions, which in England it requires £420 to accomplish" (technical side only; not a Ch. 28 currency split) | Ch. 27 fn. 1 |
 
 ## Invariants
 
@@ -77,3 +77,8 @@ ListCurrencyObservations(ctx) ([]*CurrencyObservation, error)
 
 - No invented thresholds: `ClassifyCurrency` compares the two amounts.
 - `PredominantCurrencyDemand(phase)`: consumer demand predominates in prosperity, capitalist demand in depression (crisis and inactivity); other phases are not ruled on.
+
+## Amendment: capital-simulator#630
+
+- The £20m / £8m pair is the Ch. 29 example. The 1847 £8m was held in the issue department.
+- "£100 Scottish = £420 English" is quoted by Marx in Ch. 27, not in Ch. 28.

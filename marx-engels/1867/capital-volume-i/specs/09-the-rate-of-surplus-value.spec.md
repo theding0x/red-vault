@@ -20,11 +20,11 @@ text: "[[09-the-rate-of-surplus-value]]"
 | necessary labour-time | `NecessaryLabour` | type | `commodity` | `LabourMinutes`; portion of working-day that reproduces v |
 | surplus-labour-time | `SurplusLabour` | type | `commodity` | `LabourMinutes`; portion of working-day that produces s |
 | working-day | `WorkingDay` | type | `commodity` | `LabourMinutes`; NecessaryLabour + SurplusLabour |
-| surplus-produce | `SurplusProduce` | type | `commodity` | `Quantity`; fraction of total product embodying surplus-value |
+| surplus-produce | `SurplusProduce` | type | `commodity` | `Quantity`; portion of the total product embodying surplus-value |
 | production account | `ProductionAccount` | type | `commodity` | Aggregates c, v, s for a single production run; all fields `LabourMinutes` |
 | rate of surplus-value (func) | `ComputeRate` | func | `commodity` | `func(s SurplusValue, v VariableCapital) (RateOfSurplusValue, error)` |
 | value-product (func) | `ComputeValueProduct` | func | `commodity` | `func(v VariableCapital, s SurplusValue) ValueProduct` |
-| surplus-produce ratio | `SurplusProduceRatio` | func | `commodity` | `func(surplusLabour, necessaryLabour LabourMinutes) float64`; s/(v+s) as fraction of total product |
+| surplus-produce ratio | `SurplusProduceRatio` | func | `commodity` | `func(surplusLabour, necessaryLabour LabourMinutes) float64`; surplus-labour / necessary-labour, equal to s/v (§4) |
 
 ## Fixtures
 
@@ -36,9 +36,9 @@ text: "[[09-the-rate-of-surplus-value]]"
 
 - **§1 (spinning mill, 1871)** `£52 var. + £80 surpl.; rate = 80/52 = 153 11/13%` → `ComputeRate(SurplusValue(80), VariableCapital(52))` ≈ `1.5385`; `NecessaryLabour` ≈ 231m, `SurplusLabour` ≈ 369m in a 600-minute (10 h) day
 
-- **§1 (Jacob's wheat, 1815)** `wages £3 10s., surplus £3 11s.; s/v > 100%` → `ComputeRate(SurplusValue(211), VariableCapital(210))` > `1.0` (pence units; 42s = 504d, 43s = 516d; ratio > 1)
+- **§1 (Jacob's wheat, 1815)** `wages £3 10s., surplus £3 11s.; s/v > 100%` → `ComputeRate(SurplusValue(852), VariableCapital(840))` = `71/70` > `1.0` (pence: £3 11s. = 71s = 852d, £3 10s. = 70s = 840d). Seed and manure, £3 19s., are constant capital: put at zero to find the rate, recorded as c in the stored account
 
-- **§4** `surplus-produce = 1/10 of 20 lbs. of yarn = 2 lbs.` → `SurplusProduceRatio(surplusLabour=360, necessaryLabour=360)` returns `0.5`; 2 lbs out of 4 lbs of new-value product (one half of the value-creating portion)
+- **§4** `surplus-produce = 1/10 of 20 lbs. of yarn = 2 lbs.` → `SurplusProduceRatio(surplusLabour=360, necessaryLabour=360)` returns `1.0`; 2 lbs of surplus-produce against the 2 lbs in which necessary labour is incorporated
 
 ## Invariants
 
@@ -50,7 +50,9 @@ text: "[[09-the-rate-of-surplus-value]]"
 
 - `workingDay == necessaryLabour + surplusLabour` — no labour is outside these two categories [§4]
 
-- `SurplusProduceRatio(sl, nl) == float64(sl)/float64(nl+sl)` — surplus-produce fraction equals surplus-labour fraction of the working-day [§4]
+- `SurplusProduceRatio(sl, nl) == float64(sl)/float64(nl)` — surplus-produce bears to necessary product the ratio s/v, not a share of the whole [§4]
+
+- `s >= 0` — `ComputeRate`, `ComputeRateBasisPoints` and `ProductionAccount.Validate` reject a negative surplus-value
 
 ## Scope
 

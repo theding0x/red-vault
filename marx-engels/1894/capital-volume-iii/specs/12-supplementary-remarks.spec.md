@@ -36,6 +36,7 @@ text: "[[12-supplementary-remarks]]"
 - If `Cause == CauseIndividualValueChange`: price changes with value change in that sphere [§I]
 - `CompensationGround` does not create new value; `ActuallyIs == "share in aggregate surplus-value"` always [§III]
 - `PartIISummary.TotalPricesOfProduction == PartIISummary.TotalValues` (conservation law from Ch. 9) [§II]
+- `PartIISummary.AverageCompositionCheck.SurplusValueEqualsAverageProfit == (TotalSurplusValue == TotalAverageProfit)`, both totals taken over the same recorded prices of production as the value and price totals, with `s = CommodityValue − CostPrice`; a record with no stated value is left out of every total and counted in `UnvaluedCount` [§II]
 
 ## Scope
 

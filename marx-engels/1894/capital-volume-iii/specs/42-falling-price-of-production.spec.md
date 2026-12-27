@@ -83,6 +83,12 @@ Seed IDs: `5eed000000000000004200` (SoilExclusionEvent A→B, Table IV), `5eed00
 
 ## Scope
 
-- **In**: `FallingPriceVariant`, `SoilExclusionEvent`, `FallingPriceDR2Outcome`, `NormalCapitalPerAcre` domain types; store CRUD; `POST /v1/rent/exclusion-events`, `POST /v1/rent/dr2-falling-outcomes`, `GET /v1/rent/dr2-falling-outcomes`; function `ComputeFallingPriceDR2(variant FallingPriceVariant, exclusion SoilExclusionEvent, investments []SuccessiveInvestment) FallingPriceDR2Outcome`; seed with Table IV, IVc and IVd entries.
+- **In**: `FallingPriceVariant`, `SoilExclusionEvent`, `FallingPriceDR2Outcome`, `NormalCapitalPerAcre` domain types; store CRUD; `POST /v1/rent/exclusion-events`, `POST /v1/rent/dr2-falling-outcomes`, `GET /v1/rent/dr2-falling-outcomes`; function `ComputeFallingPriceDR2(variant FallingPriceVariant, exclusion SoilExclusionEvent, investments []FallingPriceInvestment, baselineGrainRentQtrs int64) (FallingPriceDR2Outcome, error)`; seed with Table IV, IVc and IVd entries.
 - **Out**: rising price of production (Ch. 43); absolute rent (Ch. 45).
 - **Migrations**: `00083_v3_ch42_dr2_falling_schema.sql`, `00084_v3_ch42_dr2_falling_seed.sql`, `00155_v3_ch42_dr2_one_money_unit.sql` (#626).
+
+## Amendment: capital-simulator#631
+
+- The capital on an acre is `FallingPriceInvestment{parcel_id, capital_bp, output_quarters, grain_rent_qtrs}`; the grain-rent is no longer carried in a money field.
+- Variant III may exclude no soil: `excluded_grade` 0, soil A regulating at the average price of its total yield. Table VI: £6 over 2⅕ qrs, £2 8/11 a quarter; the event keeps both terms (600 and 220) and rents are reckoned from them, so 13⅕ qrs make £36. Only variant 3 may use such an event.
+- An outcome may record the baseline before the fall (`baseline_grain_rent_qtrs`, valued at the old price). Money-rent equals the baseline exactly when grain-rent has risen in the ratio in which price has fallen.

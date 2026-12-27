@@ -35,7 +35,7 @@ type DifferentialRentIEntry struct {
     ID                  string    `json:"id"`
     TableID             string    `json:"table_id"`
     Grade               SoilGrade `json:"grade"`
-    CapitalAdvancedBP   int64     `json:"capital_advanced_bp"`   // e.g. 25000 = £2.5
+    CapitalAdvancedBP   int64     `json:"capital_advanced_bp"`   // hundredths of a pound: 250 = £2½
     OutputQuarters      int64     `json:"output_quarters"`        // in 1/100 quarters
     PriceOfProductionBP int64     `json:"price_of_production_bp"` // regulating price basis points
     SurplusProductQtrs  int64     `json:"surplus_product_qtrs"`   // quarters above worst-soil output
@@ -82,6 +82,10 @@ Seed IDs: `5eed000000000000003900` (Table), `5eed000000000000003901` (Entry A), 
 
 ## Scope
 
-- **In**: `SoilGrade`, `DifferentialRentIEntry`, `DifferentialRentITable`, `LocationRentFactor` domain types; store CRUD; `POST /v1/rent/dr1-tables`, `GET /v1/rent/dr1-tables/{id}`, `GET /v1/rent/dr1-tables/{id}/entries`; seed with Table I; function `ComputeDifferentialRentI(entries []DifferentialRentIEntry) DifferentialRentITable`.
+- **In**: `SoilGrade`, `DifferentialRentIEntry`, `DifferentialRentITable`, `LocationRentFactor` domain types; store CRUD; `POST /v1/rent/dr1-tables`, `GET /v1/rent/dr1-tables/{id}`, `GET /v1/rent/dr1-tables/{id}/entries`; seed with Table I; function `ComputeDifferentialRentI(entries []DifferentialRentIEntry) (DifferentialRentITable, []DifferentialRentIEntry, error)`.
 - **Out**: successive capital investments in same parcel (Ch. 40); absolute rent (Ch. 45).
 - **Migrations**: `00062_v3_ch39_dr1_schema.sql`, `00063_v3_ch39_dr1_seed.sql`.
+
+## Amendment: capital-simulator#631
+
+- DR I compares equal capitals selling at one regulating price. Unequal `CapitalAdvancedBP` → `ErrDR1UnequalCapital`; differing `PriceOfProductionBP` → `ErrDR1MixedPrice` (HTTP 422). The regulating soil's price is used for every row.

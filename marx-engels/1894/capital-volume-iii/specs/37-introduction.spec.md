@@ -61,7 +61,7 @@ type GroundRent struct {
 
 ## Fixtures
 
-- Generic capitalist agriculture: farmer advances £10 capital, earns average profit at general rate, pays remainder to landowner as rent.
+- `an annual ground-rent of £200` → `GroundRent.AmountLabourMinutes` 480000 at £1 = 2,400 LM. The chapter states no capital advanced and names no landlord or farm; the seeded £1,000 advance, landowner and parcel are illustrative.
 - Three-class contrast: feudal serf (producer = owner = labourer) vs capitalist agriculture (farmer ≠ owner ≠ worker).
 - Seed IDs: `5eed000000000000003700` (LandParcel), `5eed000000000000003701` (Landowner), `5eed000000000000003702` (AgriculturalCapitalist), `5eed000000000000003703` (GroundRent).
 
@@ -80,3 +80,7 @@ type GroundRent struct {
 ## Amendment: capital-simulator#596
 
 A ground rent may name a `money_circuit_id`. The rent (minutes, rounded up to the decimal penny) is then a deduction from the surplus-value realised in that circuit, shared with interest, the money-dealer's profit and the merchant's share. Differential and absolute rent records decompose a ground rent and are not counted again.
+
+## Amendment: capital-simulator#631
+
+Seed migration `00212_v3_ch37_seed_chapter_rent.sql` replaces the earlier unsourced magnitudes (a rent of one pound, an advance of two, and a named duke).

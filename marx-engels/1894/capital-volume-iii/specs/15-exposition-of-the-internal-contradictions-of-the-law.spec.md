@@ -19,6 +19,7 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 | Capital concentration | `CapitalConcentration` | struct | `tendency` | Growth of an individual capital out of its own profit: each period it adds the profit `p′·C` less the revenue the capitalist consumes. Carries `InitialC` (LabourMinutes), `ProfitRate` (p′ on the whole capital, bp), `RevenueShare` (share of profit consumed as revenue, bp), `Periods`. The rate of surplus-value is not a rate of growth of the whole capital, since p′ = s′ only if c = 0 |
 | Capital centralisation | `CapitalCentralisation` | struct | `tendency` | Absorption of many small capitals into fewer large capitals through competition and credit |
 | Crisis | `Crisis` | struct | `tendency` | Violent temporary resolution of contradictions; writes down constant capital c by a percentage, v and s held as they were; carries `ConstantCapital`, `VariableCapital`, `SurplusValue` (LabourMinutes), from which the rates before and after are derived |
+| Crisis signal | `CrisisSignal`, `CrisisSignalKind` | struct, named string | `tendency` | Read from `Overproduction` and/or `Overaccumulation`: `realisation_failure`, `relative_overaccumulation`, `absolute_overaccumulation`; empty on a `Crisis` whose writedown was stated |
 | Crisis ID | `CrisisID` | named string | `tendency` | 96-bit hex, `NewCrisisID()` |
 | Part III summary | `PartIIISummary` | struct | `tendency` | Aggregates trajectory, counteracting scenarios, and crisis events into a complete model of the law |
 
@@ -41,6 +42,11 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 - **§III** `the depreciation of the elements of constant capital would itself tend to raise the rate of profit`: 80c + 20v + 10s, c written down by 30% to 56 (illustrative figures; the chapter gives none)
   → `Crisis{ConstantCapitalWritedown: 30, ConstantCapital: 80, VariableCapital: 20, SurplusValue: 10}`: `PreCrisisProfitRate == 1000`, `PostCrisisProfitRate == 1316` (bp; 10/76)
 
+- **§III** `If a total capital of 1,000 yielded a profit of 100, and after being increased to 1,500 still yielded 100`, settled by `the withdrawal and even the partial destruction of capital amounting to the full value of additional capital` (the composition 1,200c + 300v is illustrative)
+  → `NewCrisisFromSignal(DeriveCrisisSignal(nil, {ExcessCapital: 500, AverageProfitRate: 1000, ActualProfitRate: 0}), 1200, 300, 100)`: `Signal == absolute_overaccumulation`, `ConstantCapitalWritedown == 42`, rates 667 → 1004 (seed 1507)
+- unsold commodities (illustrative figures): 10 of value on 80c + 20v + 10s
+  → `Signal == realisation_failure`, `ConstantCapitalWritedown == 13`, rates 1000 → 1116 (seed 1508)
+
 ## Invariants
 
 - For `KindFallingRateRisingMass` read from figures (`rate_mass_id`), `IsCoexistent` is true exactly when the rate fell and the mass rose; recorded by name alone it is taken on the chapter's word [§I]
@@ -51,6 +57,7 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 - `Crisis.PreCrisisProfitRate == s / (c + v)` and `Crisis.PostCrisisProfitRate == s / ((1 - w)c + v)`, in basis points rounded half up; only c is written down, never v [§III]
 - `Crisis.PostCrisisProfitRate > Crisis.PreCrisisProfitRate` when c > 0 and s > 0, up to basis-point rounding (crisis restores conditions temporarily) [§III]
 - `Crisis.ConstantCapitalWritedown` is an integer percentage from 1 to 99; c, v, s ≥ 0 and c + v > 0 [structural]
+- A derived crisis (model assumptions, not the chapter's: it gives no threshold and no formula): any unrealised value signals `realisation_failure`; excess capital earning below the average rate signals relative over-accumulation, earning nothing absolute; over-accumulation names the signal when both hold; the capital depreciated is the larger of excess capital and unrealised value, written off constant capital alone as `depreciated / c` in whole percent, half-up, held within 1–99
 - `PartIIISummary.Trajectory` references a `CompositionTrajectory` from Ch. 13 [structural]
 
 ## Scope
@@ -59,11 +66,13 @@ text: "[[15-exposition-of-the-internal-contradictions-of-the-law]]"
 - Services: `finance-service` — internal contradictions and crisis modelling in `tendency` package
 - New domain types: `InternalContradiction`, `ContradictionKind` (const group), `Overproduction`, `Overaccumulation`, `CapitalConcentration`, `CapitalCentralisation`, `Crisis`, `CrisisID`, `PartIIISummary`
 - New HTTP endpoints: `POST /v1/tendency/crisis`, `GET /v1/tendency/crisis`, `GET /v1/tendency/crisis/{id}`, `POST /v1/tendency/contradiction`, `GET /v1/tendency/contradiction/{id}`, `GET /v1/tendency/summary`
+- `POST /v1/tendency/crisis` takes `overproduction` and/or `overaccumulation` in place of `constant_capital_writedown`; the response carries `signal`, `unrealised_value`, `excess_capital`; migrations `00175`, `00176`
 - React: `web/src/chapters/vol3/Ch15InternalContradictions.tsx` — contradiction taxonomy display; crisis event form; concentration/centralisation visualisation; Part III summary panel; `v3-ch15`, `circuitNode: ["P", "C-prime-M-prime"]`, `part: "III"`
 - `web/src/types.ts` mirrors: `InternalContradictionResponse`, `CrisisResponse`, `CapitalConcentrationResponse`, `CapitalCentralisationResponse`, `PartIIISummaryResponse`
 - `web/src/api.ts` functions: `createCrisis`, `listCrises`, `getCrisis`, `createContradiction`, `getPartIIISummary`
 
 ### Explicitly deferred
-- Any derivation of a `Crisis` from `Overproduction`, `Overaccumulation` or the §IV values: they are computed on their own and the caller states the writedown, so the path from contradiction to crisis is not simulated
+- Any derivation of a `Crisis` from the §IV concentration and centralisation values
+- A crisis that arises in the running simulation: it is derived from figures the caller gives to `POST /v1/tendency/crisis`
 - Commercial capital as a specific arena where over-production manifests — Ch. 16–20 (Part IV)
 - Credit as both accelerator of accumulation and mechanism of crisis — Ch. 25–27

@@ -32,11 +32,11 @@ type CompetitionIllusion struct {
 
 type CostPriceFetish struct {
     ID              string `json:"id"`
-    ConstantCapitalBP int64 `json:"constant_capital_bp"` // c
-    VariableCapitalBP int64 `json:"variable_capital_bp"` // v
-    CostPriceBP     int64  `json:"cost_price_bp"`        // c+v — appears as "real value"
-    ProfitBP        int64  `json:"profit_bp"`            // s — appears as "addition in exchange"
-    ActualValueBP   int64  `json:"actual_value_bp"`      // c+v+s — actual value
+    ConstantCapital int64 `json:"constant_capital"` // c
+    VariableCapital int64 `json:"variable_capital"` // v
+    CostPrice     int64  `json:"cost_price"`        // c+v — appears as "real value"
+    Profit        int64  `json:"profit"`            // s — appears as "addition in exchange"
+    ActualValue   int64  `json:"actual_value"`      // c+v+s — actual value
 }
 
 type AnnualRevenueAccount struct {
@@ -65,7 +65,7 @@ Society-wide: c=6000, v=1500, s=1500. Annual new value = 3000. Wages = 1500. Pro
 **Value first, then divided** `400c + 100v + 150s = 650`; with wages at 150, `the newly produced value` is still 250 and the product 650, and s is 100; the rate of profit falls `from 30% to 18 2/11%`
 → `DivideNewValue(250, 100) == 150`, `DivideNewValue(250, 150) == 100`; `POST /v1/revenue/annual-accounts` takes `new_value_created_lm` and rejects shares that do not add up to it
 
-The `*_bp` fields of `CostPriceFetish` hold the £ magnitudes above, not rates; the names are kept for the wire format (#611).
+The `CostPriceFetish` fields hold the £ magnitudes above, not rates; #611 renamed them and their columns from `*_bp` (migration `00179`).
 
 Fourth seeded illusion (#611): "Wages, profit and rent compose value" — `it would be a mistake to state the converse, namely, that the value of wages, rate of profit and rate of rent form independent constituent elements of value`.
 
@@ -75,8 +75,8 @@ Seed IDs: `5eed000000000000005000` (CompetitionIllusion "profit in exchange"), `
 
 ## Invariants
 
-- `CostPriceFetish.CostPriceBP == ConstantCapitalBP + VariableCapitalBP`.
-- `CostPriceFetish.ActualValueBP == CostPriceBP + ProfitBP`.
+- `CostPriceFetish.CostPrice == ConstantCapital + VariableCapital`.
+- `CostPriceFetish.ActualValue == CostPrice + Profit`.
 - `AnnualRevenueAccount.NewValueCreatedLM == WagesShareLM + ProfitAndRentShareLM`; where the new value is given, it is the premise and the shares divide it (`WagesShareLM <= NewValueCreatedLM`).
 - `AnnualRevenueAccount.TotalSocialProductLM == ConstantCapitalLM + NewValueCreatedLM`.
 - `AnnualRevenueAccount.ConstantCapitalLM` is reproduced, not distributed as revenue — `ConstantCapitalLM` must not appear in any revenue partition.

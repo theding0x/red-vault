@@ -51,7 +51,9 @@ text: "[[04-the-three-formulas-of-the-circuit]]"
 
 - **The three circuits coexist:** for any `IndustrialCapital` in steady state (i.e., not at first investment), the most recent `StageDistribution` has `MoneyPence > 0 && ProductionPence > 0 && CommodityPence > 0`. [§intro, "every individual industrial capital is present simultaneously in all three circuits"]
 
-- **Parts and snapshots:** recorded `CapitalPart`s never exceed `TotalPence`. A snapshot posted with no amounts is computed from them (only when they account for the whole capital); stated amounts are taken as the caller's own observation and are not compared with the parts. The coexistence invariant above describes steady state and is not a validity rule.
+- **Parts and snapshots:** recorded `CapitalPart`s never exceed `TotalPence`. A part moves only into the next form (M → P → C′ → M), whole or in part, and not into a blocked stage; when the parts account for the whole capital a move records the new `StageDistribution`, and accumulation enlarges the parts with the capital. A snapshot posted with no amounts is computed from the parts (only when they account for the whole capital). Stated amounts must agree with them: equal when the parts account for the whole capital, and at least the parts' sum in each stage otherwise.
+
+- **Steady state is enforced:** when the parts (or the previous distribution) hold all three forms and no `StageBlock` is open, a move or snapshot that would empty one is refused (`ErrStagesNotCoexisting`). A first investment and a stagnating capital are not so bound.
 
 - **Total capital is conserved across stages:** `StageDistribution.MoneyPence + ProductionPence + CommodityPence == IndustrialCapital.TotalPence` at every snapshot. [§intro, "the magnitude of the available capital determines the dimensions of the process of production"]
 
@@ -59,7 +61,7 @@ text: "[[04-the-three-formulas-of-the-circuit]]"
 
 - **Value revolutions tie up or set free money-capital symmetrically:** a `ValueRevolutionEvent` with `DirectionPence > 0` and `Affecting` = `MeansOfProduction` or `LabourPower` (the elements of productive capital; `Output` revalues the commodity-capital and produces neither row) produces exactly one `MoneyCapitalTiedUp` row of equal magnitude; with `DirectionPence < 0` it produces a `MoneyCapitalSetFree` row of magnitude `|DirectionPence|`. [§: "When value (prices) fall three cases are possible: … a part of the money-capital existing hitherto is set free. … The opposite occurs if the value of the elements of replacement of a commodity-capital increases."]
 
-- **Supply structurally exceeds demand by exactly the surplus-value:** `SupplyDemandImbalance.SupplyPence - DemandPence == ExcessPence` and `ExcessPence == ProductiveCircuit.SurplusValuePence` for the same period. *Not enforced:* a circuit records one turnover and no period, so only the signs and range of c, v and s are checked. [§Meeting of Demand and Supply, "if the composition of his commodity-capital is 80c + 20v + 20s, his demand is equal to 80c + 20v, hence, considered from the angle of the value it contains, one-fifth smaller than his supply"]
+- **Supply structurally exceeds demand by exactly the surplus-value:** `SupplyDemandImbalance.SupplyPence - DemandPence == ExcessPence` and `ExcessPence == Turnovers × ProductiveCircuit` surplus-value (the ValueSurplus of its C′), with `DemandPence == Turnovers × (c + v)`. A record names the capital's productive circuit and the number of its turnovers that fall in the period (default 1); stated c, v or s that differ are refused, as is a circuit with no C′. Rows seeded before this carry Marx's or the Atlas's own magnitudes and name no circuit, and accumulation clears the link on a row it enlarges. [§Meeting of Demand and Supply, "if the composition of his commodity-capital is 80c + 20v + 20s, his demand is equal to 80c + 20v, hence, considered from the angle of the value it contains, one-fifth smaller than his supply"]
 
 - **Demand for labour equals variable capital exactly:** `IndustrialCapital.LabourDemandPence == OrganicComposition.VariablePence`. (Hoarding by labourers is explicitly excluded — Marx flags it as a credit-related deviation.) [§Meeting of Demand and Supply, "this demand is equal to v and not one iota greater"]
 
@@ -82,6 +84,7 @@ text: "[[04-the-three-formulas-of-the-circuit]]"
   - `GET /v1/industrial-capitals/{id}` — return the aggregate with the most recent `StageDistribution`, open `StageBlock`s, and the linked circuit IDs.
   - `GET /v1/industrial-capitals` — list, optional `?agent_id=`, `?status=`, `?economy_mode=`.
   - `POST /v1/industrial-capitals/{id}/parts` — register a `CapitalPart` at a stage with a magnitude.
+  - `POST /v1/industrial-capitals/{id}/parts/{partId}/move` — pass a part, or `pence` of it, into the next form.
   - `POST /v1/industrial-capitals/{id}/snapshot` — compute and persist a `StageDistribution`.
   - `POST /v1/industrial-capitals/{id}/blocks` — open a `StageBlock`; `PATCH /v1/industrial-capitals/{id}/blocks/{blockId}` — close it.
   - `POST /v1/industrial-capitals/{id}/value-revolutions` — record a `ValueRevolutionEvent`; server emits the corresponding `MoneyCapitalSetFree` or `MoneyCapitalTiedUp` row.

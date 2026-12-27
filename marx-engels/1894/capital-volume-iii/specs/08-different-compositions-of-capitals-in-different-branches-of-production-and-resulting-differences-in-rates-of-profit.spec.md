@@ -14,7 +14,10 @@ text: "[[08-different-compositions-of-capitals-in-different-branches-of-producti
 |---|---|---|---|---|
 | Production sphere | `ProductionSphere` | struct | `avgprofit` | A branch of production with a given organic composition and its individual rate of profit |
 | Production sphere ID | `ProductionSphereID` | named string | `avgprofit` | 96-bit hex, `NewProductionSphereID()` |
-| Technical composition | `TechnicalComposition` | struct | `avgprofit` | Physical ratio: units of means of production per worker; real basis of organic composition. `ValueComposition(unitValue, wage)` gives its value expression; it is not stored on `ProductionSphere` |
+| Technical composition | `TechnicalComposition` | struct | `avgprofit` | Physical ratio: units of means of production per worker; real basis of organic composition. `ValueComposition(unitValue, wage)` gives its value expression |
+| Technique with its prices | `PricedTechnique` | struct | `avgprofit` | `MeansOfProduction`, `Workers`, `UnitValue`, `Wage`, derived `MpPerWorker`; optional on `ProductionSphere` (`technical_composition`), and then the source of its `c` and `v` |
+| Turnovers a year | `TurnoversTenths` | int64 field | `avgprofit` | In tenths (10 = once, the default) |
+| Annual rate of profit | `AnnualProfitRate` | `SphereProfitRate` field | `avgprofit` | `s·n/C`; `SurplusValue` and `IndividualProfitRate` stay those of one turnover |
 | Organic composition | `OrganicComposition` | struct | `avgprofit` | Value-ratio c:(c+v) as percentage, reflecting technical composition in value terms |
 | Composition kind | `CompositionKind` | named string + consts | `avgprofit` | `KindHigher`, `KindAverage`, `KindLower` relative to social average |
 | Sphere rate of profit | `SphereProfitRate` | named int64 (basis points) | `avgprofit` | Individual p' = s/C for this sphere; will diverge from general rate before equalisation |
@@ -32,9 +35,9 @@ text: "[[08-different-compositions-of-capitals-in-different-branches-of-producti
 - **§main** labour-power index at £1 = 2,400 labour-minutes: A = 68571, B = 411429; European = 76800, Asian = 252000
   → "The latter is always greater than the labour which it incorporates": the index follows s'
 - **§technical** "let the £100 of variable capital set in motion £200 of constant capital in A, and £400 in B": s' = 100% → p' = 33⅓% and 20%
-  → `TechnicalComposition{200, 100}.ValueComposition(1, 1)` and `.ValueComposition(2, 1)`
+  → `ComputeProductionSphereFromTechnique` with `PricedTechnique{MeansOfProduction: 200, Workers: 100, Wage: 1}` at `UnitValue` 1 and 2: `C` 300 and 500, `IndividualProfitRate` 3333 and 2000, `MpPerWorker` 2 in both (seeds 0805, 0806)
 - **§turnover (Engels's note)** 90c + 10v turned over twice and 80c + 20v once both yield 20% annually
-  → `profit.ComputeAnnualProfitRate` (Ch. 4); a `ProductionSphere` is one turnover
+  → `ComputeProductionSphere("A", 100, 10, 10000).WithTurnovers(20)` and `("B", 100, 20, 10000)`: `AnnualProfitRate == 2000` for both, `IndividualProfitRate` 1000 and 2000 (seeds 0807, 0808)
 - **§composition** 90c + 10v: p' = 10%, lower organic composition relative to 10c + 90v: p' = 90%
   → demonstrates that equal total capital, equal exploitation → unequal profit due to v/C difference
 
@@ -42,6 +45,7 @@ text: "[[08-different-compositions-of-capitals-in-different-branches-of-producti
 
 - `ProductionSphere.IndividualProfitRate == SurplusValue * 10000 / TotalCapital` [§main]
 - `ProductionSphere.SurplusValue == SurplusValueRate * VariableCapital / 10000` [§main]
+- `AnnualProfitRate == SurplusValue * 10000 * TurnoversTenths / (TotalCapital * 10)`, half-up; equal to `IndividualProfitRate` at one turnover a year [§turnover]
 - Sphere A with higher v/C → higher surplus-value produced per 100 of C [§main]
 - Sphere with v = 0 → `IndividualProfitRate == 0` [structural]
 - `OrganicComposition.VariablePercent == VariableCapital * 100 / TotalCapital` [§main]
@@ -50,6 +54,7 @@ text: "[[08-different-compositions-of-capitals-in-different-branches-of-producti
 
 ### This chapter builds
 - Services: `finance-service` — new domain package `avgprofit`; production sphere CRUD
+- Both heads of the chapter on the sphere: the technical composition (optional `technical_composition` in `POST /v1/avgprofit/spheres`) and the period of turnover (`turnovers_tenths`, response `annual_profit_rate`); migrations `00173`, `00174`
 - New domain package: `services/finance-service/internal/avgprofit/`
 - New domain types: `ProductionSphere`, `ProductionSphereID`, `TechnicalComposition`, `OrganicComposition`, `CompositionKind` (const group), `SphereProfitRate`, `LabourPowerIndex`
 - New HTTP endpoints: `POST /v1/avgprofit/spheres`, `GET /v1/avgprofit/spheres`, `GET /v1/avgprofit/spheres/{id}`
@@ -61,5 +66,4 @@ text: "[[08-different-compositions-of-capitals-in-different-branches-of-producti
 ### Explicitly deferred
 - Equalisation of different sphere rates into a general rate — Ch. 9
 - Surplus-profit earned by below-average composition — Ch. 10
-- Difference in periods of turnover as a source of unequal rates (the chapter's second head): `ProductionSphere` and the general rate carry no turnover; spheres compare as annual rates only where turnover is equal. The single-capital correction is Ch. 4's
-- A persisted link from a sphere to its technical composition (means of production and workers)
+- Turnover in the general rate and prices of production: Ch. 9's computation takes each sphere as turning over once a year

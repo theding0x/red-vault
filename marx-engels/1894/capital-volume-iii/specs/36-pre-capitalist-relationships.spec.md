@@ -30,7 +30,7 @@ Interest-bearing capital (usurer's capital) is the oldest "antediluvian" form of
 
 | Name | Values | Source |
 |------|--------|--------|
-| Ancient Rome | `Stage=StageAntiquity`, `Borrowers=["plebeians","small_producers","nobles"]`, `InterestRates=very_high`, `WageLabour=false` | Ch. 36 |
+| Ancient Rome | `Stage=StageAntiquity`, `Borrowers=["plebeians","small_producers","nobles"]`, `InterestRateBP=nil` (Marx states no Roman rate), `WageLabour=false` | Ch. 36 |
 | Medieval Catholic Church | Church universities recognised legitimacy of interest for commercial loans; prohibited usury for consumption loans | Ch. 36 |
 | Modern subordination | Under capitalism: usurer's capital = bank credit disciplined by general rate of profit; `Stage=StageSubordinated` | Ch. 36 |
 
@@ -38,7 +38,7 @@ Interest-bearing capital (usurer's capital) is the oldest "antediluvian" form of
 
 1. `UsurersCapital.WageLabour == false` for `Stage == StageAntiquity` or `StageMediaeval`.
 2. `UsyuryDevelopmentStage` must be one of the four defined constants.
-3. `HistoricalInterestRate.RateBP >= 0`.
+3. `UsurersCapital.InterestRateBP` is nil (unstated) or >= 0; `HistoricalInterestRate.RateBP >= 0`.
 4. `UsyurySubordination.SubordinatedTo == "industrial_capital"` for `Stage == StageSubordinated`.
 
 ## Scope

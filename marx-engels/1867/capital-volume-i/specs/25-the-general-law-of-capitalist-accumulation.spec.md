@@ -10,7 +10,7 @@ text: "[[25-the-general-law-of-capitalist-accumulation]]"
 
 | Marx term | Go identifier | Kind | Package | Notes |
 |---|---|---|---|---|
-| value composition of capital | `ValueComposition` | type | `simulation` | `ConstantCapital Pence; VariableCapital Pence` — monetary ratio c:v |
+| value composition of capital | `ValueComposition` | type | `simulation` | `ConstantCapital Pence; VariableCapital Pence` — monetary ratio c:v; in the general law, old pence (240 to the pound), as is `wagePence` |
 | technical composition of capital | `TechnicalComposition` | type | `simulation` | `MeansOfProductionUnits int64; LabourPowerUnits int64` — material ratio of machines to workers |
 | organic composition of capital | `OrganicComposition` | type | `simulation` | `Ratio float64` — value composition determined by technical composition; `c / (c + v)` |
 | concentration of capital | `Concentration` | type | `simulation` | `TotalCapital Pence; Firms int64` — average capital per firm as accumulation proceeds |
@@ -32,9 +32,10 @@ text: "[[25-the-general-law-of-capitalist-accumulation]]"
 ## Invariants
 
 - `ComputeOrganicComposition(vc).Ratio == float64(vc.ConstantCapital) / float64(vc.ConstantCapital+vc.VariableCapital)` — always in [0, 1)
-- `ComputeLabourDemand(total, oc).Workers == int64(float64(total) * (1-oc.Ratio) / wagePence)` — variable portion divided by wage
+- `ComputeLabourDemand(total, oc).Workers == int64(math.Round(float64(total) * (1-oc.Ratio) / wagePence))` — variable portion divided by wage
 - `IndustrialReserveArmy.Size == workerSupply - ComputeLabourDemand(total, oc).Workers` — positive when supply exceeds demand; can be 0 but not negative (workers don't disappear into negative employment)
 - `IndustrialReserveArmy.RelativeProportion == float64(Size) / float64(ComputeLabourDemand.Workers)` — reserve relative to active army; rises as organic composition rises
+- In the abode readout, when demand at the value of labour-power exceeds `WorkerSupply`, `EmployedCount == WorkerSupply`, the reserve is 0 and `WagePence == ceil(v / WorkerSupply)` (§1). The population ceiling (2,500,000) is illustrative; Marx gives no figure.
 
 - In the abode readout, `TotalVariablePence == EmployedCount × WagePence` (§1, variable capital as `"the sum total of wages"`); a wage pressed below the value of labour-power adds the difference to surplus-value (Ch. 24 §4)
 

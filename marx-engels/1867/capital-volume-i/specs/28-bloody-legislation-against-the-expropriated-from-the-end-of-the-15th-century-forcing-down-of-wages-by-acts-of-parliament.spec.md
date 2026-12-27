@@ -18,13 +18,13 @@ text: "[[28-bloody-legislation-against-the-expropriated-from-the-end-of-the-15th
 ## Fixtures
 
 - **§ Statute of Labourers 1349** `"maximum of wages is dictated by the State, but on no account a minimum"` → `WageStatute{Period:"1349", Jurisdiction:"England", MaxWagePence:X, MinWagePence:0, EnforcementPenalty:"imprisonment"}`
-- **§ statute 8 George II** `"forbad a higher day's wage than 2s. 7½d. for journeymen tailors in and around London"` → `WageStatute{Period:"1740s", Jurisdiction:"London tailors", MaxWagePence:31, MinWagePence:0}` (2s 7½d = 31 halfpennies)
+- **§ statute 8 George II** `"forbad a higher day's wage than 2s. 7½d. for journeymen tailors in and around London"` → `WageStatute{Period:"1740s", Jurisdiction:"London tailors", MaxWageHalfpence:63, MinWageHalfpence:0}` (2s 7½d = 63 halfpence)
 - **§ Henry VIII vagrancy** `"whipping and imprisonment for sturdy vagabonds ... tied to the cart-tail and whipped until the blood streams ... swear an oath to go back to their birthplace"` → `VagrancyLaw{Period:"1530", Jurisdiction:"England", Punishment:"whipping+imprisonment", TargetPopulation:"sturdy vagabonds"}`
 - **§ statutory vs. market** Under normal conditions after 1813 repeal: `StatutoryWage{ActedWagePence:0, MarketWagePence:marketRate, Deviation:0.0}` — market wage prevails; before repeal: deviation can be negative (statutory cap below market)
 
 ## Invariants
 
-- `statute.MaxWagePence >= statute.MinWagePence` — legal bounds are consistent; until 1796 min was always 0
+- `statute.MaxWagePence >= statute.MinWagePence` — legal bounds are consistent; no statute up to the 1813 repeal set a minimum (Whitbread's 1796 proposal was not enacted); a minimum above 0 is valid only for periods dated after 1813
 - `StatutoryWage.Deviation == float64(ActedWage-MarketWage) / float64(MarketWage)` — negative deviation means statutory cap is below market (wage suppression)
 - A `LabourDisciplineRegime` without any `WageStatutes` and without any `VagrancyLaws` represents the post-1825 norm where "dull compulsion of economic relations" replaces direct legal coercion
 

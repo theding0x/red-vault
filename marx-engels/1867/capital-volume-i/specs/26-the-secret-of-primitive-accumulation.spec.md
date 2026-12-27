@@ -17,12 +17,13 @@ text: "[[26-the-secret-of-primitive-accumulation]]"
 ## Fixtures
 
 - **§ the riddle** `"capitalistic production presupposes the pre-existence of considerable masses of capital ... in the hands of producers of commodities"` — this circularity is resolved by primitive accumulation; the simulation represents it as an initial `HistoricalStage` seeding the starting `CapitalStock` for Ch. 23 and Ch. 24 scenarios
-- **§ two kinds of commodity possessors** `"owners of money, means of production, means of subsistence ... on the other hand, free labourers, sellers of their own labour power"` → `ProducerSeparation{PreCapitalistWorkers:N, DisplacedWorkers:D, FreeProletarians:D}` where displaced workers become the supply side of the labour market
+- **§ two kinds of commodity possessors** `"owners of money, means of production, means of subsistence ... on the other hand, free labourers, sellers of their own labour power"` → `ProducerSeparation{PreCapitalistWorkers:N, DisplacedWorkers:D, FreeProletarians:F}` with `F <= D` where displaced workers become the supply side of the labour market
 - **§ England as the classic form** — `HistoricalStage{Name:"England 15th-18th c", Description:"agrarian expropriation creating free proletariat"}` is the canonical example seeded as reference data
 
 ## Invariants
 
-- `separation.FreeProletarians == separation.DisplacedWorkers` — the dispossessed become the proletariat; the count is conserved
+- `separation.FreeProletarians <= separation.DisplacedWorkers` — not every dispossessed producer becomes a wage-labourer (Ch. 27–28)
+- No variable capital is seeded from a stage with `FreeProletarians == 0` (Ch. 26).
 - `PrimitiveAccumulation.CapitalFormed > 0` — primitive accumulation always results in a positive initial capital stock, however it was obtained
 - A `HistoricalStage` must precede the first `ReproductionCycle` in any simulation scenario — primitive accumulation is the logical prerequisite
 

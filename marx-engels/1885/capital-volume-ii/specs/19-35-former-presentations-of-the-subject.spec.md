@@ -34,8 +34,8 @@ All quotes fetched live from the chapter text via `obsidian` MCP; not duplicated
 
 The `EconomistAttribution` rows seeded by this chapter:
 - `{Theorist: "Quesnay", EditionYear: 1758, Errors: [ErrorQuesnayProductiveSterileDivision]}`
-- `{Theorist: "Adam Smith", EditionYear: 1776, Errors: [ErrorSmithConflation, ErrorSmithCirculationCapitalConflation, ErrorSmithRevenueInCapital, ErrorSmithRevenueDogma, ErrorSmithMissingConstantReplacement, ErrorSmithLabourRegress]}` (Ch. 10's two errors plus those of Ch. 19, including `ErrorSmithValueProductConfusion`).
-- `{Theorist: "David Ricardo", EditionYear: 1817, Errors: [..., ErrorRicardoIncompleteReproduction]}` (extending Ch. 11's errors with the reproduction-specific one).
+- `{Theorist: "Smith", EditionYear: 1776, Errors: [ErrorSmithConflation, ErrorSmithCirculationCapitalConflation, ErrorSmithRevenueInCapital, ErrorSmithRevenueDogma, ErrorSmithMissingConstantReplacement, ErrorSmithLabourRegress]}` (Ch. 10's two errors plus those of Ch. 19, including `ErrorSmithValueProductConfusion`).
+- `{Theorist: "Ricardo", EditionYear: 1817, Errors: [..., ErrorRicardoIncompleteReproduction]}` (extending Ch. 11's errors with the reproduction-specific one).
 
 ## Invariants
 

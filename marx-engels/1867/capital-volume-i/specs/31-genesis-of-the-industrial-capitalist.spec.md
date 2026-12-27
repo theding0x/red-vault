@@ -28,6 +28,7 @@ text: "[[31-genesis-of-the-industrial-capitalist]]"
 - `genesis.TotalCapitalFormedPence == sum(origin.AmountPence for origin in genesis.Origins) + sum(transfer.ValuePence for transfer in genesis.ColonialTransfers)` — total is the sum of all sources
 - `ColonialTransfer.ValuePence > 0` — always a positive transfer from periphery to metropole (wealth extraction)
 - `NationalDebt.InterestRateBps > 0` — public debt always extracts interest; there is no interest-free state debt modelled here
+- The Bank of England principal in the seed is illustrative; the text gives the 8% and 1694 only.
 
 ## Scope
 

@@ -27,6 +27,8 @@ text: "[[29-genesis-of-the-capitalist-farmer]]"
 
 - `ComputeRealRent(nominal, md).Pence == int64(float64(nominal.Pence) * md.DepreciationFactor)` — deflation is multiplicative
 - `FarmingSurplus.Profit == FarmingSurplus.Revenue - FarmingSurplus.NominalRent - FarmingSurplus.WageCosts` — the farmer's appropriated surplus
+- `TenantForm == "capitalist-farmer"` ⇒ `WageCostsPence > 0` (the farmer proper employs wage-labourers)
+- The windfall from depreciation is `N - ComputeRealRent(N)`, in old-money units
 - `TenantForm` progression: `"bailiff"` → `"metayer"` → `"capitalist-farmer"` — the sequence is fixed by historical development; a simulation scenario must respect this ordering
 
 ## Scope

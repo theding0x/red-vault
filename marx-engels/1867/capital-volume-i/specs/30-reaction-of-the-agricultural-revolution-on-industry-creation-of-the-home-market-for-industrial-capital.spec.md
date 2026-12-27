@@ -25,7 +25,9 @@ text: "[[30-reaction-of-the-agricultural-revolution-on-industry-creation-of-the-
 
 ## Invariants
 
-- `formation.NewWageLabourers == formation.LabourersProletarianised` — the proletarianised are the new wage workers
+- `formation.NewWageLabourers == formation.LabourersProletarianised == min(expropriated, HouseholdsEngaged)` — the proletarianised are the new wage workers
+- The home-market override cannot exceed the stage's free proletarians.
+- The Westphalian flax-spinners belong to their own Prussian stage (Frederick II); their magnitudes, and those of the English domestic industry, are illustrative.
 - `formation.MarketSizePence >= prevDomesticOutput` — commoditisation of formerly self-produced goods expands the market at least as large as domestic output was
 - `ManufactureReunie.OutputPence > ManufactureSeparee.OutputPence` when workers == producers — concentration enables greater output; Mirabeau's preference for discrete shops is a political not an economic argument
 

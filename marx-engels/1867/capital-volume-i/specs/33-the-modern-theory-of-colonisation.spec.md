@@ -27,6 +27,8 @@ text: "[[33-the-modern-theory-of-colonisation]]"
 - `WageWorkerIndependence.BecameLandowner == (savings >= sufficientPrice.PricePerAcre * desiredAcres)` — exit from labour market is determined by savings relative to land price
 - `ColonialLabourRegulation(market, scheme).FreeLabourers == market.FreeLabourers` — the total number of labourers does not change; only their independence status changes
 - `scheme.LandFundPence == sum(price paid for land) used to import replacement labourers` — Wakefield's self-financing scheme: land revenue funds fresh labour imports; `LandFundPence` grows with each land sale
+- `ReplacementYears` must be stated (≥ 1) to regulate; unstated, no price is judged sufficient: a price is sufficient only relative to the time "until others had followed to take their place"
+- Wages, prices, acreages, labourer counts and years in the fixtures and seeds are illustrative (the text gives £50,000 and 300 persons for Peel); Upper Canada has no sufficient price in force
 
 ## Scope
 
@@ -43,6 +45,8 @@ text: "[[33-the-modern-theory-of-colonisation]]"
   - `POST /v1/colonial-markets` — create a colonial labour market scenario
   - `POST /v1/colonial-markets/{id}/regulate` — apply a `SystematicColonisation` scheme; return regulated state
   - `POST /v1/colonial-markets/{id}/independence` — compute how many periods a worker needs before becoming a landowner
+  - `POST /v1/colonial-markets/{id}/land-sales` — record one land sale into the land fund (owner only)
+- Persisted on the market: `price_per_acre_pence`, `desired_acres`, `replacement_years`, `land_sales_completed`, `land_fund_pence`, `imported_labourers`
 - Migration: `00010_ch33_colonial_markets.sql` — `colonial_markets`, `sufficient_prices` tables
 - React: add a "Ch. 33 — Colonisation Theory" panel; inputs for colony name, free labourers, wage, land price; "without Wakefield scheme" vs. "with Wakefield scheme" comparison; show how raising the land price extends worker dependence; closing the full Vol. I arc: from primitive accumulation (Ch. 26) to the reproduction of capitalist relations in the colonies
 

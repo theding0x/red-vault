@@ -16,7 +16,7 @@ text: "[[27-expropriation-of-the-agricultural-population-from-the-land]]"
 
 ## Fixtures
 
-- **§ Duchess of Sutherland** `"15,000 inhabitants ... 3,000 families ... systematically hunted and rooted out ... 794,000 acres ... 6,000 acres on the sea-shore — 2 acres per family"` → `ExpropriationEpisode{Period:"1814-1820", Method:"Highland clearing", AcresSeized:794000, PeasantsDispossessed:15000, NewProletarians:15000}`
+- **§ Duchess of Sutherland** `"15,000 inhabitants ... 3,000 families ... systematically hunted and rooted out ... 794,000 acres ... 6,000 acres on the sea-shore — 2 acres per family"` → `ExpropriationEpisode{Period:"1814-1820", Method:"Highland clearing", AcresSeized:794000, PeasantsDispossessed:15000, NewProletarians:0}` (the text gives no number who became wage-labourers; 0 = not recorded)
 - **§ enclosure statistics** `"between 1801 and 1831 ... 3,511,770 acres of common land ... presented to the landlords"` → `Enclosure{CommonAcres:3511770, PrivateAcres:3511770, DisplacedFamilies:3511770/avgFamilyHolding}`
 - **§ sheep displacing men** `"24 farms ... melted into three farms"` → `AgrianTransition` records farm consolidation as a proxy for displacement
 

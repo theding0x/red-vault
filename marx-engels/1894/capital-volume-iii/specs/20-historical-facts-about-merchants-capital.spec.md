@@ -24,7 +24,7 @@ Merchant's capital is the oldest historically independent form of capital, exist
 | Development stage | `DevelopmentStage` | `merchant` | `int` enum: `StagePreCapitalist=1`, `StageTransition=2`, `StageSubordinated=3` |
 | Inverse development relation | `InverseDevelopmentRelation` | `merchant` | As industrial cap grows, relative merchant cap shrinks; records ratio |
 | Historical trading system | `HistoricalTradingSystem` | `merchant` | Named historical example (Venice, Genoa, Dutch); seed fixture |
-| Subordination index | `SubordinationIndex` | `merchant` | `int64`; ratio of merchant capital to total social capital × 10000 (basis points) |
+| Subordination index | `SubordinationIndex` | `merchant` | `int64`; degree of subjection to industrial capital, in basis points; ordinal and illustrative |
 
 ## Fixtures (Marx's examples)
 
@@ -32,15 +32,15 @@ Merchant's capital is the oldest historically independent form of capital, exist
 |------|--------|--------|
 | Venice carrying trade | `Stage=StagePreCapitalist`, `ProfitSource="unequal_exchange"`, `WageLabour=false`; profit from buying cheap in undeveloped markets, selling dear in advanced | Ch. 20 |
 | Genoa merchant republic | `Stage=StagePreCapitalist`, `ProfitSource="monopoly_trade"`, `WageLabour=false` | Ch. 20 |
-| Dutch carrying trade | `Stage=StageTransition`, `ProfitSource="carrying_monopoly"`, `WageLabour=false` | Ch. 20 |
-| Subordination under industrial capital | `Stage=StageSubordinated`, `SubordinationIndex` rising as industrial capital proportion increases | Ch. 20 |
+| Dutch carrying trade | `Stage=StagePreCapitalist`, `ProfitSource="carrying_monopoly"`, `WageLabour=false` | Ch. 20 |
+| Subordination under industrial capital | `Stage=StageSubordinated`, `SubordinationIndex` higher than in any earlier stage | Ch. 20 |
 
 ## Invariants
 
 1. `HistoricalMerchantCapital.WageLabour == false` for `Stage == StagePreCapitalist` — pre-capitalist merchant capital does not exploit wage-labour.
-2. `InverseDevelopmentRelation.SubordinationIndex` increases monotonically as `DevelopmentStage` advances.
+2. `InverseDevelopmentRelation.SubordinationIndex` increases monotonically as `DevelopmentStage` advances — compared between stages only; records sharing a stage are not compared.
 3. `DevelopmentStage` must be one of the three defined constants; no zero value in persisted records.
-4. `SubordinationIndex` ∈ [0, 10000] — ratio cannot exceed 100% of social capital.
+4. `SubordinationIndex` ∈ [0, 10000].
 
 ## Scope
 

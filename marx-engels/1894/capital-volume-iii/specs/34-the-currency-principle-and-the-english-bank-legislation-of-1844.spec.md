@@ -24,7 +24,7 @@ The Currency School (Overstone, Torrens, Norman) applied Ricardo's quantity theo
 | Bank department | `BankDepartment` | `credit` | `int` enum: `DeptIssue=1`, `DeptBanking=2` — Bank Act separates these |
 | Currency principle analysis | `CurrencyPrincipleAnalysis` | `credit` | Records gold inflow/outflow vs commodity price to test currency theory |
 | Currency principle analysis ID | `CurrencyPrincipleAnalysisID` | `credit` | `string`; 96-bit hex via `NewCurrencyPrincipleAnalysisID()` |
-| Gold drain | `GoldDrain` | `credit` | Outflow of gold; `Amount` pence; `IsExport bool` (vs domestic hoarding) |
+| Gold drain | `GoldDrain` | `credit` | Outflow from the reserve; `Amount` pence; `IsExport bool` (false = domestic drain); inflows are not drains |
 
 ## Fixtures (Marx's examples)
 
